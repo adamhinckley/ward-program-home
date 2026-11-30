@@ -1,0 +1,66 @@
+# After each successful production deploy (Vercel reports it to GitHub), tell IndexNow
+# (Bing and friends) which pages changed. See scripts/indexnow.mjs.
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: Send pages updated on or after this date (YYYY-MM-DD). Leave empty to send every page.
+        type: string
+        required: false
+
+permissions:
+  contents: read
+  deployments: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Pages whose <lastmod> is on or after the day before the previous successful
+      # production deploy are the ones that may have changed since. (The day before,
+      # because `updated` dates are written in local time and deploy times are UTC.)
+      - name: Find the previous production deploy
+        id: since
+        if: github.event_name == 'deployment_status'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_ID: ${{ github.event.deployment.id }}
+          DEPLOY_CREATED: ${{ github.event.deployment.created_at }}
+        run: |
+          previous=""
+          for row in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=Production&per_page=30" \
+              --jq ".[] | select(.id != $DEPLOY_ID and .created_at < \"$DEPLOY_CREATED\") | \"\(.id),\(.created_at)\""); do
+            id="${row%%,*}"
+            state=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses?per_page=1" --jq '.[0].state // ""')
+            if [ "$state" = "success" ]; then previous="${row#*,}"; break; fi
+          done
+          if [ -z "$previous" ]; then
+            echo "No earlier production deploy found; sending every page."
+            echo "args=--all" >> "$GITHUB_OUTPUT"
+          else
+            since=$(date -u -d "${previous%%T*} -1 day" +%F)
+            echo "Previous production deploy: $previous; sending pages updated since $since."
+            echo "args=--since $since" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Send changed pages to IndexNow
+        env:
+          ARGS: ${{ github.event_name == 'workflow_dispatch' && (inputs.since && format('--since {0}', inputs.since) || '--all') || steps.since.outputs.args }}
+        run: node scripts/indexnow.mjs $ARGS
