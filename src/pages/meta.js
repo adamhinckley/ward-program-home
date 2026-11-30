@@ -71,7 +71,7 @@ export const pages = {
     path: '/redesigned-ward-program',
     title: 'The Redesigned Ward Program: Tabs, Cards, and the Gap Block',
     description:
-      'What members see in the redesigned sacrament meeting program, and how to arrange it in the editor with Gap blocks, Leaders, and text on the image.',
+      'What members see in the redesigned sacrament meeting program, and how to set it up with Gap blocks, Leaders, and text on the image.',
     crumb: 'The redesigned program',
     published: '2026-11-30',
     updated: '2026-11-30',
