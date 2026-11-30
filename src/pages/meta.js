@@ -27,7 +27,7 @@ export const pages = {
     description:
       `Private weekly sacrament meeting programs for Latter-day Saint wards. No public listing, no app download, QR code sharing. ${PRICE.display}/month per ward, ${PRICE.trialDays}-day free trial.`,
     crumb: 'Home',
-    updated: '2026-11-25',
+    updated: '2026-11-30',
     llmsSummary: 'What Ward Program is, features, comparison table, and FAQ.'
   },
   pricing: {
@@ -56,6 +56,15 @@ export const pages = {
     crumb: 'Alternatives',
     updated: '2026-11-25',
     llmsSummary: 'Side-by-side comparison with WardBullet, Ward Bulletin App, Canva, and Google Docs.'
+  },
+  articles: {
+    path: '/articles',
+    title: 'Articles — Ward Program',
+    description:
+      "Guides for putting together your ward's sacrament meeting program, and what's new in Ward Program.",
+    crumb: 'Articles',
+    updated: '2026-11-30',
+    llmsSummary: 'A list of every article: how-to guides and product updates.'
   },
   guide: {
     path: '/how-to-make-a-sacrament-meeting-program',
@@ -106,4 +115,4 @@ export const pages = {
 };
 
 /** Pages that belong in the sitemap and llms.txt, in display order. */
-export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.alternatives, pages.guide, pages.programRedesign, pages.privacyPolicy, pages.terms];
+export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.alternatives, pages.articles, pages.guide, pages.programRedesign, pages.privacyPolicy, pages.terms];

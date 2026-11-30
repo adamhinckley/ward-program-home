@@ -81,7 +81,7 @@ export const PRIVACY_POINTS = [
 export const NAV_LINKS = [
   { href: '/pricing', label: 'Pricing' },
   { href: '/ward-bulletin-alternatives', label: 'Compare' },
-  { href: '/how-to-make-a-sacrament-meeting-program', label: 'Guide' }
+  { href: '/articles', label: 'Articles' }
 ];
 
 export const FOOTER_LINKS = [
@@ -89,6 +89,7 @@ export const FOOTER_LINKS = [
   { href: '/pricing', label: 'Pricing' },
   { href: '/private-ward-program', label: 'Privacy and security' },
   { href: '/ward-bulletin-alternatives', label: 'WardBullet and Ward Bulletin App alternatives' },
+  { href: '/articles', label: 'Articles' },
   { href: '/how-to-make-a-sacrament-meeting-program', label: 'How to make a sacrament meeting program' },
   { href: '/redesigned-ward-program', label: 'The redesigned program' },
   { href: LINKS.programDemo, label: 'Program demo' },

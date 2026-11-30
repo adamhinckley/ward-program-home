@@ -1,12 +1,14 @@
 <script>
   import OutlineButton from '../lib/OutlineButton.svelte';
   import FeatureCard from '../lib/FeatureCard.svelte';
+  import ArticleCard from '../lib/ArticleCard.svelte';
   import ComparisonTable from '../lib/ComparisonTable.svelte';
   import Faq from '../lib/Faq.svelte';
   import CtaBand from '../lib/CtaBand.svelte';
   import Seo from '../lib/Seo.svelte';
   import { organization, webApplication, webPage, website } from '../lib/schema.js';
   import { homeFaq } from '../content/faq.js';
+  import { articles } from '../content/articles.js';
   import { LINKS, PRICE } from '../content/site.js';
 
   /** @type {{ meta: import('./meta.js').PageMeta }} */
@@ -163,6 +165,22 @@
       </li>
     </ol>
     <p class="mt-10 text-center text-base text-muted">New to putting the program together? Read <a href="/how-to-make-a-sacrament-meeting-program" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">how to make a sacrament meeting program</a>.</p>
+  </div>
+</section>
+
+<!-- ── Articles ── -->
+<section id="articles" aria-labelledby="articles-heading" class="scroll-mt-20 bg-page px-4 py-16 md:px-8 md:py-20 lg:py-24">
+  <div class="mx-auto max-w-4xl">
+    <div class="mb-10 text-center">
+      <h2 id="articles-heading" class="mb-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">Articles</h2>
+      <p class="mx-auto max-w-2xl text-base text-muted md:text-lg">Guides for putting together your program, and what's new in Ward Program.</p>
+    </div>
+    <ul class="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2">
+      {#each articles.slice(0, 2) as item (item.page.path)}
+        <li><ArticleCard article={item} headingLevel="h3" /></li>
+      {/each}
+    </ul>
+    <p class="mt-8 text-center text-base"><a href="/articles" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">See all articles</a></p>
   </div>
 </section>
 
