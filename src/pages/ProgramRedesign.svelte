@@ -37,7 +37,7 @@
   <Figure {...shots.agendaTextOnImage} variant="phone" eager />
 
   <h3>Agenda</h3>
-  <p>Your image, ward name, and date sit at the top. Below them, the meeting is arranged in cards, with an icon next to each hymn, prayer, or talk.</p>
+  <p>Your image sits at the top with your ward name (or another title) and the date. Below them, the meeting is arranged in cards, with an icon next to each hymn, prayer, or talk.</p>
   <ul>
     <li><strong>Hymns</strong> show their number. If you picked a hymn from the editor's search, tapping the number opens it.</li>
     <li><strong>Musical numbers</strong> list the performers under the title.</li>
@@ -73,12 +73,16 @@
   <p>Existing Split Text rows get the same icons if their label includes Prayer, Invocation, Benediction, Speaker, Talk, or Testimony.</p>
   <Figure {...shots.editorBlocks} />
 
-  <h2>Put your ward name on the image</h2>
-  <p>You can place your ward name and date over the bottom edge of the image, or keep them below it as before.</p>
+  <h2>Put a title on the image</h2>
+  <p>You can place a title and the date over the bottom edge of the image, or keep them below it as before. The title can be anything: your ward name most weeks, or "Primary Program" or "Ward Conference" for a special Sunday.</p>
+  <div class="grid gap-x-6 sm:grid-cols-2">
+    <Figure {...shots.agendaTextOnImage} variant="phone" caption="Your ward name on the image." />
+    <Figure {...shots.agendaPrimaryProgram} variant="phone" />
+  </div>
   <ol>
     <li>On the Bulletin page, click the pencil button on the <strong>Image</strong> block.</li>
-    <li>Turn on <strong>Show text on the image</strong> and enter your ward name (or a short title like "Christmas Program").</li>
-    <li>Turn on <strong>Show the date on the image</strong>. It uses your Date block's date, or the program's Sunday if there isn't one.</li>
+    <li>Turn on <strong>Show text on the image</strong> and type your ward name or a title for the day.</li>
+    <li>Turn on <strong>Show the date on the image</strong>, or leave it off. It uses your Date block's date, or the program's Sunday if there isn't one.</li>
     <li>Delete any ward-name Center Text block or Date block at the top so they don't show twice, then click <strong>Save</strong>.</li>
   </ol>
   <Figure {...shots.imageSettings} variant="medium" />

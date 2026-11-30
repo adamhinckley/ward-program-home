@@ -14,6 +14,13 @@ export const shots = {
     alt: 'Phone screen of the redesigned program: a photo with "Beehive Ward" and "December 6, 2026" over its bottom edge, a two-column card for presiding, conducting, chorister, and accompanist, a card with the opening hymn and prayer, a card with the sacrament hymn, and a bottom tab bar with Agenda, Announcements (showing 4), Contacts, and Settings.',
     caption: 'Ward name and date on the image, with a Leaders block on its own card.'
   },
+  agendaPrimaryProgram: {
+    src: `${IMAGE_DIR}/agenda-primary-program.webp`,
+    width: 780,
+    height: 1688,
+    alt: 'Phone screen of the redesigned program: a painting of Jesus Christ with children, with "Primary Program" and "December 6, 2026" over its bottom edge, then the leaders card, the opening hymn and prayer card, and the sacrament hymn card.',
+    caption: '"Primary Program" on the image for a special Sunday. Painting: Christ and Children from around the World, by Del Parson.'
+  },
   announcements: {
     src: `${IMAGE_DIR}/announcements.webp`,
     width: 780,
