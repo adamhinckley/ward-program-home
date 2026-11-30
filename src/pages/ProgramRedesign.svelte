@@ -33,7 +33,7 @@
   </aside>
 
   <h2>What members see</h2>
-  <p>Four tabs along the bottom of the screen switch between Agenda, Announcements, Contacts, and Settings. When your announcements are split into sections, a count on Announcements shows how many topics are posted this week.</p>
+  <p>Four tabs along the bottom of the screen switch between Agenda, Announcements, Contacts, and Settings.</p>
   <Figure {...shots.agendaTextOnImage} variant="phone" eager />
 
   <h3>Agenda</h3>
@@ -46,16 +46,12 @@
   </ul>
 
   <h3>Announcements</h3>
-  <p>Announcements look the way you write them. On the Announcements page, you can use the <strong>Sections</strong> editor or the <strong>Single page</strong> editor, and members see the one used for the last save.</p>
-  <ul>
-    <li><strong>Sections:</strong> each section is its own card with a heading and a short preview. Members tap a card to read the rest, or tap <strong>Expand all</strong>.</li>
-    <li><strong>Single page:</strong> members see all your announcements on one page, with lines between the sections.</li>
-  </ul>
+  <p>Announcements match the editor you use. With <strong>Sections</strong>, each section is a card members tap to open. With <strong>Single page</strong>, they see everything on one page.</p>
   <div class="grid gap-x-6 sm:grid-cols-2">
     <Figure {...shots.announcementsSections} variant="phone" />
     <Figure {...shots.announcementsPage} variant="phone" />
   </div>
-  <p>Pictures you add to an announcement, like a photo of the missionaries, show in both. A section with a heading but nothing under it stays hidden until you fill it in.</p>
+  <p>Pictures show in both. Empty sections stay hidden until you fill them in.</p>
 
   <h3>Contacts</h3>
   <p>Contacts lists each leader with buttons to text or call. Once your ward has more than five contacts, a search box appears at the top for names and callings.</p>
@@ -91,10 +87,10 @@
     <li>On the Bulletin page, click the pencil button on the <strong>Image</strong> block.</li>
     <li>Turn on <strong>Show text on the image</strong> and type your ward name or a title for the day.</li>
     <li>Turn on <strong>Show the date on the image</strong>, or leave it off. It uses your Date block's date, or the program's Sunday if there isn't one.</li>
-    <li>Delete any ward-name Center Text block or Date block at the top so they don't show twice, then click <strong>Save</strong>.</li>
+    <li>Delete any Center Text or Date block at the top that's now on the image, then click <strong>Save</strong>.</li>
   </ol>
   <Figure {...shots.imageSettings} variant="medium" />
-  <p>Prefer the name and date below the image? Leave both switches off and put a Center Text block and a Date block right under the Image block.</p>
+  <p>Prefer the title and date below the image? Leave both switches off and put a Center Text block and a Date block right under the Image block.</p>
   <Figure {...shots.agendaNameBelowImage} variant="phone" />
 
   <h2>Check it in Preview mode</h2>

@@ -25,15 +25,15 @@ export const shots = {
     src: `${IMAGE_DIR}/announcements-sections.webp`,
     width: 780,
     height: 1688,
-    alt: 'The Announcements tab as sections: "5 topics this week" with an Expand all button. The Baptism card is open, showing a photo of two sister missionaries walking and an invitation to the baptism of Emma Lopez on Saturday, December 12, at the stake center. Ward Announcements, Missionary Lessons, and Relief Society cards are closed, each with a short preview.',
-    caption: 'Sections: one card per topic. Photo from the Church media library.'
+    alt: 'Announcements as sections, with a count of 5 on the tab. The open Baptism card shows a photo of two sister missionaries and an invitation to the baptism of Emma Lopez on Saturday, December 12. Closed cards for Ward Announcements, Missionary Lessons, and Relief Society sit below.',
+    caption: 'Sections. Photo from the Church media library.'
   },
   announcementsPage: {
     src: `${IMAGE_DIR}/announcements-page.webp`,
     width: 780,
     height: 1688,
-    alt: 'The Announcements tab as a single page: the Baptism heading, the photo of two sister missionaries, and the baptism invitation, then a line and the Ward Announcements list, then the Missionary Lessons heading with the top of a photo.',
-    caption: 'Single page: everything on one page.'
+    alt: 'Announcements as a single page, with no count on the tab: the Baptism heading, photo, and invitation, then the Ward Announcements list, then the Missionary Lessons heading.',
+    caption: 'Single page.'
   },
   contacts: {
     src: `${IMAGE_DIR}/contacts.webp`,
