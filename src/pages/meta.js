@@ -67,6 +67,16 @@ export const pages = {
     updated: '2026-11-25',
     llmsSummary: 'Order of sacrament meeting, what a program includes, privacy tips, and digital sharing.'
   },
+  programRedesign: {
+    path: '/redesigned-ward-program',
+    title: 'The Redesigned Ward Program: Tabs, Cards, and the Gap Block',
+    description:
+      'What members see in the redesigned sacrament meeting program, and how to arrange it in the editor with Gap blocks, Leaders, and text on the image.',
+    crumb: 'The redesigned program',
+    published: '2026-11-30',
+    updated: '2026-11-30',
+    llmsSummary: 'The redesigned member program (rolling out to wards gradually): tabs, agenda cards, Gap blocks, Leaders, and text on the image.'
+  },
   privacyPolicy: {
     path: '/privacy-policy',
     title: 'Privacy Policy — Ward Program',
@@ -96,4 +106,4 @@ export const pages = {
 };
 
 /** Pages that belong in the sitemap and llms.txt, in display order. */
-export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.alternatives, pages.guide, pages.privacyPolicy, pages.terms];
+export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.alternatives, pages.guide, pages.programRedesign, pages.privacyPolicy, pages.terms];
