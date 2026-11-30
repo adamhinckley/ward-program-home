@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#14213a"/><g transform="translate(12 12) scale(1.6667)"><path d="M12 10.4V20M12 10.4C12 8.15979 12 7.03969 11.564 6.18404C11.1805 5.43139 10.5686 4.81947 9.81596 4.43597C8.96031 4 7.84021 4 5.6 4H4.6C4.03995 4 3.75992 4 3.54601 4.10899C3.35785 4.20487 3.20487 4.35785 3.10899 4.54601C3 4.75992 3 5.03995 3 5.6V16.4C3 16.9601 3 17.2401 3.10899 17.454C3.20487 17.6422 3.35785 17.7951 3.54601 17.891C3.75992 18 4.03995 18 4.6 18H7.54668C8.08687 18 8.35696 18 8.61814 18.0466C8.84995 18.0879 9.0761 18.1563 9.29191 18.2506C9.53504 18.3567 9.75977 18.5065 10.2092 18.8062L12 20M12 10.4C12 8.15979 12 7.03969 12.436 6.18404C12.8195 5.43139 13.4314 4.81947 14.184 4.43597C15.0397 4 16.1598 4 18.4 4H19.4C19.9601 4 20.2401 4 20.454 4.10899C20.6422 4.20487 20.7951 4.35785 20.891 4.54601C21 4.75992 21 5.03995 21 5.6V16.4C21 16.9601 21 17.2401 20.891 17.454C20.7951 17.6422 20.6422 17.7951 20.454 17.891C20.2401 18 19.9601 18 19.4 18H16.4533C15.9131 18 15.643 18 15.3819 18.0466C15.15 18.0879 14.9239 18.1563 14.7081 18.2506C14.465 18.3567 14.2402 18.5065 13.7908 18.8062L12 20" fill="none" stroke="#c9a46a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <defs>
+    <linearGradient id="bgS1" x1="4" y1="0" x2="28" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1f396a"/>
+      <stop offset="100%" stop-color="#0d172b"/>
+    </linearGradient>
+    <linearGradient id="brassS1" x1="7" y1="5" x2="24" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f4dfb0"/>
+      <stop offset="100%" stop-color="#ba904f"/>
+    </linearGradient>
+    <linearGradient id="paperS1" x1="0" y1="0" x2="17.6" y2="17.6" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="100%" stop-color="#ede2cc"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed Navy -->
+  <rect width="32" height="32" fill="url(#bgS1)"/>
+
+  <!-- Back Brass Leaf (generous golden corner peek for 16px punch) -->
+  <path d="M 8.2 7.7 L 22.0 4.6 Q 23.4 4.3 23.4 5.8 L 23.4 23.2 L 8.8 24.8 Z" fill="url(#brassS1)"/>
+
+  <!-- Front Warm Paper Cover -->
+  <g transform="translate(7.2, 7.4) skewY(6.7)">
+    <rect x="0" y="0" width="17.6" height="17.6" rx="1.6" fill="url(#paperS1)"/>
+    <path d="M1.6 16.4 V6.6 A7.2 5.4 0 0 1 16 6.6 V16.4 Z" stroke="#c9a46a" stroke-width="1" fill="none"/><rect x="4.8" y="5.2" width="8" height="8" stroke="#b48d4f" stroke-width="1" fill="none"/><circle cx="8.8" cy="9.2" r="3.5" stroke="#b48d4f" stroke-width=".9" fill="none"/></g>
+</svg>

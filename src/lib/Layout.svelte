@@ -32,7 +32,7 @@
     <nav aria-label="Main">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-8">
       <a href="/" class="flex items-center gap-2.5 no-underline">
-        <img src="/logo.svg" alt="" width="28" height="28" class="block h-7 w-7" />
+        <img src="/logo.svg" alt="" width="28" height="28" class="block h-7 w-7 rounded-md" />
         <span class="text-lg font-semibold tracking-tight text-ink">{BRAND}</span>
       </a>
       <div class="flex items-center gap-5">
