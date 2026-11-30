@@ -54,7 +54,7 @@
   <p>Pictures show in both. Empty sections stay hidden until you fill them in.</p>
 
   <h3>Contacts</h3>
-  <p>Contacts lists each leader with buttons to text or call. Once your ward has more than five contacts, a search box appears at the top for names and callings.</p>
+  <p>Contacts lists each leader with buttons to text or call. Longer lists get a search box.</p>
   <Figure {...shots.contacts} variant="phone" />
 
   <h3>Settings</h3>
