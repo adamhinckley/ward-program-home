@@ -45,7 +45,7 @@ export const pages = {
     description:
       "How Ward Program keeps your sacrament meeting program private: no public directory, unguessable links, no search engine indexing, and HTTPS throughout.",
     crumb: 'Privacy and security',
-    updated: '2026-11-25',
+    updated: '2026-11-30',
     llmsSummary: 'How programs are kept out of public directories and search engines, and what to avoid publishing.'
   },
   alternatives: {
