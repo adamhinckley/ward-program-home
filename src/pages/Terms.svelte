@@ -7,7 +7,7 @@
   /** @type {{ meta: import('./meta.js').PageMeta }} */
   let { meta } = $props();
 
-  const effective = new Date(`${LEGAL.effective}T12:00:00Z`).toLocaleDateString('en-US', {
+  const effective = new Date(`${LEGAL.termsEffective}T12:00:00Z`).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -26,7 +26,7 @@
   title="Terms of Service"
   intro={`The agreement between you and ${LEGAL.entity} for using ${BRAND}.`}
   crumb={meta.crumb}
-  updated={LEGAL.effective}
+  updated={LEGAL.termsEffective}
   dateLabel="Effective"
 />
 

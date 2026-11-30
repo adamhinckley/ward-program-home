@@ -14,12 +14,14 @@ export const CREATOR = {
 };
 
 // Facts the Privacy Policy and Terms rely on. Changing any of these changes a legal promise:
-// update LEGAL.effective and the pages' `updated` date (and email editors if the change is material).
+// update that page's LEGAL.*Effective date and its `updated` date in meta.js (and email ward owners
+// if the change is material).
 export const LEGAL = {
   entity: 'Pull Clear Software, LLC',
   state: 'Alabama',
   email: 'hello@pullclear.com',
-  effective: '2026-11-26',
+  privacyEffective: '2026-11-30',
+  termsEffective: '2026-11-26',
   minAge: 18,
   inactiveRetentionMonths: 12,
   supportRetentionMonths: 24,
