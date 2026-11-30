@@ -27,7 +27,8 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.deployment_status.state == 'success' &&
-       github.event.deployment.environment == 'Production')
+       github.event.deployment.environment == 'Production' &&
+       github.event.deployment.creator.login == 'vercel[bot]')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -47,11 +48,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DEPLOY_ID: ${{ github.event.deployment.id }}
-          DEPLOY_CREATED: ${{ github.event.deployment.created_at }}
         run: |
-          # Newest first. Assigning to a variable makes a failed API call stop the job.
+          # Vercel's earlier production deploys, newest first (ids only grow). Assigning to a
+          # variable makes a failed API call stop the job.
           candidates=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=Production&per_page=100" \
-            --jq '.[] | select(.id != (env.DEPLOY_ID | tonumber) and .created_at < env.DEPLOY_CREATED) | "\(.id) \(.sha)"')
+            --jq '[.[] | select(.id < (env.DEPLOY_ID | tonumber) and .creator.login == "vercel[bot]")]
+                  | sort_by(-.id) | .[] | "\(.id) \(.sha)"')
           sha=""
           while read -r id commit; do
             [ -n "$id" ] || continue

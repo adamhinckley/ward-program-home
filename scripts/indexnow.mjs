@@ -20,7 +20,7 @@
 // file is served from the site to prove we own it.
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdtemp, readdir, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -104,12 +104,21 @@ async function changedSince(/** @type {string} */ commit, /** @type {{ loc: stri
   // A removed page is sent too, so search engines recrawl it, see the 404 and drop it.
   const removed = before.filter((page) => !pathsNow.has(page.path));
 
-  // The live sitemap must already list each changed page with its new date, which also shows
-  // that this commit's deploy is the one live on www.
+  // The live sitemap must already show this commit's changes, which proves its deploy (or a
+  // newer one) is live on www. A page moved forward may show an even newer date there, if a
+  // later deploy updated it again before this run.
   const liveLastmod = new Map(sitemap.map((entry) => [entry.loc, entry.lastmod]));
   for (const page of changed) {
-    if (liveLastmod.get(absolute(page.path)) !== page.updated) {
-      fail(`The live sitemap doesn't show ${page.path} as updated ${page.updated} yet. Is this commit's deploy live?`);
+    const live = liveLastmod.get(absolute(page.path));
+    const previous = updatedBefore.get(page.path);
+    const movedForward = previous === undefined || page.updated > previous;
+    if (!(live === page.updated || (movedForward && live !== undefined && live > page.updated))) {
+      fail(`The live sitemap shows ${page.path} as updated ${live ?? '(missing)'}, not ${page.updated}. Is this commit's deploy live?`);
+    }
+  }
+  for (const page of removed) {
+    if (liveLastmod.has(absolute(page.path))) {
+      fail(`The live sitemap still lists removed page ${page.path}. Is this commit's deploy live?`);
     }
   }
   return [...changed, ...removed].map((page) => absolute(page.path));
@@ -126,7 +135,10 @@ async function pagesAt(/** @type {string} */ commit) {
     } catch (error) {
       fail(`Couldn't read src/ at commit ${commit}: ${String(error.stderr ?? error.message).trim()}`);
     }
-    return existsSync(path.join(dir, 'src/pages/meta.js')) ? await importPages(dir) : [];
+    if (!existsSync(path.join(dir, 'src/pages/meta.js'))) return [];
+    // The temp dir isn't inside this package, so say the files are ES modules.
+    await writeFile(path.join(dir, 'package.json'), '{ "type": "module" }\n');
+    return await importPages(dir);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
