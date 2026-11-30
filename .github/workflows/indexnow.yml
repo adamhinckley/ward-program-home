@@ -1,0 +1,82 @@
+# After each successful production deploy (Vercel reports it to GitHub), tell IndexNow
+# (Bing and friends) which pages changed since the previous production deploy.
+# See scripts/indexnow.mjs.
+#
+# Vercel Instant Rollback and promoting an older deployment don't report a GitHub deployment,
+# so they don't run this. Run it by hand afterwards if pages changed.
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: Send pages updated on or after this date (YYYY-MM-DD). Leave empty to send every page.
+        type: string
+        required: false
+
+permissions:
+  contents: read
+  deployments: read
+
+# No concurrency group on purpose: each run sends only its own deploy's changes, and a group
+# would cancel queued runs, dropping their changes.
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production' &&
+       github.event.deployment.creator.login == 'vercel[bot]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.deployment.sha || github.sha }}
+          # Full history, so the script can read the previous deploy's commit.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Find the previous production deploy
+        id: previous
+        if: github.event_name == 'deployment_status'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_ID: ${{ github.event.deployment.id }}
+        run: |
+          # Vercel's earlier production deploys, newest first (ids only grow). Assigning to a
+          # variable makes a failed API call stop the job.
+          candidates=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=Production&per_page=100" \
+            --jq '[.[] | select(.id < (env.DEPLOY_ID | tonumber) and .creator.login == "vercel[bot]")]
+                  | sort_by(-.id) | .[] | "\(.id) \(.sha)"')
+          sha=""
+          while read -r id commit; do
+            [ -n "$id" ] || continue
+            succeeded=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq 'any(.[]; .state == "success")')
+            if [ "$succeeded" = "true" ]; then sha="$commit"; break; fi
+          done <<< "$candidates"
+          echo "Previous successful production deploy: ${sha:-none}"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Send changed pages to IndexNow
+        env:
+          SINCE: ${{ inputs.since }}
+          PREVIOUS_SHA: ${{ steps.previous.outputs.sha }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ -n "$SINCE" ]; then
+              node scripts/indexnow.mjs --since "$SINCE"
+            else
+              node scripts/indexnow.mjs --all
+            fi
+          elif [ -n "$PREVIOUS_SHA" ]; then
+            node scripts/indexnow.mjs --from "$PREVIOUS_SHA"
+          else
+            echo "No earlier successful production deploy; sending every page."
+            node scripts/indexnow.mjs --all
+          fi

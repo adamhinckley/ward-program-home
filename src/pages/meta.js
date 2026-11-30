@@ -4,6 +4,8 @@ import { PRICE } from '../content/site.js';
 // can read it without loading Svelte.
 // `updated` is the date the page's content last changed in a meaningful way: it feeds the
 // sitemap's <lastmod> and the "Last updated" line, so bump it when you edit a page's copy.
+// After a production deploy, pages with a newer `updated` are sent to Bing via IndexNow
+// (scripts/indexnow.mjs); a page whose date isn't bumped isn't sent.
 
 /**
  * @typedef {{
