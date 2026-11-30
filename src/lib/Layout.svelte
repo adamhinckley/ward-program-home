@@ -59,7 +59,7 @@
     </nav>
   </header>
 
-  <main id="main" class="flex w-full flex-col text-ink">
+  <main id="main" class="w-full text-ink">
     {@render children()}
   </main>
 
