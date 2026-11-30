@@ -1,4 +1,4 @@
-import { LINKS, PRICE } from './site.js';
+import { CREATOR, LINKS, PRICE } from './site.js';
 
 /** @typedef {{ type: 'text', value: string }} TextFragment */
 /** @typedef {{ type: 'strong', value: string }} StrongFragment */
@@ -132,11 +132,19 @@ export const homeFaq = [
     answer: [
       [
         text(
-          "Ward Program requires servers, databases, and infrastructure that cost real money to run, and those costs grow with every ward that signs up. Rather than covering those expenses with ads, selling your data, or making your ward's information publicly searchable, Ward Program charges a straightforward "
-        ),
-        strong(`${PRICE.display} per ${PRICE.period}`),
+          `Each ward's ${PRICE.display} a ${PRICE.period} pays for the servers, storage, and email that keep Ward Program running. That means no ads, no selling your data, and no public listings. It answers to your ward, not to advertisers.`
+        )
+      ]
+    ]
+  },
+  {
+    question: 'Who makes Ward Program?',
+    answer: [
+      [
+        text('Ward Program is made by '),
+        link(CREATOR.url, CREATOR.name),
         text(
-          ". That keeps the lights on, keeps your data private, and pays for continued development. It's a small cost that a single member, the bishopric, or the ward council can easily cover, and it means Ward Program answers to your ward, not to advertisers."
+          ', owned and run by Adam Hinckley. It is not an official product of The Church of Jesus Christ of Latter-day Saints.'
         )
       ]
     ]
