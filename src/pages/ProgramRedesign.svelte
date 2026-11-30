@@ -33,7 +33,7 @@
   </aside>
 
   <h2>What members see</h2>
-  <p>Four tabs along the bottom of the screen switch between Agenda, Announcements, Contacts, and Settings. A count on Announcements shows how many topics are posted this week.</p>
+  <p>Four tabs along the bottom of the screen switch between Agenda, Announcements, Contacts, and Settings. When your announcements are split into sections, a count on Announcements shows how many topics are posted this week.</p>
   <Figure {...shots.agendaTextOnImage} variant="phone" eager />
 
   <h3>Agenda</h3>
@@ -45,13 +45,21 @@
     <li><strong>Leaders</strong> (presiding, conducting, chorister, and accompanist) appear in a two-column grid.</li>
   </ul>
 
-  <h3>Announcements and contacts</h3>
-  <p>Each section of your announcements becomes its own card with a heading and short preview. Members tap a card to read the rest, or tap <strong>Expand all</strong>.</p>
-  <p>Contacts lists each leader with buttons to text or call. Once your ward has more than five contacts, a search box appears at the top for names and callings.</p>
+  <h3>Announcements</h3>
+  <p>Announcements look the way you write them. On the Announcements page, you can use the <strong>Sections</strong> editor or the <strong>Single page</strong> editor, and members see the one used for the last save.</p>
+  <ul>
+    <li><strong>Sections:</strong> each section is its own card with a heading and a short preview. Members tap a card to read the rest, or tap <strong>Expand all</strong>.</li>
+    <li><strong>Single page:</strong> members see all your announcements on one page, with lines between the sections.</li>
+  </ul>
   <div class="grid gap-x-6 sm:grid-cols-2">
-    <Figure {...shots.announcements} variant="phone" />
-    <Figure {...shots.contacts} variant="phone" />
+    <Figure {...shots.announcementsSections} variant="phone" />
+    <Figure {...shots.announcementsPage} variant="phone" />
   </div>
+  <p>Pictures you add to an announcement, like a photo of the missionaries, show in both. A section with a heading but nothing under it stays hidden until you fill it in.</p>
+
+  <h3>Contacts</h3>
+  <p>Contacts lists each leader with buttons to text or call. Once your ward has more than five contacts, a search box appears at the top for names and callings.</p>
+  <Figure {...shots.contacts} variant="phone" />
 
   <h3>Settings</h3>
   <p>Members can pick Light, Dark, or Auto (to match their phone). Settings also shows a QR code for someone sitting nearby to scan, buttons to share or copy the link, and <strong>Add to Home Screen</strong> for next Sunday.</p>

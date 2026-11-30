@@ -21,12 +21,19 @@ export const shots = {
     alt: 'Phone screen of the redesigned program: a painting of Jesus Christ with children, with "Primary Program" and "December 6, 2026" over its bottom edge, then the leaders card, the opening hymn and prayer card, and the sacrament hymn card.',
     caption: '"Primary Program" on the image for a special Sunday. Painting: Christ and Children from around the World, by Del Parson.'
   },
-  announcements: {
-    src: `${IMAGE_DIR}/announcements.webp`,
+  announcementsSections: {
+    src: `${IMAGE_DIR}/announcements-sections.webp`,
     width: 780,
     height: 1688,
-    alt: 'The Announcements tab: "4 topics this week" with an Expand all button, the Ward Announcements topic opened to show two items, and Relief Society, Elders Quorum, and Youth topics closed, each showing a short preview.',
-    caption: 'One card per topic. Tap a card to read it.'
+    alt: 'The Announcements tab as sections: "5 topics this week" with an Expand all button. The Baptism card is open, showing a photo of two sister missionaries walking and an invitation to the baptism of Emma Lopez on Saturday, December 12, at the stake center. Ward Announcements, Missionary Lessons, and Relief Society cards are closed, each with a short preview.',
+    caption: 'Sections: one card per topic. Photo from the Church media library.'
+  },
+  announcementsPage: {
+    src: `${IMAGE_DIR}/announcements-page.webp`,
+    width: 780,
+    height: 1688,
+    alt: 'The Announcements tab as a single page: the Baptism heading, the photo of two sister missionaries, and the baptism invitation, then a line and the Ward Announcements list, then the Missionary Lessons heading with the top of a photo.',
+    caption: 'Single page: everything on one page.'
   },
   contacts: {
     src: `${IMAGE_DIR}/contacts.webp`,
