@@ -71,7 +71,7 @@ export const pages = {
     description:
       'What information Ward Program collects, how it is used and shared, how long it is kept, and how to access or delete it.',
     crumb: 'Privacy Policy',
-    updated: '2026-11-26',
+    updated: '2026-11-30',
     llmsSummary: 'Privacy Policy: data collected, service providers, retention, cookieless analytics, and privacy rights.'
   },
   terms: {

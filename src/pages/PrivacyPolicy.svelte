@@ -7,7 +7,7 @@
   /** @type {{ meta: import('./meta.js').PageMeta }} */
   let { meta } = $props();
 
-  const effective = new Date(`${LEGAL.effective}T12:00:00Z`).toLocaleDateString('en-US', {
+  const effective = new Date(`${LEGAL.privacyEffective}T12:00:00Z`).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -26,7 +26,7 @@
   title="Privacy Policy"
   intro={`How ${LEGAL.entity} collects, uses, shares, and protects information through ${BRAND}.`}
   crumb={meta.crumb}
-  updated={LEGAL.effective}
+  updated={LEGAL.privacyEffective}
   dateLabel="Effective"
 />
 
@@ -34,7 +34,7 @@
   <div class="rounded-xl border border-line bg-panel px-6 py-5">
     <h2 class="mt-0! mb-3! text-xl! md:text-2xl!">The short version</h2>
     <ul class="my-0!">
-      <li>We collect only what's needed to run {BRAND}: editors' email addresses, the program content your ward enters, billing status from Stripe, and messages you send us.</li>
+      <li>We collect only what's needed to run {BRAND}: editors' email addresses, the program content your ward enters, billing status from our payment processor, and messages you send us.</li>
       <li>We don't sell personal information, show ads, or use advertising or analytics cookies.</li>
       <li>Program pages aren't listed in any directory or search engine, but anyone with the link or QR code can view them, so only publish what you'd print on a paper program.</li>
       <li>You can delete your ward's data at any time, and we delete inactive wards' data after {LEGAL.inactiveRetentionMonths} months.</li>
@@ -64,7 +64,7 @@
 
   <h3>Technical and usage information</h3>
   <p>Our hosting and database providers automatically record technical information such as IP address, browser type, pages requested, and timestamps, which we use to operate and secure the Service.</p>
-  <p>We measure visits to the website, the editor, and ward program pages with Vercel Web Analytics, which doesn't use cookies, doesn't identify individual visitors, and doesn't track you across other websites. In our database we keep only weekly totals for each ward: how many times its program was viewed, roughly how many devices viewed it, and how many times its editor was opened.</p>
+  <p>We measure visits to the website, the editor, and ward program pages with a cookieless analytics service, which doesn't use cookies, doesn't identify individual visitors, and doesn't track you across other websites. We also measure how quickly pages load, in the same anonymous, cookieless way. In our database we keep only weekly totals for each ward: how many times its program was viewed, roughly how many devices viewed it, and how many times its editor was opened.</p>
 
   <h3>People who view a program</h3>
   <p>Members and visitors don't need an account to view a program, and we don't ask them for any information. Their visits are counted in the weekly totals described above, without identifying anyone, and appear in the technical logs.</p>
@@ -76,7 +76,7 @@
   <ul>
     <li>To provide the Service: store and display your program, run the editor, and let you invite other editors.</li>
     <li>To send service emails: sign-in links, password resets, invitations, billing notices, and replies to your messages. We don't send marketing email.</li>
-    <li>To manage your subscription with Stripe.</li>
+    <li>To manage your subscription through our payment processor.</li>
     <li>To keep the Service secure, prevent abuse, and fix problems.</li>
     <li>To understand, in aggregate, how the website, editor, and program pages are used so we can improve them.</li>
     <li>To comply with law and enforce our <a href="/terms">Terms of Service</a>.</li>
@@ -88,7 +88,7 @@
   <h2>6. How we share information</h2>
   <p>We don't sell personal information, and we don't share it for targeted advertising. We share it only:</p>
   <ul>
-    <li><strong>With service providers</strong> that run parts of the Service for us, under contracts that limit their use of it: Supabase (database and sign-in), Vercel (hosting and cookieless analytics), Stripe (payments), and Resend (email delivery).</li>
+    <li><strong>With service providers</strong> that run parts of the Service for us, under contracts that limit their use of it. They are based mainly in the United States: a cloud database and sign-in provider, a web hosting provider that also runs our cookieless analytics and page-speed measurement, an email delivery provider, and our payment processor, Stripe. Stripe also uses payment information to prevent fraud and meet its own legal obligations, as described in <a href="https://stripe.com/privacy">Stripe's Privacy Policy</a>. Email us for a current list of our service providers.</li>
     <li><strong>When required by law</strong>, such as a valid subpoena or court order, or to protect the rights, safety, or property of our users or others.</li>
     <li><strong>In a business transfer</strong>, such as a merger or sale of the Service, in which case this policy continues to apply to your information and we'll tell you before it's covered by a different policy.</li>
   </ul>
@@ -98,7 +98,7 @@
     <li><strong>Editor accounts:</strong> while the account is active. When an owner removes an editor, that editor's account is deleted.</li>
     <li><strong>Ward program data:</strong> while the ward's trial or subscription is active. If a ward cancels or its subscription lapses, we keep its data for {LEGAL.inactiveRetentionMonths} months so it can be restored, then delete it. An owner can delete the ward sooner at any time.</li>
     <li><strong>Billing records:</strong> as long as needed for tax and accounting obligations. Stripe keeps its own records under its privacy policy.</li>
-    <li><strong>Weekly usage totals:</strong> as long as the ward's program data, and deleted with it. Vercel keeps its own aggregate analytics data for a limited time under its retention policy.</li>
+    <li><strong>Weekly usage totals:</strong> as long as the ward's program data, and deleted with it. Our analytics provider keeps its own aggregate data for a limited time under its retention policy.</li>
     <li><strong>Messages you send us:</strong> up to {LEGAL.supportRetentionMonths} months.</li>
     <li><strong>Backups:</strong> deleted data can remain in encrypted backups for up to {LEGAL.backupDays} days before it is overwritten.</li>
   </ul>
