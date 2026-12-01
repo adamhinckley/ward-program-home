@@ -60,7 +60,7 @@ export const shots = {
     src: `${IMAGE_DIR}/editor-blocks.webp`,
     width: 1400,
     height: 1021,
-    alt: 'The Bulletin page in the editor: the Program blocks panel lists Image, Date, Center Text, Gap ("Start a new card in the program"), Leaders, Speaker, Prayer, Music, and Split Text. Beside it, the phone canvas shows an Image block, a Leaders block with four names, and a Gap block.',
+    alt: 'The Bulletin page in the editor: the Program blocks panel lists Image, Program Header ("Ward name and meeting date"), Center Text ("Section headings and centered text"), Gap ("Start a new card in the program"), Leaders, Speaker, Prayer, Music, and Split Text. Beside it, the phone canvas shows the Image block with its overlay switches and a Leaders block below.',
     caption: 'Drag blocks from Program blocks onto the phone canvas.'
   },
   imageSettings: {
@@ -69,6 +69,13 @@ export const shots = {
     height: 1012,
     alt: 'The Image block open in the editor: the image, its Image URL, "Show text on the image" switched on, "Beehive Ward" typed in the Text on the image box, and "Show the date on the image" switched on.',
     caption: 'The Image block, opened with its pencil button.'
+  },
+  programHeaderSettings: {
+    src: `${IMAGE_DIR}/editor-program-header.webp`,
+    width: 784,
+    height: 522,
+    alt: 'The Program Header block open in the editor: "Beehive Ward" and "December 6, 2026" previewed above a Ward Name input containing "Beehive Ward" and a "Show date" switch turned on.',
+    caption: 'The Program Header block keeps your ward name and Sunday date together.'
   },
   agendaNameBelowImage: {
     src: `${IMAGE_DIR}/agenda-name-below-image.webp`,
@@ -80,8 +87,8 @@ export const shots = {
   previewMode: {
     src: `${IMAGE_DIR}/editor-preview-mode.webp`,
     width: 1400,
-    height: 1177,
-    alt: 'The Bulletin page with Preview mode switched on: the Program blocks are dimmed, and the phone shows the redesigned program with Beehive Ward and the date on the image, the leaders card, the opening hymn and prayer card, and the tab bar.',
+    height: 1176,
+    alt: 'The Bulletin page with Preview mode switched on: the Program blocks panel (including Program Header and Gap) is dimmed, and the phone shows the redesigned program with Beehive Ward and the date on the image, the leaders card, the opening hymn and prayer card, and the sacrament hymn card.',
     caption: 'Preview mode shows the program as members see it.'
   }
 };
