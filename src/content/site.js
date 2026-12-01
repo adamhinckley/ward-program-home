@@ -13,6 +13,11 @@ export const CREATOR = {
   schemaId: 'https://pullclear.com/#organization'
 };
 
+export const OWNER = {
+  name: 'Adam Hinckley',
+  url: 'https://www.linkedin.com/in/adamhinckley'
+};
+
 // Facts the Privacy Policy and Terms rely on. Changing any of these changes a legal promise:
 // update that page's LEGAL.*Effective date and its `updated` date in meta.js (and email ward owners
 // if the change is material).
@@ -81,7 +86,7 @@ export const PRIVACY_POINTS = [
 export const NAV_LINKS = [
   { href: '/pricing', label: 'Pricing' },
   { href: '/ward-bulletin-alternatives', label: 'Compare' },
-  { href: '/how-to-make-a-sacrament-meeting-program', label: 'Guide' }
+  { href: '/articles', label: 'Articles' }
 ];
 
 export const FOOTER_LINKS = [
@@ -89,7 +94,9 @@ export const FOOTER_LINKS = [
   { href: '/pricing', label: 'Pricing' },
   { href: '/private-ward-program', label: 'Privacy and security' },
   { href: '/ward-bulletin-alternatives', label: 'WardBullet and Ward Bulletin App alternatives' },
+  { href: '/articles', label: 'Articles' },
   { href: '/how-to-make-a-sacrament-meeting-program', label: 'How to make a sacrament meeting program' },
+  { href: '/redesigned-ward-program', label: 'The redesigned program' },
   { href: LINKS.programDemo, label: 'Program demo' },
   { href: LINKS.editorDemo, label: 'Editor demo' },
   { href: '/privacy-policy', label: 'Privacy Policy' },
