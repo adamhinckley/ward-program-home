@@ -13,6 +13,11 @@ export const CREATOR = {
   schemaId: 'https://pullclear.com/#organization'
 };
 
+export const OWNER = {
+  name: 'Adam Hinckley',
+  url: 'https://www.linkedin.com/in/adamhinckley'
+};
+
 // Facts the Privacy Policy and Terms rely on. Changing any of these changes a legal promise:
 // update that page's LEGAL.*Effective date and its `updated` date in meta.js (and email ward owners
 // if the change is material).

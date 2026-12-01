@@ -3,7 +3,7 @@
   import CtaBand from '../lib/CtaBand.svelte';
   import Seo from '../lib/Seo.svelte';
   import { crumbsFor, organization, webApplication, webPage, website } from '../lib/schema.js';
-  import { PRICE, PRIVACY_POINTS } from '../content/site.js';
+  import { OWNER, PRICE, PRIVACY_POINTS } from '../content/site.js';
 
   /** @type {{ meta: import('./meta.js').PageMeta }} */
   let { meta } = $props();
@@ -45,7 +45,7 @@
   </ul>
 
   <h2>Who runs Ward Program</h2>
-  <p>Ward Program is made by <a href="https://pullclear.com" rel="noopener">Pull Clear Software</a>, owned and run by Adam Hinckley. Each ward's {PRICE.display} a {PRICE.period} pays for the servers, storage, and email that keep it running, so there are no ads and no reason to draw traffic to ward pages. It is not an official website or product of The Church of Jesus Christ of Latter-day Saints.</p>
+  <p>Ward Program is made by <a href="https://pullclear.com" rel="noopener">Pull Clear Software</a>, owned and run by <a href={OWNER.url} rel="noopener">{OWNER.name}</a>. Each ward's {PRICE.display} a {PRICE.period} pays for the servers, storage, and email that keep it running, so there are no ads and no reason to draw traffic to ward pages. It is not an official website or product of The Church of Jesus Christ of Latter-day Saints.</p>
   <p>See <a href="/pricing">pricing</a> or <a href="/ward-bulletin-alternatives">how Ward Program compares to other bulletin tools</a>.</p>
 </article>
 

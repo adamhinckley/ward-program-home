@@ -1,4 +1,4 @@
-import { CREATOR, LINKS, PRICE } from './site.js';
+import { CREATOR, LINKS, OWNER, PRICE } from './site.js';
 
 /** @typedef {{ type: 'text', value: string }} TextFragment */
 /** @typedef {{ type: 'strong', value: string }} StrongFragment */
@@ -143,9 +143,9 @@ export const homeFaq = [
       [
         text('Ward Program is made by '),
         link(CREATOR.url, CREATOR.name),
-        text(
-          ', owned and run by Adam Hinckley. It is not an official product of The Church of Jesus Christ of Latter-day Saints.'
-        )
+        text(', owned and run by '),
+        link(OWNER.url, OWNER.name),
+        text('. It is not an official product of The Church of Jesus Christ of Latter-day Saints.')
       ]
     ]
   }
