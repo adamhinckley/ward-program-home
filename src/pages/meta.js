@@ -27,7 +27,7 @@ export const pages = {
     description:
       `Private weekly sacrament meeting programs for Latter-day Saint wards. No public listing, no app download, QR code sharing. ${PRICE.display}/month per ward, ${PRICE.trialDays}-day free trial.`,
     crumb: 'Home',
-    updated: '2026-11-30',
+    updated: '2026-12-02',
     llmsSummary: 'What Ward Program is, features, comparison table, and FAQ.'
   },
   pricing: {
@@ -63,7 +63,7 @@ export const pages = {
     description:
       "Guides for putting together your ward's sacrament meeting program, and what's new in Ward Program.",
     crumb: 'Articles',
-    updated: '2026-11-30',
+    updated: '2026-12-02',
     llmsSummary: 'A list of every article: how-to guides and product updates.'
   },
   guide: {
@@ -85,6 +85,16 @@ export const pages = {
     published: '2026-11-30',
     updated: '2026-12-01',
     llmsSummary: 'The redesigned member program (rolling out to wards gradually): tabs, agenda cards, Program Header, Gap blocks, Leaders, and text on the image.'
+  },
+  examplePrograms: {
+    path: '/example-ward-programs',
+    title: 'Example Ward Programs from 17 Latter-day Saint YouTube Channels',
+    description:
+      'Made-up sacrament meeting programs for Ward Radio, FAIR, Saints Unscripted, Don’t Miss This, and more. Open any of them to see what members see on their phones.',
+    crumb: 'Example programs',
+    published: '2026-12-02',
+    updated: '2026-12-02',
+    llmsSummary: 'Example programs, just for fun, for 17 Latter-day Saint YouTube channels, each one live in Ward Program, with links to the channels.'
   },
   privacyPolicy: {
     path: '/privacy-policy',
@@ -115,4 +125,4 @@ export const pages = {
 };
 
 /** Pages that belong in the sitemap and llms.txt, in display order. */
-export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.alternatives, pages.articles, pages.guide, pages.programRedesign, pages.privacyPolicy, pages.terms];
+export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.alternatives, pages.articles, pages.guide, pages.programRedesign, pages.examplePrograms, pages.privacyPolicy, pages.terms];
