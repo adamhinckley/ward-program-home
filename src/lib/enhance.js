@@ -32,12 +32,19 @@ export function enhance() {
   hideHeaderWhileScrollingDown();
 }
 
-/** Scroll distance, in px, that counts as a change of direction (ignores small jitter). */
+/** Scroll, in px, in one direction before the header reacts (ignores small jitter). */
 const SCROLL_THRESHOLD = 8;
+const SLIDE = 'translate 200ms ease-out';
 
 /**
- * The sticky header slides out of view while the page scrolls down and comes back as soon as
- * it scrolls up. It stays put until the page has scrolled past it, and while focus is inside it.
+ * The header leaves as soon as the page scrolls down and comes back when it scrolls up.
+ *
+ * It has three states:
+ * - in the page (`relative`): the browser scrolls it away with the page, so there is no wait
+ *   and no lag. This is how every page loads.
+ * - pinned (`sticky`, in view): after a scroll up, past the header's own spot, it slides in.
+ * - unpinned (`sticky`, pulled up out of view): a scroll down while pinned slides it out. Near
+ *   the top, where sliding out would leave a gap, it settles back into the page instead.
  */
 function hideHeaderWhileScrollingDown() {
   const header = document.querySelector('[data-site-header]');
@@ -45,34 +52,176 @@ function hideHeaderWhileScrollingDown() {
   if (!(header instanceof HTMLElement) || !main) {
     return;
   }
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  let lastY = window.scrollY;
-  let frame = 0;
-
-  const update = () => {
-    frame = 0;
-    const y = Math.max(0, window.scrollY);
-    const delta = y - lastY;
-    if (Math.abs(delta) < SCROLL_THRESHOLD) {
-      return;
-    }
-    lastY = y;
-    // main starts right below the header, so before that point the header is still in place.
-    const pastHeader = y > main.offsetTop;
-    const hide = delta > 0 && pastHeader && !header.contains(document.activeElement);
-    header.toggleAttribute('data-hidden', hide);
+  /** @type {'page' | 'pinned' | 'unpinned'} */
+  let state = 'page';
+  // Where the header's spot in the page starts and ends. They only change on resize (the
+  // phone layout's second nav row, a wrapping banner) or once fonts load.
+  let headerTop = 0;
+  let headerBottom = 0;
+  const measure = () => {
+    headerBottom = main.offsetTop;
+    headerTop = headerBottom - header.offsetHeight;
   };
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!frame) {
-        frame = requestAnimationFrame(update);
-      }
-    },
-    { passive: true },
-  );
+  // Safari's rubber-band overscroll reports positions past either end of the page. Clamping
+  // keeps the bounce back from the bottom from reading as a scroll up.
+  const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  /** @param {number} max */
+  const scrollTop = (max) => Math.min(max, Math.max(0, window.scrollY));
 
-  // Keyboard users tabbing into the nav should always see it.
-  header.addEventListener('focusin', () => header.removeAttribute('data-hidden'));
+  let lastY = 0;
+  let lastMax = 0;
+  // Where the current scroll direction began, and which way it is going.
+  let turnY = 0;
+  let direction = 0;
+  const resync = () => {
+    lastMax = maxScroll();
+    lastY = turnY = scrollTop(lastMax);
+    direction = 0;
+  };
+
+  const slide = () => (reduceMotion.matches ? '' : SLIDE);
+
+  /** @param {boolean} animate */
+  const putInPage = (animate) => {
+    const glide = animate && Boolean(slide());
+    const from = glide ? header.getBoundingClientRect().top : 0;
+    header.style.transition = '';
+    header.style.translate = '';
+    header.style.position = 'relative';
+    state = 'page';
+    if (!glide) {
+      return;
+    }
+    const to = header.getBoundingClientRect().top;
+    if (from > to) {
+      // Start where it was on screen and glide up into its spot. (If it was above its spot,
+      // mid slide-in, snapping into place is already right.)
+      header.style.translate = `0 ${from - to}px`;
+      void header.offsetHeight;
+      header.style.transition = slide();
+      header.style.translate = '';
+    }
+  };
+
+  const pin = () => {
+    if (state === 'page') {
+      // Out of view in the page: become sticky just above the screen, then slide down.
+      header.style.transition = '';
+      header.style.position = '';
+      header.style.translate = '0 -100%';
+      void header.offsetHeight;
+    }
+    header.style.transition = slide();
+    header.style.translate = '';
+    state = 'pinned';
+  };
+
+  const unpin = () => {
+    header.style.transition = slide();
+    header.style.position = '';
+    header.style.translate = '0 -100%';
+    state = 'unpinned';
+  };
+
+  // Keyboard focus in the nav keeps it in view. Mouse clicks don't count, so a click (or a
+  // Cmd+click that opens a new tab) neither moves the link nor keeps the header pinned.
+  const keyboardFocusInside = () => header.querySelector(':focus-visible') !== null;
+
+  const scrolledDown = (y) => {
+    if (state !== 'pinned' || keyboardFocusInside()) {
+      return;
+    }
+    if (y > headerBottom) {
+      unpin();
+    } else {
+      putInPage(true);
+    }
+  };
+
+  const scrolledUp = (y) => {
+    // At or above headerBottom, onScroll has already put it in its spot.
+    if (y > headerBottom && state !== 'pinned') {
+      pin();
+    }
+  };
+
+  const onScroll = () => {
+    const max = maxScroll();
+    const y = scrollTop(max);
+
+    // Wherever the header's spot in the page is on screen, the header has to be in it, or
+    // there's a blank gap. These run before anything else can return early.
+    // Only putInPage(true) leaves a transition on a header in the page: it is gliding up into
+    // its spot (or has finished, when ending it changes nothing). It sits below that spot.
+    const gliding = state === 'page' && header.style.transition !== '';
+    if (y <= headerTop) {
+      if (state !== 'page' || gliding) {
+        putInPage(false);
+      }
+      resync();
+      return;
+    }
+    // A header still sliding in (pinned) can fall behind a fast scroll up: once its spot in
+    // the page passes it, it rides in that spot instead.
+    if (
+      y <= headerBottom &&
+      (state === 'unpinned' ||
+        (gliding && y < lastY) ||
+        (state === 'pinned' && header.getBoundingClientRect().top < headerTop - y))
+    ) {
+      putInPage(false);
+    }
+
+    // scrollY can be fractional while scrollHeight is rounded, hence the 1px slack.
+    const shrunk = max < lastMax && max - y <= 1 && y < lastY;
+    lastMax = max;
+    if (shrunk) {
+      // The page got shorter under the reader (a FAQ answer closed, the address bar hid):
+      // the browser moved the page, the reader didn't scroll up.
+      lastY = turnY = y;
+      direction = 0;
+      return;
+    }
+    const moved = Math.sign(y - lastY);
+    if (moved && moved !== direction) {
+      direction = moved;
+      turnY = lastY;
+    }
+    lastY = y;
+    if (Math.abs(y - turnY) < SCROLL_THRESHOLD) {
+      return;
+    }
+    if (direction > 0) {
+      scrolledDown(y);
+    } else {
+      scrolledUp(y);
+    }
+  };
+
+  const onResize = () => {
+    measure();
+    resync();
+    if (state === 'unpinned' && lastY <= headerBottom) {
+      putInPage(false);
+    }
+  };
+
+  measure();
+  resync();
+  header.style.position = 'relative';
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onResize, { passive: true });
+  window.addEventListener('load', measure, { once: true });
+
+  header.addEventListener('focusin', () => {
+    if (!keyboardFocusInside()) {
+      return;
+    }
+    if (state === 'unpinned' || (state === 'page' && scrollTop(maxScroll()) > headerBottom)) {
+      pin();
+    }
+  });
 }
