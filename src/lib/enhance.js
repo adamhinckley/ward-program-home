@@ -28,4 +28,51 @@ export function enhance() {
   document.querySelectorAll('[data-current-year]').forEach((el) => {
     el.textContent = year;
   });
+
+  hideHeaderWhileScrollingDown();
+}
+
+/** Scroll distance, in px, that counts as a change of direction (ignores small jitter). */
+const SCROLL_THRESHOLD = 8;
+
+/**
+ * The sticky header slides out of view while the page scrolls down and comes back as soon as
+ * it scrolls up. It stays put until the page has scrolled past it, and while focus is inside it.
+ */
+function hideHeaderWhileScrollingDown() {
+  const header = document.querySelector('[data-site-header]');
+  const main = document.getElementById('main');
+  if (!(header instanceof HTMLElement) || !main) {
+    return;
+  }
+
+  let lastY = window.scrollY;
+  let frame = 0;
+
+  const update = () => {
+    frame = 0;
+    const y = Math.max(0, window.scrollY);
+    const delta = y - lastY;
+    if (Math.abs(delta) < SCROLL_THRESHOLD) {
+      return;
+    }
+    lastY = y;
+    // main starts right below the header, so before that point the header is still in place.
+    const pastHeader = y > main.offsetTop;
+    const hide = delta > 0 && pastHeader && !header.contains(document.activeElement);
+    header.toggleAttribute('data-hidden', hide);
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!frame) {
+        frame = requestAnimationFrame(update);
+      }
+    },
+    { passive: true },
+  );
+
+  // Keyboard users tabbing into the nav should always see it.
+  header.addEventListener('focusin', () => header.removeAttribute('data-hidden'));
 }
