@@ -9,6 +9,11 @@ import { pages } from '../pages/meta.js';
 /** @type {ArticleItem[]} */
 export const articles = [
   {
+    page: pages.wardBulletin,
+    title: 'How to make a digital ward bulletin',
+    summary: 'Bulletin or program, what to put in it, how to move it to phones with a QR code, and how to keep it private.'
+  },
+  {
     page: pages.programRedesign,
     title: 'The redesigned ward program',
     summary: 'Bottom tabs, an agenda split into cards, the new Program Header, Gap, Leaders, Speaker, and Prayer blocks, and a title on the image.'

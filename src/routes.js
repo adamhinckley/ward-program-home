@@ -4,6 +4,7 @@ import Privacy from './pages/Privacy.svelte';
 import Alternatives from './pages/Alternatives.svelte';
 import Articles from './pages/Articles.svelte';
 import Guide from './pages/Guide.svelte';
+import WardBulletin from './pages/WardBulletin.svelte';
 import ProgramRedesign from './pages/ProgramRedesign.svelte';
 import PrivacyPolicy from './pages/PrivacyPolicy.svelte';
 import Terms from './pages/Terms.svelte';
@@ -21,6 +22,7 @@ export const routes = [
   { meta: pages.alternatives, component: Alternatives, file: 'ward-bulletin-alternatives.html' },
   { meta: pages.articles, component: Articles, file: 'articles.html' },
   { meta: pages.guide, component: Guide, file: 'how-to-make-a-sacrament-meeting-program.html' },
+  { meta: pages.wardBulletin, component: WardBulletin, file: 'digital-ward-bulletin.html' },
   { meta: pages.programRedesign, component: ProgramRedesign, file: 'redesigned-ward-program.html' },
   { meta: pages.privacyPolicy, component: PrivacyPolicy, file: 'privacy-policy.html' },
   { meta: pages.terms, component: Terms, file: 'terms.html' },
