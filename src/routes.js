@@ -5,6 +5,7 @@ import Alternatives from './pages/Alternatives.svelte';
 import Articles from './pages/Articles.svelte';
 import Guide from './pages/Guide.svelte';
 import ProgramRedesign from './pages/ProgramRedesign.svelte';
+import ExamplePrograms from './pages/ExamplePrograms.svelte';
 import PrivacyPolicy from './pages/PrivacyPolicy.svelte';
 import Terms from './pages/Terms.svelte';
 import NotFound from './pages/NotFound.svelte';
@@ -22,6 +23,7 @@ export const routes = [
   { meta: pages.articles, component: Articles, file: 'articles.html' },
   { meta: pages.guide, component: Guide, file: 'how-to-make-a-sacrament-meeting-program.html' },
   { meta: pages.programRedesign, component: ProgramRedesign, file: 'redesigned-ward-program.html' },
+  { meta: pages.examplePrograms, component: ExamplePrograms, file: 'example-ward-programs.html' },
   { meta: pages.privacyPolicy, component: PrivacyPolicy, file: 'privacy-policy.html' },
   { meta: pages.terms, component: Terms, file: 'terms.html' },
   { meta: pages.notFound, component: NotFound, file: '404.html' }
