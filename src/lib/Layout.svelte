@@ -28,7 +28,8 @@
   </div>
 
   <!-- ── Navigation ── -->
-  <header class="sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur-md">
+  <!-- enhance() lets the header scroll away with the page and slides it back in on a scroll up. -->
+  <header data-site-header class="sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur-md">
     <nav aria-label="Main">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-8">
       <a href="/" class="flex items-center gap-2.5 no-underline">
