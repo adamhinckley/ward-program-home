@@ -1,5 +1,5 @@
 <script>
-  import { BRAND } from '../content/site.js';
+  import { APP_URL, BRAND } from '../content/site.js';
   import { absoluteUrl, jsonLdScript } from './schema.js';
 
   /** @type {{ title: string, description: string, path: string, schema?: object[], noindex?: boolean, ogType?: 'website' | 'article' }} */
@@ -13,6 +13,7 @@
 <svelte:head>
   <title>{title}</title>
   <meta name="description" content={description} />
+  <link rel="dns-prefetch" href={APP_URL} />
   {#if noindex}
     <meta name="robots" content="noindex" />
   {:else}

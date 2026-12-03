@@ -2,7 +2,10 @@
 // Change a fact here and every surface that mentions it updates on the next build.
 
 export const SITE_URL = 'https://www.wardprogram.com';
-export const APP_URL = 'https://app.wardprogram.com';
+// The app that Sign up, Log in and the demos open. The dev site's build points them at the dev app with
+// VITE_APP_URL (set for Preview in Vercel); production leaves it unset. `?.` because
+// scripts/generate-og-image.mjs imports this file in plain Node, outside Vite.
+export const APP_URL = (import.meta.env?.VITE_APP_URL || 'https://app.wardprogram.com').replace(/\/+$/, '');
 
 export const BRAND = 'Ward Program';
 // Matches the Organization entity pullclear.com publishes in its own JSON-LD, so search engines merge them.
