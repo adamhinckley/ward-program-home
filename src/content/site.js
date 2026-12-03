@@ -4,8 +4,13 @@
 export const SITE_URL = 'https://www.wardprogram.com';
 // The app that Sign up, Log in and the demos open. The dev site's build points them at the dev app with
 // VITE_APP_URL (set for Preview in Vercel); production leaves it unset. `?.` because
-// scripts/generate-og-image.mjs imports this file in plain Node, outside Vite.
-export const APP_URL = (import.meta.env?.VITE_APP_URL || 'https://app.wardprogram.com').replace(/\/+$/, '');
+// scripts/generate-og-image.mjs imports this file in plain Node, outside Vite. A value that isn't an
+// http(s) URL fails the build rather than shipping broken links.
+const appUrlOverride = import.meta.env?.VITE_APP_URL?.trim();
+if (appUrlOverride && !/^https?:\/\/[^/\s]+/i.test(appUrlOverride)) {
+  throw new Error(`VITE_APP_URL must be an http(s) URL, got ${JSON.stringify(appUrlOverride)}`);
+}
+export const APP_URL = (appUrlOverride || 'https://app.wardprogram.com').replace(/\/+$/, '');
 
 export const BRAND = 'Ward Program';
 // Matches the Organization entity pullclear.com publishes in its own JSON-LD, so search engines merge them.
