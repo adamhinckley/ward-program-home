@@ -7,7 +7,7 @@
 
   const url = $derived(absoluteUrl(path));
   const image = absoluteUrl('/og-image.png');
-  const imageAlt = 'Ward Program — private, simple sacrament meeting programs for LDS wards';
+  const imageAlt = 'Ward Program — private, simple sacrament meeting programs for Latter-day Saint wards';
 </script>
 
 <svelte:head>

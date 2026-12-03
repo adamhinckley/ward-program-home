@@ -104,6 +104,7 @@ export const FOOTER_LINKS = [
   { href: '/ward-bulletin-alternatives', label: 'WardBullet and Ward Bulletin App alternatives' },
   { href: '/articles', label: 'Articles' },
   { href: '/how-to-make-a-sacrament-meeting-program', label: 'How to make a sacrament meeting program' },
+  { href: '/digital-ward-bulletin', label: 'How to make a digital ward bulletin' },
   { href: '/redesigned-ward-program', label: 'The redesigned program' },
   { href: LINKS.programDemo, label: 'Program demo' },
   { href: LINKS.editorDemo, label: 'Editor demo' },

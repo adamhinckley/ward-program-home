@@ -23,11 +23,11 @@ import { PRICE } from '../content/site.js';
 export const pages = {
   home: {
     path: '/',
-    title: 'Ward Program — Private Sacrament Meeting Programs for LDS Wards',
+    title: 'Ward Program — Private Sacrament Meeting Programs and Ward Bulletins',
     description:
-      `Private weekly sacrament meeting programs for Latter-day Saint wards. No public listing, no app download, QR code sharing. ${PRICE.display}/month per ward, ${PRICE.trialDays}-day free trial.`,
+      `Private sacrament meeting programs and ward bulletins for Latter-day Saint wards. No public listing, no app, QR code sharing. ${PRICE.display}/mo, ${PRICE.trialDays}-day free trial.`,
     crumb: 'Home',
-    updated: '2026-11-30',
+    updated: '2026-12-02',
     llmsSummary: 'What Ward Program is, features, comparison table, and FAQ.'
   },
   pricing: {
@@ -63,7 +63,7 @@ export const pages = {
     description:
       "Guides for putting together your ward's sacrament meeting program, and what's new in Ward Program.",
     crumb: 'Articles',
-    updated: '2026-11-30',
+    updated: '2026-12-02',
     llmsSummary: 'A list of every article: how-to guides and product updates.'
   },
   guide: {
@@ -85,6 +85,16 @@ export const pages = {
     published: '2026-11-30',
     updated: '2026-12-01',
     llmsSummary: 'The redesigned member program (rolling out to wards gradually): tabs, agenda cards, Program Header, Gap blocks, Leaders, and text on the image.'
+  },
+  wardBulletin: {
+    path: '/digital-ward-bulletin',
+    title: 'How to Make a Digital Ward Bulletin for Sacrament Meeting',
+    description:
+      'A ward bulletin is your sacrament meeting program. What to include, how to move it to phones with a QR code, and how to keep it private.',
+    crumb: 'How to make a digital ward bulletin',
+    published: '2026-12-02',
+    updated: '2026-12-02',
+    llmsSummary: 'Ward bulletin vs. program, what a bulletin includes, moving it to phones with a QR code, and keeping it private.'
   },
   privacyPolicy: {
     path: '/privacy-policy',
@@ -115,4 +125,4 @@ export const pages = {
 };
 
 /** Pages that belong in the sitemap and llms.txt, in display order. */
-export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.alternatives, pages.articles, pages.guide, pages.programRedesign, pages.privacyPolicy, pages.terms];
+export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.alternatives, pages.articles, pages.guide, pages.wardBulletin, pages.programRedesign, pages.privacyPolicy, pages.terms];
