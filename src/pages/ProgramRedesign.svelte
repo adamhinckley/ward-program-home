@@ -29,7 +29,7 @@
 
 <article class="article mx-auto box-content max-w-3xl px-4 py-12 md:px-8 md:py-16">
   <aside aria-label="Availability" class="rounded-xl border border-warm-line bg-warm px-5 py-4 text-base leading-relaxed text-ink-soft">
-    <p class="m-0!"><strong>Rolling out ward by ward.</strong> The redesign is turning on a few wards at a time, so yours may not have it yet. You'll know it's on when the Divider block in your editor changes to Gap and Program Header replaces Date. To ask about your ward, send a note from Contact Us in the editor.</p>
+    <p class="m-0!"><strong>On for every ward.</strong> Your program already uses the new layout. Turn on Preview mode on the Bulletin page to see it the way members do.</p>
   </aside>
 
   <h2>What members see</h2>

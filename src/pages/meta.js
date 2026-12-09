@@ -83,8 +83,8 @@ export const pages = {
       'What members see in the redesigned sacrament meeting program, and how to set it up with Program Header, Gap blocks, Leaders, and text on the image.',
     crumb: 'The redesigned program',
     published: '2026-11-30',
-    updated: '2026-12-01',
-    llmsSummary: 'The redesigned member program (rolling out to wards gradually): tabs, agenda cards, Program Header, Gap blocks, Leaders, and text on the image.'
+    updated: '2026-12-08',
+    llmsSummary: 'The redesigned member program, on for every ward: tabs, agenda cards, Program Header, Gap blocks, Leaders, and text on the image.'
   },
   wardBulletin: {
     path: '/digital-ward-bulletin',
