@@ -84,7 +84,7 @@ export const pages = {
     crumb: 'The redesigned program',
     published: '2026-11-30',
     updated: '2026-12-08',
-    llmsSummary: 'The redesigned member program, on for every ward: tabs, agenda cards, Program Header, Gap blocks, Leaders, and text on the image.'
+    llmsSummary: 'The redesigned member program: tabs, agenda cards, Program Header, Gap blocks, Leaders, and text on the image.'
   },
   wardBulletin: {
     path: '/digital-ward-bulletin',

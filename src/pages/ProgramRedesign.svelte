@@ -28,10 +28,6 @@
 />
 
 <article class="article mx-auto box-content max-w-3xl px-4 py-12 md:px-8 md:py-16">
-  <aside aria-label="Availability" class="rounded-xl border border-warm-line bg-warm px-5 py-4 text-base leading-relaxed text-ink-soft">
-    <p class="m-0!"><strong>On for every ward.</strong> Your program already uses the new layout. Turn on Preview mode on the Bulletin page to see it the way members do.</p>
-  </aside>
-
   <h2>What members see</h2>
   <p>Four tabs along the bottom of the screen switch between Agenda, Announcements, Contacts, and Settings.</p>
   <Figure {...shots.agendaTextOnImage} variant="phone" eager />
