@@ -41,7 +41,7 @@
       Trusted by 50+ wards
     </p>
     <h1 class="mb-6 text-4xl font-bold leading-tight tracking-tight text-ink md:text-5xl lg:text-6xl">The private sacrament meeting program your ward deserves</h1>
-    <p class="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">Ward Program lets you create, share, and manage your ward's weekly sacrament meeting program with complete privacy. Built for wards and branches of The Church of Jesus Christ of Latter-day Saints. No public listings. No app download required.</p>
+    <p class="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">Ward Program is a web app for creating, sharing, and managing your ward's weekly sacrament meeting program with complete privacy. Built for wards and branches of The Church of Jesus Christ of Latter-day Saints (LDS). Works like an app on any phone, with nothing to download. No public listings.</p>
     <div class="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4">
       <OutlineButton
         href={LINKS.signUp}
@@ -87,7 +87,7 @@
   <div class="mx-auto max-w-6xl">
     <div class="mb-12 text-center">
       <h2 id="features-heading" class="mb-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">Everything your ward needs</h2>
-      <p class="mx-auto max-w-2xl text-base text-muted md:text-lg">Simple tools built specifically for sacrament meeting programs — nothing more, nothing less.</p>
+      <p class="mx-auto max-w-2xl text-base text-muted md:text-lg">Simple tools built for LDS sacrament meeting programs and ward bulletins — nothing more, nothing less.</p>
     </div>
     <div class="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
       <FeatureCard
@@ -100,7 +100,7 @@
       </FeatureCard>
       <FeatureCard
         title="QR code sharing"
-        body="Generate a custom QR code for your church building. Members scan and view — no account, no app download, no friction."
+        body="Generate a custom QR code for your church building. Members scan and view on their phones — no account, no download, no friction."
       >
         {#snippet icon()}
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="8" height="8" rx="1"/><rect x="14" y="2" width="8" height="8" rx="1"/><rect x="2" y="14" width="8" height="8" rx="1"/><path d="M14 14h2v2h-2z"/><path d="M20 14h2v2h-2z"/><path d="M14 20h2v2h-2z"/><path d="M20 20h2v2h-2z"/><path d="M17 17h2v2h-2z"/></svg>
@@ -108,7 +108,7 @@
       </FeatureCard>
       <FeatureCard
         title="Works on any phone"
-        body="Members get instant access in any mobile browser. They can save it to their home screen for each Sunday."
+        body="Opens like an app in any mobile browser on iPhone or Android. Members can save it to their home screen for each Sunday."
       >
         {#snippet icon()}
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
@@ -161,7 +161,7 @@
       <li class="flex flex-col items-center text-center">
         <div aria-hidden="true" class="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-navy text-lg font-bold text-white">3</div>
         <h3 class="mb-2 text-lg font-semibold text-ink">Members view on their phones</h3>
-        <p class="m-0 text-sm leading-relaxed text-muted">Members scan the QR code — no app download needed. Save to home screen for instant access each week.</p>
+        <p class="m-0 text-sm leading-relaxed text-muted">Members scan the QR code and the program opens right in their browser. Save to home screen for instant access each week.</p>
       </li>
     </ol>
     <p class="mt-10 text-center text-base text-muted">New to putting the program together? Read <a href="/how-to-make-a-sacrament-meeting-program" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">how to make a sacrament meeting program</a>.</p>

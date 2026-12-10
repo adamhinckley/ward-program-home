@@ -7,17 +7,17 @@
 // .github/workflows/indexnow.yml runs it with --from after every production deploy.
 //
 // Usage:
-//   node scripts/indexnow.mjs --from <commit>       pages added, removed, or whose `updated` date
-//                                                   changed in src/pages/meta.js since that commit
-//   node scripts/indexnow.mjs --since 2026-11-28    pages whose sitemap <lastmod> is on or after that date
-//   node scripts/indexnow.mjs --all                 every page in the sitemap
-//   add --dry-run to print the URLs without sending them
+//   npm run indexnow -- --from <commit>
+//   npm run indexnow -- --since 2026-12-10
+//   npm run indexnow -- --all
+//   (prefix with INDEXNOW_KEY=<key> to override public/<32 hex>.txt; add --dry-run to preview)
 //
 // A page counts as changed only when its `updated` date in src/pages/meta.js changes, so bump
 // that date when you change a page's copy, or the page won't be sent.
 //
-// The key is the public/<32 hex chars>.txt file. It isn't a secret: IndexNow checks that the
-// file is served from the site to prove we own it.
+// Reads the key from the INDEXNOW_KEY environment variable when set, and falls back to the
+// public/<32 hex chars>.txt file if INDEXNOW_KEY isn't set. Note that IndexNow keys are served
+// publicly at https://www.wardprogram.com/<key>.txt to verify site ownership.
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
@@ -171,9 +171,16 @@ async function liveSitemap() {
 }
 
 async function findKey() {
+  const envKey = process.env.INDEXNOW_KEY?.trim();
+  if (envKey) {
+    if (!/^[a-zA-Z0-9-]{8,128}$/.test(envKey)) {
+      fail('INDEXNOW_KEY must be 8-128 letters, digits, or hyphens (IndexNow key format).');
+    }
+    return envKey;
+  }
   const keyFiles = (await readdir(path.join(root, 'public'))).filter((name) => /^[0-9a-f]{32}\.txt$/.test(name));
   if (keyFiles.length !== 1) {
-    fail(`Expected exactly one IndexNow key file (public/<32 hex>.txt), found ${keyFiles.length}.`);
+    fail(`Set INDEXNOW_KEY or provide exactly one public/<32 hex>.txt file (found ${keyFiles.length}).`);
   }
   return keyFiles[0].replace(/\.txt$/, '');
 }

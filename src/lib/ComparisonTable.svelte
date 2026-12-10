@@ -25,7 +25,7 @@
       <div class="mb-3 grid grid-cols-2 gap-3">
         <div class="flex items-center gap-2 text-sm"><Mark value={row.isPrivate} yes="Private" no="Publicly searchable" showLabel /></div>
         <div class="flex items-center gap-2 text-sm"><Mark value={row.hasQr} yes="QR built-in" no="No QR" unknown="QR not advertised" showLabel /></div>
-        <div class="flex items-center gap-2 text-sm"><Mark value={row.noApp} yes="No app needed" no="App required" showLabel /></div>
+        <div class="flex items-center gap-2 text-sm"><Mark value={row.noApp} yes="No download needed" no="Download required" showLabel /></div>
         <div class="flex items-center gap-2 text-sm"><span class="font-semibold text-ink">{row.cost}</span></div>
       </div>
       <p class="m-0 text-sm leading-relaxed text-muted">{row.notes}</p>
@@ -42,7 +42,7 @@
         <th scope="col" class="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-muted">Solution</th>
         <th scope="col" class="px-5 py-3.5 text-center text-xs font-semibold uppercase tracking-wider text-muted">Private</th>
         <th scope="col" class="px-5 py-3.5 text-center text-xs font-semibold uppercase tracking-wider text-muted">QR Code</th>
-        <th scope="col" class="px-5 py-3.5 text-center text-xs font-semibold uppercase tracking-wider text-muted">No App</th>
+        <th scope="col" class="px-5 py-3.5 text-center text-xs font-semibold uppercase tracking-wider text-muted">No Download</th>
         <th scope="col" class="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-muted">Cost</th>
         <th scope="col" class="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-muted">Notes</th>
       </tr>
@@ -64,7 +64,7 @@
           </th>
           <td class="px-5 py-4 text-center"><Mark value={row.isPrivate} yes="Private" no="Publicly searchable" size={20} center /></td>
           <td class="px-5 py-4 text-center"><Mark value={row.hasQr} yes="QR code built in" no="No QR code" unknown="Not advertised" size={20} center /></td>
-          <td class="px-5 py-4 text-center"><Mark value={row.noApp} yes="No app needed" no="App required" size={20} center /></td>
+          <td class="px-5 py-4 text-center"><Mark value={row.noApp} yes="No download needed" no="Download required" size={20} center /></td>
           <td class="px-5 py-4">
             <span class={row.featured ? 'font-semibold text-ink' : 'text-ink-soft'}>{row.cost}</span>
           </td>

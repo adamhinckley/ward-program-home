@@ -41,3 +41,22 @@ If you have state that's important to retain within a component, consider creati
 import { writable } from 'svelte/store'
 export default writable(0)
 ```
+
+## IndexNow (Search Engine Ping)
+
+After a production deploy, `.github/workflows/indexnow.yml` notifies IndexNow (Bing, Yandex, Seznam, Naver, Yep) of pages whose `updated` date changed in `src/pages/meta.js`.
+
+To run it by hand:
+
+```bash
+# Dry run: see which URLs would be sent
+npm run indexnow -- --all --dry-run
+
+# Send every URL in the live sitemap
+npm run indexnow -- --all
+
+# Send only pages updated on or after a date
+npm run indexnow -- --since 2026-12-10
+```
+
+By default, IndexNow uses the committed `public/<32-hex>.txt` key file (public by design, since IndexNow fetches it from the site to verify ownership). You can optionally override it by setting `INDEXNOW_KEY` to the same value in both Vercel (Production, so `scripts/prerender.mjs` writes `dist/<key>.txt`) and GitHub Actions Secrets. See `SEO-MANUAL-STEPS.md` for details.

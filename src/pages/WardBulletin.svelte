@@ -20,8 +20,8 @@
 />
 
 <PageHeader
-  title="How to make a digital ward bulletin"
-  intro="Many Latter-day Saint wards call the sacrament meeting program the ward bulletin. Here's how to move it from paper to phones."
+  title="Digital ward bulletin: how to make a digital sacrament meeting program"
+  intro="Many Latter-day Saint wards call the sacrament meeting program the ward bulletin. Here's how to make a digital ward bulletin (your digital sacrament meeting program) that members open on their phones with a QR code, and how to keep it private."
   crumb={meta.crumb}
   updated={meta.published}
   dateLabel="Published"
@@ -44,13 +44,13 @@
   <ul>
     <li><strong>No printing or folding</strong> every week.</li>
     <li><strong>Last-minute changes are easy.</strong> Fix a speaker or hymn on Sunday morning and everyone sees it.</li>
-    <li><strong>Works on any phone.</strong> Members scan a QR code and read it in their browser. No app needed.</li>
+    <li><strong>Works on any phone.</strong> Members scan a QR code and read it in their phone's browser. Nothing to download.</li>
   </ul>
   <p>Some wards keep a few paper copies for members who prefer them.</p>
 
   <h2>Set it up in four steps</h2>
   <ol>
-    <li><strong>Choose a ward bulletin website.</strong> Pick one where members don't need an app or login, and that doesn't list your ward in a public search.</li>
+    <li><strong>Choose a ward bulletin web app.</strong> Pick one that opens in any phone browser with no download or login, and that doesn't list your ward in a public search.</li>
     <li><strong>Build this week's bulletin.</strong> Add hymns, prayers, speakers, and announcements. Next week, change only what's different.</li>
     <li><strong>Post the QR code.</strong> Put it at the chapel doors and foyer, and share the link with your ward. Ask the bishopric to mention it for a few weeks.</li>
     <li><strong>Update it each week.</strong> The same QR code always opens the current bulletin, so you only print the code once.</li>

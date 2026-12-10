@@ -29,8 +29,8 @@ export const wardBulletinFaq = [
     answer: [[text('Yes. Some wards call it the bulletin and others call it the program. Both mean the page members read during sacrament meeting, with the hymns, prayers, speakers, and announcements.')]]
   },
   {
-    question: 'Do members need an app to read a digital ward bulletin?',
-    answer: [[text("Not with a web-based bulletin. Members scan the QR code or tap the link, and it opens in their phone's browser. Ward Program needs no app, account, or login.")]]
+    question: 'Do members need to download an app to read a digital ward bulletin?',
+    answer: [[text("Not with a web app. Members scan the QR code or tap the link, and it opens in their phone's browser with no download, account, or login.")]]
   },
   {
     question: 'How much does a digital ward bulletin cost?',

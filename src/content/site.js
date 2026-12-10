@@ -62,16 +62,16 @@ export const TAGLINE = 'Private weekly sacrament meeting programs for wards of T
 
 // One-paragraph definition, written to be quotable on its own.
 export const SUMMARY =
-  `${BRAND} is a web app for creating and sharing a ward's weekly sacrament meeting program privately. ` +
-  `A ward clerk, executive secretary, or bishopric member edits the program in the browser, and members open it by scanning a QR code in the chapel or tapping a private link. ` +
-  `Programs are not listed in any public directory or search engine, and members need no app, account, or login. ` +
+  `${BRAND} is a web app for creating and sharing a private weekly digital sacrament meeting program (or ward bulletin) for wards and branches of The Church of Jesus Christ of Latter-day Saints (LDS). ` +
+  `A ward clerk, executive secretary, or bishopric member edits the program in a browser, and members open it on any phone by scanning a QR code in the chapel or tapping a private link. ` +
+  `It works in any mobile browser with nothing to download and no login. Programs are not listed in any public directory or search engine. ` +
   `The ward pays ${PRICE.display} per ${PRICE.period} (one subscription for the whole ward, never per member) after a ${PRICE.trialDays}-day free trial with no credit card required. ` +
   `${BRAND} is made by ${CREATOR.name} and is not an official product of The Church of Jesus Christ of Latter-day Saints.`;
 
 export const KEY_FACTS = [
   `Price: ${PRICE.display} per ${PRICE.period} per ward. One subscription covers the whole ward and every editor; members never pay.`,
   `Free trial: ${PRICE.trialDays} days, no credit card required.`,
-  'Members and visitors view the program with no account, login, or app download.',
+  'Works on any iPhone or Android phone in the browser, with nothing to download and no account or login for members.',
   "The ward's trial or subscription keeps its program online. If the subscription lapses, the program page shows as unavailable until billing is restored.",
   'Sharing: a printable QR code for the chapel plus a private link. Each program lives at an unguessable address.',
   'Privacy: programs are never listed in a public directory, and every program page tells search engines not to index it.',
