@@ -25,9 +25,9 @@ export const pages = {
     path: '/',
     title: 'Ward Program — Private Sacrament Meeting Programs and Ward Bulletins',
     description:
-      `Private sacrament meeting programs and ward bulletins for Latter-day Saint wards. No public listing, no app, QR code sharing. ${PRICE.display}/mo, ${PRICE.trialDays}-day free trial.`,
+      `Private sacrament meeting programs and ward bulletins for LDS (Latter-day Saint) wards. Web app for any phone via QR code. ${PRICE.display}/mo, ${PRICE.trialDays}-day free trial.`,
     crumb: 'Home',
-    updated: '2026-12-02',
+    updated: '2026-12-10',
     llmsSummary: 'What Ward Program is, features, comparison table, and FAQ.'
   },
   pricing: {
@@ -36,7 +36,7 @@ export const pages = {
     description:
       `Ward Program costs ${PRICE.display}/month per ward after a ${PRICE.trialDays}-day free trial, no credit card needed. Members view free with no login, and one plan covers every editor.`,
     crumb: 'Pricing',
-    updated: '2026-11-25',
+    updated: '2026-12-10',
     llmsSummary: 'Price, free trial, who pays, multiple editors, and what is included.'
   },
   privacy: {
@@ -50,11 +50,11 @@ export const pages = {
   },
   alternatives: {
     path: '/ward-bulletin-alternatives',
-    title: 'WardBullet and Ward Bulletin App Alternatives (Private)',
+    title: 'WardBullet Alternative & Ward Bulletin Apps Compared',
     description:
-      'WardBullet, Ward Bulletin App, Canva, Google Docs, and Ward Program compared for sacrament meeting programs: privacy, QR codes, app downloads, and cost.',
+      'Looking for a private WardBullet alternative? Compare WardBullet, Ward Bulletin App, Canva, Google Docs, and Ward Program on privacy, QR codes, and cost.',
     crumb: 'Alternatives',
-    updated: '2026-11-25',
+    updated: '2026-12-10',
     llmsSummary: 'Side-by-side comparison with WardBullet, Ward Bulletin App, Canva, and Google Docs.'
   },
   articles: {
@@ -73,7 +73,7 @@ export const pages = {
       'A guide for ward clerks and executive secretaries: the order of sacrament meeting, what to include in the program, and how to share it with a QR code.',
     crumb: 'How to make a sacrament meeting program',
     published: '2026-11-25',
-    updated: '2026-11-25',
+    updated: '2026-12-10',
     llmsSummary: 'Order of sacrament meeting, what a program includes, privacy tips, and digital sharing.'
   },
   programRedesign: {
@@ -83,17 +83,17 @@ export const pages = {
       'What members see in the redesigned sacrament meeting program, and how to set it up with Program Header, Gap blocks, Leaders, and text on the image.',
     crumb: 'The redesigned program',
     published: '2026-11-30',
-    updated: '2026-12-08',
+    updated: '2026-12-10',
     llmsSummary: 'The redesigned member program: tabs, agenda cards, Program Header, Gap blocks, Leaders, and text on the image.'
   },
   wardBulletin: {
     path: '/digital-ward-bulletin',
-    title: 'How to Make a Digital Ward Bulletin for Sacrament Meeting',
+    title: 'Digital Ward Bulletin: Create a Digital Sacrament Meeting Program',
     description:
-      'A ward bulletin is your sacrament meeting program. What to include, how to move it to phones with a QR code, and how to keep it private.',
+      'How to create a digital ward bulletin and digital sacrament meeting program for your ward: what to include, QR code sharing on phones, and privacy.',
     crumb: 'How to make a digital ward bulletin',
     published: '2026-12-02',
-    updated: '2026-12-02',
+    updated: '2026-12-10',
     llmsSummary: 'Ward bulletin vs. program, what a bulletin includes, moving it to phones with a QR code, and keeping it private.'
   },
   privacyPolicy: {

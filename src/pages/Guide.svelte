@@ -60,7 +60,7 @@
   </ol>
 
   <h2>Paper or digital?</h2>
-  <p>Paper programs are familiar and work for everyone, but they take time to print and fold each week and can't change after they're printed. A digital program saves that work and can be updated right up to the meeting. Members open it by scanning a QR code posted in the chapel or foyer, and it works on any phone without an app.</p>
+  <p>Paper programs are familiar and work for everyone, but they take time to print and fold each week and can't change after they're printed. A digital program saves that work and can be updated right up to the meeting. Members open it by scanning a QR code posted in the chapel or foyer, and it works on any phone right in the browser with nothing to download.</p>
   <p>If you go digital, check whether the tool lists your ward in a public directory. Some free tools do, which means anyone can look up who is speaking and who leads your ward. <a href="/private-ward-program">Ward Program keeps programs private</a>, and you can <a href="/ward-bulletin-alternatives">compare it with WardBullet and Ward Bulletin App</a>.</p>
 
 </article>

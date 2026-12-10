@@ -67,6 +67,7 @@ jobs:
         env:
           SINCE: ${{ inputs.since }}
           PREVIOUS_SHA: ${{ steps.previous.outputs.sha }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             if [ -n "$SINCE" ]; then

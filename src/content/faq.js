@@ -51,20 +51,20 @@ export const homeFaq = [
     answer: [
       [
         text(
-          'Ward Program is a privacy-first web app for creating and sharing the weekly sacrament meeting program (sometimes called a ward bulletin) for wards and branches of The Church of Jesus Christ of Latter-day Saints. A bishopric member, ward clerk, or executive secretary edits it in the browser, and members open it by scanning a QR code or tapping a private link. None of your congregation data is ever listed publicly.'
+          'Ward Program is a privacy-first web app for creating and sharing the weekly digital sacrament meeting program (sometimes called a ward bulletin) for wards and branches of The Church of Jesus Christ of Latter-day Saints (LDS). A bishopric member, ward clerk, or executive secretary edits it in a browser, and members open it on any phone by scanning a QR code or tapping a private link. None of your congregation data is ever listed publicly.'
         )
       ]
     ],
     open: true
   },
   {
-    question: 'How is Ward Program different from WardBullet or Ward Bulletin App?',
+    question: 'How is Ward Program different from WardBullet or other ward bulletin apps?',
     answer: [
       [
         text('The key difference is '),
         strong('privacy-first design'),
         text(
-          '. WardBullet and Ward Bulletin App both offer a public search where anyone can look up a ward and open its program. Ward Program has no public directory: your program is reached only through your private link and QR code. Like them, it needs no app download, works in any mobile browser, and offers a QR code. Unlike them, it is a paid service rather than a free one. '
+          '. WardBullet and Ward Bulletin App both offer a public search where anyone can look up a ward and open its program. Ward Program has no public directory: your program is reached only through your private link and QR code. Like them, it opens in any mobile browser with nothing to download and offers a QR code. Unlike them, it is a paid service rather than a free one. '
         ),
         link('/ward-bulletin-alternatives', 'See the full comparison'),
         text('.')
@@ -94,11 +94,21 @@ export const homeFaq = [
     ]
   },
   {
-    question: 'Do members need to download an app?',
+    question: 'Is there a Ward Program app for iPhone or Android?',
     answer: [
       [
         text(
-          "No. Members scan the QR code displayed in your church building (or tap a shared link) to view the program in their phone's browser. They can also add it to their home screen for instant access each Sunday. No app store download is required."
+          "Ward Program is a web app that works right in the browser on any iPhone or Android phone, with nothing to download from the App Store or Google Play. Members can add it to their home screen so it opens in one tap each Sunday."
+        )
+      ]
+    ]
+  },
+  {
+    question: 'How do members view the program on their phones?',
+    answer: [
+      [
+        text(
+          "Members scan the QR code posted in your chapel or foyer, or tap the private link you share with your ward. The digital program opens immediately in their phone's browser with no login or download required."
         )
       ]
     ]
@@ -159,7 +169,7 @@ export const pricingFaq = [
   },
   {
     question: 'Do members have to pay to see the program?',
-    answer: [[text("No. Members and visitors never pay. They scan the QR code or open the link in their browser, with no account, login, or app. The ward's subscription is what keeps the program online.")]]
+    answer: [[text("No. Members and visitors never pay. They scan the QR code or open the link in their phone's browser, with no download, account, or login. The ward's subscription is what keeps the program online.")]]
   },
   {
     question: 'What happens if the subscription lapses?',

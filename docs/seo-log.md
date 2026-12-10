@@ -20,6 +20,7 @@ Newest first. Dates are when the change merged to `main` (live a few minutes lat
 
 | Date       | Change                                                                                                                                                    | PR  |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
+| 2026-12-10 | SEO & AI discovery pass: `WebApplication` schema updated (`BusinessApplication`, `Web, iOS, Android (browser)`), natural "LDS" and "web app" copy, new phone/comparison FAQs, updated `/ward-bulletin-alternatives` and `/digital-ward-bulletin` titles/H1s/descriptions, optional `INDEXNOW_KEY` env support, `vercel.json` fallback 301 rule, and `SEO-MANUAL-STEPS.md` | —   |
 | 2026-12-02 | Home title now "Ward Program — Private Sacrament Meeting Programs and Ward Bulletins"; home description says "ward bulletins"; new article `/digital-ward-bulletin` | #13 |
 | 2026-12-01 | Redesigned program article updated for Program Header and Center Text                                                                                    | #9  |
 | 2026-11-30 | Articles page and `/redesigned-ward-program` article                                                                                                       | #8  |

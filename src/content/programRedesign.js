@@ -101,6 +101,6 @@ export const programRedesignFaq = [
   },
   {
     question: 'Do members need a new QR code or link?',
-    answer: [[text('No. The QR code in your chapel, your ward link, and any home screen shortcuts members already saved all keep working, with no app or login.')]]
+    answer: [[text('No. The QR code in your chapel, your ward link, and any home screen shortcuts members already saved all keep working, with nothing to download and no login.')]]
   }
 ];

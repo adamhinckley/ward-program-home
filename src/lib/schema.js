@@ -31,9 +31,9 @@ export const webApplication = {
   name: BRAND,
   url: `${SITE_URL}/`,
   description: SUMMARY,
-  applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'Any (web browser)',
-  browserRequirements: 'Requires a modern web browser. No app download.',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web, iOS, Android (browser)',
+  browserRequirements: 'Works in any modern mobile or desktop web browser with nothing to download.',
   audience: {
     '@type': 'Audience',
     audienceType: 'Bishoprics, ward clerks, executive secretaries, and program editors in wards and branches of The Church of Jesus Christ of Latter-day Saints'
@@ -61,7 +61,7 @@ export const webApplication = {
   featureList: [
     'Private weekly sacrament meeting programs, never listed in a public directory',
     'Printable QR code for the chapel',
-    'No app download or login for members; works in any mobile browser',
+    'Works on any iPhone or Android phone in a mobile browser, with nothing to download and no login',
     'Browser-based editor with drag-and-drop sections for callings and names, hymns, musical numbers, and images',
     'Separate announcements and ward contacts pages for members',
     'Invite other ward leaders to help edit'
