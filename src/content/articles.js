@@ -9,6 +9,11 @@ import { pages } from '../pages/meta.js';
 /** @type {ArticleItem[]} */
 export const articles = [
   {
+    page: pages.phoneEditor,
+    title: 'Edit your ward program on your phone',
+    summary: 'The editor\'s new phone layout: fill in names and hymns, move blocks, preview, and save.'
+  },
+  {
     page: pages.wardBulletin,
     title: 'How to make a digital ward bulletin',
     summary: 'Bulletin or program, what to put in it, how to move it to phones with a QR code, and how to keep it private.'
