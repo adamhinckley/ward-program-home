@@ -83,7 +83,7 @@ export const pages = {
       'What members see in the redesigned sacrament meeting program, and how to set it up with Program Header, Gap blocks, Leaders, and text on the image.',
     crumb: 'The redesigned program',
     published: '2026-11-30',
-    updated: '2026-12-10',
+    updated: '2026-12-15',
     llmsSummary: 'The redesigned member program: tabs, agenda cards, Program Header, Gap blocks, Leaders, and text on the image.'
   },
   phoneEditor: {
@@ -95,6 +95,16 @@ export const pages = {
     published: '2026-12-12',
     updated: '2026-12-12',
     llmsSummary: 'The phone layout of the program editor: Fill in, Arrange, Preview, and the Save bar.'
+  },
+  programTemplates: {
+    path: '/ward-program-templates',
+    title: 'Ward Program Templates: Cards, Lines, and Photos',
+    description:
+      'Ways to arrange a sacrament meeting program: one-click templates, Gap blocks, lines from plain to a gold flourish, and photos. With screenshots.',
+    crumb: 'Templates and lines',
+    published: '2026-12-15',
+    updated: '2026-12-15',
+    llmsSummary: 'Program templates (Simple, Sections, Fine lines, Classic, Elegant, Cover photo), Gap lines for light and dark mode, and where to put photos.'
   },
   wardBulletin: {
     path: '/digital-ward-bulletin',
@@ -135,4 +145,4 @@ export const pages = {
 };
 
 /** Pages that belong in the sitemap and llms.txt, in display order. */
-export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.alternatives, pages.articles, pages.guide, pages.wardBulletin, pages.programRedesign, pages.phoneEditor, pages.privacyPolicy, pages.terms];
+export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.alternatives, pages.articles, pages.guide, pages.wardBulletin, pages.programRedesign, pages.phoneEditor, pages.programTemplates, pages.privacyPolicy, pages.terms];

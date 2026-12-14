@@ -9,6 +9,11 @@ import { pages } from '../pages/meta.js';
 /** @type {ArticleItem[]} */
 export const articles = [
   {
+    page: pages.programTemplates,
+    title: 'Ward program templates',
+    summary: 'Ways to arrange your program, with screenshots: templates, lines between the parts, and photos.'
+  },
+  {
     page: pages.phoneEditor,
     title: 'Edit your ward program on your phone',
     summary: 'The editor\'s new phone layout: fill in names and hymns, move blocks, preview, and save.'

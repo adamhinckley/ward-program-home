@@ -58,9 +58,10 @@
   <Figure {...shots.settingsDark} variant="phone" />
 
   <h2>Start a new card with a Gap</h2>
-  <p>In the editor, the Divider block is now called <strong>Gap</strong>. Each Gap starts a new card, and nothing else does. With no Gaps, the whole agenda stays on one card. If your program already had Dividers, they are Gaps now, so you can move or delete them until the cards break where you want.</p>
+  <p>In the editor, the Divider block is now called <strong>Gap</strong>. Each blank Gap starts a new card, and nothing else does. With no Gaps, the whole agenda stays on one card. If your program already had Dividers, they are Gaps now, so you can move or delete them until the cards break where you want.</p>
   <p>To split a card, drag a <strong>Gap</strong> from Program blocks onto the phone canvas right above where the new card should begin. For example, <strong>Center Text</strong> is now focused on section headings and other centered text. Put a Gap above Ward Business to start a new card there instead of keeping it with the opening hymn and prayer.</p>
   <Figure {...shots.gapComparison} />
+  <p>A Gap can also draw a line, from a thin rule to a gold flourish. A line keeps the card going instead of starting a new one. See <a href="/ward-program-templates">Ward program templates</a>.</p>
   <p>A card that holds only names (a Leaders block or Split Text rows) displays them side by side in two columns. Any other card lists items down a timeline with icons, and a Leaders block inside that card shows as a small grid beside its icon.</p>
 
   <h2>Leaders, Speaker, and Prayer blocks</h2>
