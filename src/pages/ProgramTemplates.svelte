@@ -20,7 +20,7 @@
 
 <PageHeader
   title="Ward program templates"
-  intro="Pick a template to arrange your program in one step, or set it up yourself with Gaps, lines, and photos. Here's what each looks like."
+  intro="Pick a template to arrange your program in one step, or set it up yourself with Dividers, lines, and photos. Here's what each looks like."
   crumb={meta.crumb}
   updated={meta.published}
   dateLabel="Published"
@@ -48,7 +48,7 @@
     <Figure {...shots.templatesDialog} />
 
     <h2>Lines between the parts</h2>
-    <p>A <strong>Gap</strong> block can be blank or draw a line. Blank starts a new card. A line keeps the card going and sits between the parts, like a printed program. To pick one, click the pencil on a Gap.</p>
+    <p>A <strong>Divider</strong> block can be an empty gap or draw a line. An empty gap starts a new card. A line keeps the card going and sits between the parts, like a printed program. To pick one, click the pencil on a Divider.</p>
     <Figure {...shots.linePicker} variant="medium" />
     <p>Some wards add a picture of a flourish for this. A picture keeps its own colors, so a dark flourish disappears in dark mode. The lines are drawn to match the program's colors, in light and dark.</p>
   </div>
@@ -68,7 +68,7 @@
 
   <div class="mx-auto max-w-3xl">
     <h2>Make it your own</h2>
-    <p>A template is a starting point. Afterward, drag Gaps to new places, change a line, or add a heading. Choosing another template later rearranges it again.</p>
+    <p>A template is a starting point. Afterward, drag Dividers to new places, change a line, or add a heading. Choosing another template later rearranges it again.</p>
   </div>
 </article>
 

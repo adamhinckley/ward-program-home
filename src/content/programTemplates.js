@@ -23,8 +23,8 @@ export const shots = {
     src: `${IMAGE_DIR}/fine-lines.webp`,
     width: 780,
     height: 2508,
-    alt: 'The program in one card, with a thin gray line after the leaders, after the opening prayer, after the sacrament hymn, and before the closing hymn.',
-    caption: 'Fine lines: one card, with a thin line between the parts.'
+    alt: 'The program in one card, with a soft gray line, fading at both ends, after the leaders, after the opening prayer, after the sacrament hymn, and before the closing hymn.',
+    caption: 'Fine lines: one card, with a soft line between the parts.'
   },
   classic: {
     src: `${IMAGE_DIR}/classic.webp`,
@@ -64,9 +64,9 @@ export const shots = {
   linePicker: {
     src: `${IMAGE_DIR}/line-picker.webp`,
     width: 756,
-    height: 948,
-    alt: 'A Gap block open in the editor with nine choices: Blank (no line), Line, Soft line, Dots, Double line, Diamond, Star, Jewel, and Flourish, which is picked. Below: "Blank starts a new card. A line keeps the card going and draws the line here."',
-    caption: 'Pick a line for a Gap, or leave it blank.'
+    height: 808,
+    alt: 'A Divider block open in the editor with seven choices: Empty gap (space between sections), Soft line, Dots, Diamond, Star, Jewel, and Flourish, which is picked. Below: "An empty gap starts a new card. A line keeps the card going and draws the line here."',
+    caption: 'Pick a line for a Divider, or leave an empty gap.'
   },
   elegantDark: {
     src: `${IMAGE_DIR}/elegant-dark.webp`,
@@ -93,7 +93,7 @@ export const shots = {
     src: `${IMAGE_DIR}/no-photo.webp`,
     width: 780,
     height: 2118,
-    alt: 'The Fine lines program with no photo: Beehive Ward and the date at the top, then one card with thin lines between the parts.',
+    alt: 'The Fine lines program with no photo: Beehive Ward and the date at the top, then one card with soft lines between the parts.',
     caption: 'No photo at all.'
   }
 };
