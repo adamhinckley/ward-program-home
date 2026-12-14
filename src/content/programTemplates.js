@@ -14,7 +14,7 @@ export const shots = {
   simple: {
     src: `${IMAGE_DIR}/simple.webp`,
     width: 780,
-    height: 2058,
+    height: 2186,
     alt: 'A program on a phone with a picture of the Savior at the top, then Beehive Ward and the date, then one white card holding the whole meeting: the leaders, hymns, prayers, Ward Business, speakers, and the closing hymn and prayer.',
     label: 'Simple',
     caption: 'The whole meeting in one card.',
@@ -23,7 +23,7 @@ export const shots = {
   sections: {
     src: `${IMAGE_DIR}/sections.webp`,
     width: 780,
-    height: 2242,
+    height: 2370,
     alt: 'The same program split into four white cards: the leaders, the opening hymn and prayer, Ward Business through the last speaker, and the closing hymn and prayer.',
     label: 'Sections',
     caption: 'A card for each part of the meeting.',
@@ -32,8 +32,8 @@ export const shots = {
   fineLines: {
     src: `${IMAGE_DIR}/fine-lines.webp`,
     width: 780,
-    height: 2378,
-    alt: 'The program in one card, with a soft gray line, fading at both ends, after the leaders, after the opening prayer, after the sacrament hymn, and before the closing hymn.',
+    height: 2506,
+    alt: 'The program in one card, with a soft gray line, fading at both ends, after the leaders, after the opening prayer, after the sacrament, and before the closing hymn.',
     label: 'Fine lines',
     caption: 'One card, with a soft line between the parts.',
     tabBar: TAB_BAR.light
@@ -41,7 +41,7 @@ export const shots = {
   classic: {
     src: `${IMAGE_DIR}/classic.webp`,
     width: 780,
-    height: 2274,
+    height: 2402,
     alt: 'The leaders in their own card, then the meeting in a second card, with a gold jewel (a diamond inside a diamond, between double lines) before Ward Business and again before the closing hymn.',
     label: 'Classic',
     caption: 'Leaders on their own card, then gold jewels.',
@@ -50,7 +50,7 @@ export const shots = {
   elegant: {
     src: `${IMAGE_DIR}/elegant.webp`,
     width: 780,
-    height: 2358,
+    height: 2486,
     alt: 'The program in one card, with a gold flourish of curls and a small star after the leaders, before Ward Business, and before the closing hymn.',
     label: 'Elegant',
     caption: 'One card, with a gold flourish between the parts.',
@@ -59,7 +59,7 @@ export const shots = {
   coverPhoto: {
     src: `${IMAGE_DIR}/cover-photo.webp`,
     width: 780,
-    height: 2380,
+    height: 2508,
     alt: 'Beehive Ward and the date written in white over the bottom of the picture of the Savior, then the leaders in a card, then the meeting in a second card with small gold stars between the parts.',
     label: 'Cover photo',
     caption: 'The ward name and date on the photo, with gold stars.',
@@ -82,7 +82,7 @@ export const shots = {
   elegantDark: {
     src: `${IMAGE_DIR}/elegant-dark.webp`,
     width: 780,
-    height: 2358,
+    height: 2486,
     alt: 'The Elegant program in dark mode: light text on a dark navy card, and the gold flourishes still easy to see.',
     label: 'Elegant, dark mode',
     tabBar: TAB_BAR.dark,
@@ -91,7 +91,7 @@ export const shots = {
   sacramentPhoto: {
     src: `${IMAGE_DIR}/sacrament-photo.webp`,
     width: 780,
-    height: 2622,
+    height: 2750,
     alt: 'The Sections program with a second picture, a painting of the Last Supper, in the Ward Business card just before the sacrament hymn.',
     label: 'A second photo',
     caption: 'An Image block before the sacrament hymn.',
