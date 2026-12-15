@@ -100,11 +100,11 @@ export const pages = {
     path: '/ward-program-templates',
     title: 'Ward Program Templates: Cards, Lines, and Photos',
     description:
-      'Six sacrament meeting program templates, Divider lines for light and dark mode, and where to put photos. With screenshots.',
+      'Six sacrament meeting program templates to start from and change freely. Divider lines for light and dark mode, and where to put photos. With screenshots.',
     crumb: 'Templates and lines',
     published: '2026-12-15',
     updated: '2026-12-15',
-    llmsSummary: 'Program templates (Simple, Sections, Fine lines, Classic, Elegant, Cover photo), Divider lines for light and dark mode, and where to put photos.'
+    llmsSummary: 'Program templates (Simple, Sections, Fine lines, Classic, Elegant, Cover photo) as starting points that stay fully editable, Divider lines for light and dark mode, and where to put photos.'
   },
   wardBulletin: {
     path: '/digital-ward-bulletin',
