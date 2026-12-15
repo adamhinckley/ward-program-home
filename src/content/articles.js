@@ -9,6 +9,11 @@ import { pages } from '../pages/meta.js';
 /** @type {ArticleItem[]} */
 export const articles = [
   {
+    page: pages.programTemplates,
+    title: 'Ward program templates',
+    summary: 'Ways to arrange your program, with screenshots: templates, lines between the parts, and photos.'
+  },
+  {
     page: pages.phoneEditor,
     title: 'Edit your ward program on your phone',
     summary: 'The editor\'s new phone layout: fill in names and hymns, move blocks, preview, and save.'
@@ -21,7 +26,7 @@ export const articles = [
   {
     page: pages.programRedesign,
     title: 'The redesigned ward program',
-    summary: 'Bottom tabs, an agenda split into cards, the new Program Header, Gap, Leaders, Speaker, and Prayer blocks, and a title on the image.'
+    summary: 'Bottom tabs, an agenda split into cards, the new Program Header, Divider, Leaders, Speaker, and Prayer blocks, and a title on the image.'
   },
   {
     page: pages.guide,

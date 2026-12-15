@@ -63,7 +63,7 @@ export const pages = {
     description:
       "Guides for putting together your ward's sacrament meeting program, and what's new in Ward Program.",
     crumb: 'Articles',
-    updated: '2026-12-02',
+    updated: '2026-12-15',
     llmsSummary: 'A list of every article: how-to guides and product updates.'
   },
   guide: {
@@ -78,13 +78,13 @@ export const pages = {
   },
   programRedesign: {
     path: '/redesigned-ward-program',
-    title: 'The Redesigned Ward Program: Tabs, Cards, and the Gap Block',
+    title: 'The Redesigned Ward Program: Tabs, Cards, and the Divider Block',
     description:
-      'What members see in the redesigned sacrament meeting program, and how to set it up with Program Header, Gap blocks, Leaders, and text on the image.',
+      'What members see in the redesigned sacrament meeting program, and how to set it up with Program Header, Divider blocks, Leaders, and text on the image.',
     crumb: 'The redesigned program',
     published: '2026-11-30',
-    updated: '2026-12-10',
-    llmsSummary: 'The redesigned member program: tabs, agenda cards, Program Header, Gap blocks, Leaders, and text on the image.'
+    updated: '2026-12-15',
+    llmsSummary: 'The redesigned member program: tabs, agenda cards, Program Header, Divider blocks, Leaders, and text on the image.'
   },
   phoneEditor: {
     path: '/edit-ward-program-on-phone',
@@ -95,6 +95,16 @@ export const pages = {
     published: '2026-12-12',
     updated: '2026-12-12',
     llmsSummary: 'The phone layout of the program editor: Fill in, Arrange, Preview, and the Save bar.'
+  },
+  programTemplates: {
+    path: '/ward-program-templates',
+    title: 'Ward Program Templates: Cards, Lines, and Photos',
+    description:
+      'Six sacrament meeting program templates to start from and change freely. Divider lines for light and dark mode, and where to put photos. With screenshots.',
+    crumb: 'Templates and lines',
+    published: '2026-12-15',
+    updated: '2026-12-15',
+    llmsSummary: 'Program templates (Simple, Sections, Fine lines, Classic, Elegant, Cover photo) as starting points that stay fully editable, Divider lines for light and dark mode, and where to put photos.'
   },
   wardBulletin: {
     path: '/digital-ward-bulletin',
@@ -135,4 +145,4 @@ export const pages = {
 };
 
 /** Pages that belong in the sitemap and llms.txt, in display order. */
-export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.alternatives, pages.articles, pages.guide, pages.wardBulletin, pages.programRedesign, pages.phoneEditor, pages.privacyPolicy, pages.terms];
+export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.alternatives, pages.articles, pages.guide, pages.wardBulletin, pages.programRedesign, pages.phoneEditor, pages.programTemplates, pages.privacyPolicy, pages.terms];

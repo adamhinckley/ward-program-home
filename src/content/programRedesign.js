@@ -53,8 +53,8 @@ export const shots = {
     src: `${IMAGE_DIR}/gap-comparison.webp`,
     width: 1300,
     height: 1107,
-    alt: 'The same program twice, side by side. On the left, with no Gap, the leaders, opening hymn, opening prayer, the Ward Business heading, the sacrament hymn, speakers, a musical number, and the closing hymn all run down one long card. On the right, with a Gap above Ward Business, the first card ends after the opening prayer and a second card starts with Ward Business.',
-    caption: 'No Gap (left) and a Gap above Ward Business (right).'
+    alt: 'The same program twice, side by side. On the left, with no Divider, the leaders, opening hymn, opening prayer, the Ward Business heading, the sacrament hymn, speakers, a musical number, and the closing hymn all run down one long card. On the right, with a Divider above Ward Business, the first card ends after the opening prayer and a second card starts with Ward Business.',
+    caption: 'No Divider (left) and a Divider above Ward Business (right).'
   },
   editorBlocks: {
     src: `${IMAGE_DIR}/editor-blocks.webp`,
@@ -82,7 +82,7 @@ export const shots = {
     width: 780,
     height: 1688,
     alt: 'Phone screen of the redesigned program with the photo at the top and "Beehive Ward" and "December 6, 2026" centered below it, then one card holding a two-column grid of leaders, the opening hymn, the opening prayer, a Ward Business heading, the sacrament hymn, a speaker, and a musical number.',
-    caption: 'Ward name and date below the image, with no Gaps (one card).'
+    caption: 'Ward name and date below the image, with no Dividers (one card).'
   },
   previewMode: {
     src: `${IMAGE_DIR}/editor-preview-mode.webp`,
@@ -97,7 +97,7 @@ export const shots = {
 export const programRedesignFaq = [
   {
     question: 'Do I need to rebuild our program?',
-    answer: [[text('No. Your existing blocks, announcements, and contacts stay in place. You may just want to add or move Gaps so the cards break where you like.')]]
+    answer: [[text('No. Your existing blocks, announcements, and contacts stay in place. You may just want to add or move Dividers so the cards break where you like.')]]
   },
   {
     question: 'Do members need a new QR code or link?',

@@ -57,10 +57,11 @@
   <p>Members can pick Light, Dark, or Auto (to match their phone). Settings also shows a QR code for someone sitting nearby to scan, buttons to share or copy the link, and <strong>Add to Home Screen</strong> for next Sunday.</p>
   <Figure {...shots.settingsDark} variant="phone" />
 
-  <h2>Start a new card with a Gap</h2>
-  <p>In the editor, the Divider block is now called <strong>Gap</strong>. Each Gap starts a new card, and nothing else does. With no Gaps, the whole agenda stays on one card. If your program already had Dividers, they are Gaps now, so you can move or delete them until the cards break where you want.</p>
-  <p>To split a card, drag a <strong>Gap</strong> from Program blocks onto the phone canvas right above where the new card should begin. For example, <strong>Center Text</strong> is now focused on section headings and other centered text. Put a Gap above Ward Business to start a new card there instead of keeping it with the opening hymn and prayer.</p>
+  <h2>Start a new card with a Divider</h2>
+  <p>In the editor, each <strong>Divider</strong> that's an empty gap starts a new card, and nothing else does. (For a while this block was called Gap.) With no Dividers, the whole agenda stays on one card. Move or delete the Dividers you already have until the cards break where you want.</p>
+  <p>To split a card, drag a <strong>Divider</strong> from Program blocks onto the phone canvas right above where the new card should begin. For example, <strong>Center Text</strong> is now focused on section headings and other centered text. Put a Divider above Ward Business to start a new card there instead of keeping it with the opening hymn and prayer.</p>
   <Figure {...shots.gapComparison} />
+  <p>A Divider can also draw a line, from a soft line to a gold flourish. A line keeps the card going instead of starting a new one. See <a href="/ward-program-templates">Ward program templates</a>.</p>
   <p>A card that holds only names (a Leaders block or Split Text rows) displays them side by side in two columns. Any other card lists items down a timeline with icons, and a Leaders block inside that card shows as a small grid beside its icon.</p>
 
   <h2>Leaders, Speaker, and Prayer blocks</h2>

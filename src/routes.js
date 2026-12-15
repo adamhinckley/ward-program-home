@@ -7,6 +7,7 @@ import Guide from './pages/Guide.svelte';
 import WardBulletin from './pages/WardBulletin.svelte';
 import ProgramRedesign from './pages/ProgramRedesign.svelte';
 import PhoneEditor from './pages/PhoneEditor.svelte';
+import ProgramTemplates from './pages/ProgramTemplates.svelte';
 import PrivacyPolicy from './pages/PrivacyPolicy.svelte';
 import Terms from './pages/Terms.svelte';
 import NotFound from './pages/NotFound.svelte';
@@ -26,6 +27,7 @@ export const routes = [
   { meta: pages.wardBulletin, component: WardBulletin, file: 'digital-ward-bulletin.html' },
   { meta: pages.programRedesign, component: ProgramRedesign, file: 'redesigned-ward-program.html' },
   { meta: pages.phoneEditor, component: PhoneEditor, file: 'edit-ward-program-on-phone.html' },
+  { meta: pages.programTemplates, component: ProgramTemplates, file: 'ward-program-templates.html' },
   { meta: pages.privacyPolicy, component: PrivacyPolicy, file: 'privacy-policy.html' },
   { meta: pages.terms, component: Terms, file: 'terms.html' },
   { meta: pages.notFound, component: NotFound, file: '404.html' }
