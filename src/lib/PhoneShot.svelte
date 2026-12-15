@@ -28,31 +28,29 @@
   <div
     class="rounded-[1.5rem] bg-navy p-1.5 shadow-lg has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-navy-strong sm:rounded-[2.25rem] sm:p-2 md:p-2.5"
   >
+    <!-- The tab bar sits inside the scroller, stuck to its bottom, so a scrollbar that takes up
+         room narrows the program and the bar alike. enhance() scrolls a screen with data-start
+         to that point (pages ship no Svelte). -->
     <div
-      class="flex aspect-[9/17] flex-col overflow-hidden rounded-[1.125rem] sm:rounded-[1.75rem] {theme ===
+      class="phone-screen aspect-[9/17] overflow-hidden rounded-[1.125rem] sm:rounded-[1.75rem] md:overflow-y-auto {theme ===
       'dark'
         ? 'bg-[#0b1120]'
         : 'bg-page'}"
+      data-start={start || undefined}
     >
-      <!-- enhance() scrolls a screen with data-start to that point (pages ship no Svelte). -->
-      <div
-        class="phone-screen min-h-0 flex-1 overflow-hidden md:overflow-y-auto"
-        data-start={start || undefined}
-      >
-        <a href={src} class="block focus-visible:outline-none">
-          <img
-            {src}
-            {alt}
-            {width}
-            {height}
-            loading={eager ? 'eager' : 'lazy'}
-            fetchpriority={priority ? 'high' : undefined}
-            decoding="async"
-            class="block h-auto w-full"
-          />
-          <span class="sr-only">(opens the full screenshot)</span>
-        </a>
-      </div>
+      <a href={src} class="block focus-visible:outline-none">
+        <img
+          {src}
+          {alt}
+          {width}
+          {height}
+          loading={eager ? 'eager' : 'lazy'}
+          fetchpriority={priority ? 'high' : undefined}
+          decoding="async"
+          class="block h-auto w-full"
+        />
+        <span class="sr-only">(opens the full screenshot)</span>
+      </a>
       <img
         src={tabBar}
         alt=""
@@ -60,7 +58,7 @@
         height="130"
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
-        class="block h-auto w-full shrink-0"
+        class="sticky bottom-0 block h-auto w-full"
       />
     </div>
   </div>
