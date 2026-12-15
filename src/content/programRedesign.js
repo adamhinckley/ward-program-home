@@ -53,7 +53,7 @@ export const shots = {
     src: `${IMAGE_DIR}/gap-comparison.webp`,
     width: 1300,
     height: 1107,
-    alt: 'The same program twice, side by side. On the left, with no Gap, the leaders, opening hymn, opening prayer, the Ward Business heading, the sacrament hymn, speakers, a musical number, and the closing hymn all run down one long card. On the right, with a Gap above Ward Business, the first card ends after the opening prayer and a second card starts with Ward Business.',
+    alt: 'The same program twice, side by side. On the left, with no Divider, the leaders, opening hymn, opening prayer, the Ward Business heading, the sacrament hymn, speakers, a musical number, and the closing hymn all run down one long card. On the right, with a Divider above Ward Business, the first card ends after the opening prayer and a second card starts with Ward Business.',
     caption: 'No Divider (left) and a Divider above Ward Business (right).'
   },
   editorBlocks: {

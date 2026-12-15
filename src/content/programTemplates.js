@@ -7,7 +7,7 @@ const TAB_BAR = {
   dark: `${IMAGE_DIR}/tab-bar-dark.webp`
 };
 
-/** @typedef {{ src: string, width: number, height: number, alt: string, caption?: string, label?: string, tabBar?: string, theme?: 'light' | 'dark' }} Shot */
+/** @typedef {{ src: string, width: number, height: number, alt: string, caption?: string, label?: string, tabBar?: string, theme?: 'light' | 'dark', start?: number }} Shot */
 
 /** @type {Record<string, Shot>} */
 export const shots = {
@@ -95,6 +95,7 @@ export const shots = {
     alt: 'The Sections program with a second picture, a painting of the Last Supper, in the Ward Business card just before the sacrament hymn.',
     label: 'A second photo',
     caption: 'An Image block before the sacrament hymn.',
+    start: 0.44,
     tabBar: TAB_BAR.light
   }
 };

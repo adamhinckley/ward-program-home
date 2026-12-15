@@ -30,6 +30,18 @@ export function enhance() {
   });
 
   hideHeaderWhileScrollingDown();
+  scrollPhoneShotsToStart();
+}
+
+// A phone-frame screenshot (PhoneShot.svelte) whose point isn't at the top opens partway down:
+// data-start is how far down the program, 0 to 1. The image has its width and height set, so
+// its height is known before it loads.
+function scrollPhoneShotsToStart() {
+  document.querySelectorAll('[data-start]').forEach((screen) => {
+    const image = screen.querySelector('img');
+    const start = Number(screen.getAttribute('data-start'));
+    if (image && start > 0) screen.scrollTop = image.offsetHeight * start;
+  });
 }
 
 /** Scroll, in px, in one direction before the header reacts (ignores small jitter). */

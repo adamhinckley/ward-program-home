@@ -26,7 +26,7 @@ export const articles = [
   {
     page: pages.programRedesign,
     title: 'The redesigned ward program',
-    summary: 'Bottom tabs, an agenda split into cards, the new Program Header, Gap, Leaders, Speaker, and Prayer blocks, and a title on the image.'
+    summary: 'Bottom tabs, an agenda split into cards, the new Program Header, Divider, Leaders, Speaker, and Prayer blocks, and a title on the image.'
   },
   {
     page: pages.guide,
