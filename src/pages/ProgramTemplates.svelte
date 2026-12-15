@@ -58,7 +58,6 @@
     <h2>Lines between the parts</h2>
     <p>Drag a <strong>Divider</strong> from Program blocks (on a phone, tap <strong>+</strong>). Click its pencil to pick a line or an empty gap. An empty gap starts a new card. A line keeps the card going.</p>
     <Figure {...shots.linePicker} variant="medium" />
-    <p>Unlike a flourish image, these lines follow light and dark mode.</p>
     <PhoneShot {...shots.elegantDark} />
 
     <h2>Photos</h2>
