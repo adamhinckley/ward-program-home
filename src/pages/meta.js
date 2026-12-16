@@ -114,7 +114,7 @@ export const pages = {
     crumb: 'Tour of every screen',
     published: '2026-12-15',
     updated: '2026-12-15',
-    llmsSummary: 'A screenshot tour of every screen: sign-up, the Bulletin editor, templates, Preview mode, Save and Share, Announcements, Contacts, Ward Admin, What\'s new, Contact Us, the phone layout, and the program members see.'
+    llmsSummary: 'A screenshot tour of every screen: sign-up, the Bulletin editor, templates, Preview, Save and Share, Announcements, Contacts, Ward Admin, What\'s new, Contact Us, the phone layout, and the program members see.'
   },
   wardBulletin: {
     path: '/digital-ward-bulletin',

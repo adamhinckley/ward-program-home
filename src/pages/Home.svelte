@@ -88,7 +88,7 @@
   <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
     <div>
       <h2 id="try-heading" class="mb-4 text-3xl font-bold tracking-tight text-ink md:text-4xl">Try the editor. No sign-up needed.</h2>
-      <p class="mb-4 text-base leading-relaxed text-muted md:text-lg">Open the demo and build a program the way your ward would. Drag blocks into the phone, fill in names and hymns, and turn on Preview mode to see what members will see.</p>
+      <p class="mb-4 text-base leading-relaxed text-muted md:text-lg">Open the demo and build a program the way your ward would. Drag blocks into the phone, fill in names and hymns, and turn on Preview to see what members will see.</p>
       <p class="mb-8 text-base leading-relaxed text-muted md:text-lg">Nothing you change is saved, so click anything.</p>
       <div class="flex flex-wrap items-start gap-3 sm:gap-4">
         <OutlineButton

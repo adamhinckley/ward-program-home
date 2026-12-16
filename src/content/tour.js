@@ -20,7 +20,7 @@ export const shots = {
   },
   bulletin: desktop(
     'bulletin',
-    'The Bulletin page of the editor. A navy sidebar lists Bulletin, Announcements, Contacts, Ward Admin, and Contact Us. In the middle are Preview mode, Templates, and nine program blocks: Image, Program Header, Center Text, Divider, Leaders, Speaker, Prayer, Music, and Split Text. On the right, a phone shows the program\'s blocks (the date, a Leaders block with presiding, conducting, chorister, and accompanist, the opening hymn, and the opening prayer), each with Drag and a trash can, and a pencil on the ones you edit.',
+    'The Bulletin page of the editor. A navy sidebar lists Bulletin, Announcements, Contacts, Ward Admin, and Contact Us. In the middle are a Preview switch and Templates side by side, then nine program blocks: Image, Program Header, Agenda Item, Divider, Leaders, Speaker, Prayer, Music, and Assignment. On the right, a phone shows the program\'s blocks (the date, a Leaders block with presiding, conducting, chorister, and accompanist, the opening hymn, and the opening prayer), each with Drag and a trash can, and a pencil on the ones you edit.',
     'Bulletin: blocks on the left, your program on the right.'
   ),
   templates: desktop(
@@ -30,8 +30,8 @@ export const shots = {
   ),
   preview: desktop(
     'preview',
-    'The Bulletin page with Preview mode on. The phone shows the program as members see it: a photo, Maple Grove Ward, December 20, 2026, the leaders, and tabs for Agenda, Announcements, Contacts, and Settings.',
-    'Preview mode: the program as members will see it.'
+    'The Bulletin page with Preview on. The phone shows the program as members see it: a photo, Maple Grove Ward, December 20, 2026, the leaders, and tabs for Agenda, Announcements, Contacts, and Settings.',
+    'Preview: the program as members will see it.'
   ),
   share: desktop(
     'share',
@@ -65,7 +65,7 @@ export const shots = {
   ),
   whatsNew: desktop(
     'whats-new',
-    'The What\'s new panel open over the editor, with All, New, Improved, and Fixed filters and recent changes such as Start from a template and The editor now fits your phone.',
+    'The What\'s new panel open over the editor, with All, New, Improved, and Fixed filters and recent changes such as Agenda Items between cards, Musical numbers show their title first, and Start from a template.',
     'What\'s new.'
   ),
   contactUs: desktop(
@@ -78,6 +78,20 @@ export const shots = {
     'The account menu open from the bottom of the sidebar: the email you are signed in with, Light, Dark, and System appearance, Sign out, and links to the Terms of Service and Privacy Policy.',
     'Your settings: light or dark mode, and Sign out.'
   ),
+  fillIn: {
+    src: `${IMAGE_DIR}/fill-in.webp`,
+    width: 720,
+    height: 1560,
+    alt: 'The phone editor on Fill in: a navy header with the date, the ward name, and a Preview button, a Fill in and Arrange switch, a note that every name is filled in, Image and Program Header rows with a Change button, the date, and the Leaders block with a label and name box for each leader. A plus button between blocks adds one. Tabs for Program, Announcements, Contacts, and More run along the bottom.',
+    caption: 'Fill in: every name and hymn in one list.'
+  },
+  arrange: {
+    src: `${IMAGE_DIR}/arrange.webp`,
+    width: 720,
+    height: 1560,
+    alt: 'Arrange in the phone editor, with a Templates button: a list of blocks (Image, Program Header, Date, Leaders, Opening Hymn, Opening Prayer, Agenda Item, Sacrament Hymn), each with its details under it, a red remove button on the left, a drag handle on the right, and a plus button between blocks.',
+    caption: 'Arrange: drag to move, or remove a block.'
+  },
   programAgenda: phone(
     'program-agenda',
     'The program on a phone: a photo, Maple Grove Ward, December 20, 2026, then the leaders, opening hymn 5 with a link, the opening prayer, Ward Business, the sacrament hymn, and Administration of the Sacrament. Tabs for Agenda, Announcements (4), Contacts, and Settings run along the bottom.',

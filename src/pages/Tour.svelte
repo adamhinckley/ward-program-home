@@ -6,7 +6,6 @@
   import Seo from '../lib/Seo.svelte';
   import { article, crumbsFor, organization, webPage, website } from '../lib/schema.js';
   import { shots } from '../content/tour.js';
-  import { shots as phoneShots } from '../content/phoneEditor.js';
   import { LINKS, PRICE } from '../content/site.js';
 
   /** @type {{ meta: import('./meta.js').PageMeta }} */
@@ -62,8 +61,8 @@
   <p><strong>Templates</strong> arranges the whole program for you. Your names, hymns, and headings stay. See <a href="/ward-program-templates">ward program templates</a>.</p>
   <Figure {...shots.templates} />
 
-  <h3>Preview mode</h3>
-  <p>Turn on <strong>Preview mode</strong> to see the program as members will, with its tabs.</p>
+  <h3>Preview</h3>
+  <p>Turn on <strong>Preview</strong> to see the program as members will, with its tabs.</p>
   <Figure {...shots.preview} />
 
   <h2>Save and Share</h2>
@@ -97,13 +96,8 @@
   <h2>On your phone</h2>
   <p>On a phone the editor has its own layout. <strong>Fill in</strong> lists every name and hymn, and <strong>Arrange</strong> moves blocks. See <a href="/edit-ward-program-on-phone">editing on your phone</a>.</p>
   <div class="grid gap-x-6 sm:grid-cols-2">
-    <Figure
-      {...phoneShots.fillIn}
-      alt={phoneShots.fillIn.alt.replace('The new phone editor', 'The phone editor')}
-      caption="Fill in: every name and hymn in one list."
-      variant="phone"
-    />
-    <Figure {...phoneShots.arrange} variant="phone" />
+    <Figure {...shots.fillIn} variant="phone" />
+    <Figure {...shots.arrange} variant="phone" />
   </div>
 
   <h2>What members see</h2>
