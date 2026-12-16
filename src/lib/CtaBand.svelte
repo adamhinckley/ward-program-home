@@ -22,10 +22,10 @@
       />
       <OutlineButton
         href={LINKS.editorDemo}
-        text="See Editor Demo"
+        text="Try the Editor Demo"
         variant="outline-white"
         size="lg"
-        cta="see_editor_demo"
+        cta="try_editor_demo"
         ctaLocation={location}
       />
     </div>

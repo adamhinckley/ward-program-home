@@ -9,6 +9,11 @@ import { pages } from '../pages/meta.js';
 /** @type {ArticleItem[]} */
 export const articles = [
   {
+    page: pages.tour,
+    title: 'A tour of Ward Program',
+    summary: 'Every screen, with a screenshot: building the program, sharing it, announcements, contacts, Ward Admin, and what members see.'
+  },
+  {
     page: pages.programTemplates,
     title: 'Ward program templates',
     summary: 'Ways to arrange your program, with screenshots: templates, lines between the parts, and photos.'

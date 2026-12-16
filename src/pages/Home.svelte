@@ -10,6 +10,7 @@
   import { homeFaq } from '../content/faq.js';
   import { articles } from '../content/articles.js';
   import { LINKS, PRICE } from '../content/site.js';
+  import { editorShot } from '../content/tour.js';
 
   /** @type {{ meta: import('./meta.js').PageMeta }} */
   let { meta } = $props();
@@ -52,15 +53,15 @@
         ctaLocation="hero"
       />
       <OutlineButton
-        href={LINKS.programDemo}
-        text="View Program Demo"
+        href={LINKS.editorDemo}
+        text="Try the Editor Demo"
         variant="outline"
         size="lg"
-        cta="view_program_demo"
+        cta="try_editor_demo"
         ctaLocation="hero"
       />
     </div>
-    <p class="mt-4 text-sm font-medium text-link">No credit card required for your free {PRICE.trialDays}-day trial.</p>
+    <p class="mt-4 text-sm font-medium text-link">No credit card required for your free {PRICE.trialDays}-day trial. The demo needs no account.</p>
   </div>
 </section>
 
@@ -80,6 +81,53 @@
       Ready in 3 to 5 minutes
     </li>
   </ul>
+</section>
+
+<!-- ── Editor demo ── -->
+<section id="try-the-editor" aria-labelledby="try-heading" class="scroll-mt-20 px-4 pt-16 md:px-8 md:pt-20 lg:pt-24">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+    <div>
+      <h2 id="try-heading" class="mb-4 text-3xl font-bold tracking-tight text-ink md:text-4xl">Try the editor. No sign-up needed.</h2>
+      <p class="mb-4 text-base leading-relaxed text-muted md:text-lg">Open the demo and build a program the way your ward would. Drag blocks into the phone, fill in names and hymns, and turn on Preview mode to see what members will see.</p>
+      <p class="mb-8 text-base leading-relaxed text-muted md:text-lg">Nothing you change is saved, so click anything.</p>
+      <div class="flex flex-wrap items-start gap-3 sm:gap-4">
+        <OutlineButton
+          href={LINKS.editorDemo}
+          text="Open the Editor Demo"
+          variant="primary"
+          size="lg"
+          cta="try_editor_demo"
+          ctaLocation="editor_demo_section"
+        />
+        <OutlineButton
+          href={LINKS.programDemo}
+          text="See the Program Demo"
+          variant="outline"
+          size="lg"
+          cta="view_program_demo"
+          ctaLocation="editor_demo_section"
+        />
+      </div>
+      <p class="mt-6 text-base text-muted">Rather look first? <a href="/ward-program-tour" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">Take the tour of every screen</a>.</p>
+    </div>
+    <a
+      href={LINKS.editorDemo}
+      data-cta="try_editor_demo"
+      data-cta-location="editor_demo_image"
+      class="block rounded-xl"
+      aria-label="Open the editor demo"
+    >
+      <img
+        src={editorShot.src}
+        alt={editorShot.alt}
+        width={editorShot.width}
+        height={editorShot.height}
+        loading="lazy"
+        decoding="async"
+        class="block h-auto w-full rounded-xl border border-line shadow-lg transition-shadow hover:shadow-xl"
+      />
+    </a>
+  </div>
 </section>
 
 <!-- ── Features ── -->

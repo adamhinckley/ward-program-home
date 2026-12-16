@@ -108,6 +108,7 @@ export const FOOTER_LINKS = [
   { href: '/redesigned-ward-program', label: 'The redesigned program' },
   { href: '/edit-ward-program-on-phone', label: 'Editing on your phone' },
   { href: '/ward-program-templates', label: 'Templates and lines' },
+  { href: '/ward-program-tour', label: 'Tour of every screen' },
   { href: LINKS.programDemo, label: 'Program demo' },
   { href: LINKS.editorDemo, label: 'Editor demo' },
   { href: '/privacy-policy', label: 'Privacy Policy' },

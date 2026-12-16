@@ -40,7 +40,7 @@
         {#each NAV_LINKS as navLink (navLink.href)}
           <a href={navLink.href} class="hidden text-sm font-medium text-muted no-underline transition-colors hover:text-ink md:inline">{navLink.label}</a>
         {/each}
-        <a href={LINKS.programDemo} data-cta="view_program_demo" data-cta-location="nav" class="hidden text-sm font-medium text-muted no-underline transition-colors hover:text-ink md:inline">View Demo</a>
+        <a href={LINKS.editorDemo} data-cta="try_editor_demo" data-cta-location="nav" class="hidden text-sm font-medium text-muted no-underline transition-colors hover:text-ink md:inline">Try the Editor</a>
         <OutlineButton
           href={LINKS.login}
           text="Admin Login"
@@ -55,7 +55,7 @@
       {#each NAV_LINKS as navLink (navLink.href)}
         <li><a href={navLink.href} class="inline-block py-2.5 font-medium text-muted no-underline hover:text-ink">{navLink.label}</a></li>
       {/each}
-      <li><a href={LINKS.programDemo} data-cta="view_program_demo" data-cta-location="nav_mobile" class="inline-block py-2.5 font-medium text-muted no-underline hover:text-ink">Demo</a></li>
+      <li><a href={LINKS.editorDemo} data-cta="try_editor_demo" data-cta-location="nav_mobile" class="inline-block py-2.5 font-medium text-muted no-underline hover:text-ink">Demo</a></li>
     </ul>
     </nav>
   </header>

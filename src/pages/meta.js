@@ -27,7 +27,7 @@ export const pages = {
     description:
       `Private sacrament meeting programs and ward bulletins for LDS (Latter-day Saint) wards. Web app for any phone via QR code. ${PRICE.display}/mo, ${PRICE.trialDays}-day free trial.`,
     crumb: 'Home',
-    updated: '2026-12-10',
+    updated: '2026-12-15',
     llmsSummary: 'What Ward Program is, features, comparison table, and FAQ.'
   },
   pricing: {
@@ -106,6 +106,16 @@ export const pages = {
     updated: '2026-12-15',
     llmsSummary: 'Program templates (Simple, Sections, Fine lines, Classic, Elegant, Cover photo) as starting points that stay fully editable, Divider lines for light and dark mode, and where to put photos.'
   },
+  tour: {
+    path: '/ward-program-tour',
+    title: 'A Tour of Ward Program: Every Screen, With Screenshots',
+    description:
+      'Every screen in Ward Program and what it does: the program editor, templates, sharing, announcements, contacts, Ward Admin, and what members see on their phones.',
+    crumb: 'Tour of every screen',
+    published: '2026-12-15',
+    updated: '2026-12-15',
+    llmsSummary: 'A screenshot tour of every screen: sign-up, the Bulletin editor, templates, Preview mode, Save and Share, Announcements, Contacts, Ward Admin, What\'s new, Contact Us, the phone layout, and the program members see.'
+  },
   wardBulletin: {
     path: '/digital-ward-bulletin',
     title: 'Digital Ward Bulletin: Create a Digital Sacrament Meeting Program',
@@ -145,4 +155,4 @@ export const pages = {
 };
 
 /** Pages that belong in the sitemap and llms.txt, in display order. */
-export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.alternatives, pages.articles, pages.guide, pages.wardBulletin, pages.programRedesign, pages.phoneEditor, pages.programTemplates, pages.privacyPolicy, pages.terms];
+export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.alternatives, pages.articles, pages.guide, pages.wardBulletin, pages.programRedesign, pages.phoneEditor, pages.programTemplates, pages.tour, pages.privacyPolicy, pages.terms];
