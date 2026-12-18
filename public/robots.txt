@@ -1,6 +1,6 @@
 # Ward Program — https://www.wardprogram.com
 # Everything on this marketing site is public. Search engines and AI assistants are welcome.
-# (Ward programs themselves live on app.wardprogram.com, which blocks all crawlers.)
+# (Ward programs themselves live on app.wardprogram.com, which tells search engines not to index any page.)
 
 User-agent: *
 Allow: /

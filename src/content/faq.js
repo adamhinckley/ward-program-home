@@ -51,23 +51,53 @@ export const homeFaq = [
     answer: [
       [
         text(
-          'Ward Program is a privacy-first web app for creating and sharing the weekly digital sacrament meeting program (sometimes called a ward bulletin) for wards and branches of The Church of Jesus Christ of Latter-day Saints (LDS). A bishopric member, ward clerk, or executive secretary edits it in a browser, and members open it on any phone by scanning a QR code or tapping a private link. None of your congregation data is ever listed publicly.'
+          'Ward Program is a web app for making the weekly digital sacrament meeting program (sometimes called a ward bulletin) for wards and branches of The Church of Jesus Christ of Latter-day Saints (LDS). A bishopric member, ward clerk, or executive secretary fills it in on a computer or phone in a few minutes, starting from a template, and members open a program made for their phones by scanning a QR code or tapping a private link. None of your congregation data is ever listed publicly.'
         )
       ]
     ],
     open: true
   },
   {
-    question: 'How is Ward Program different from WardBullet or other ward bulletin apps?',
+    question: 'How long does it take to make a program?',
     answer: [
       [
-        text('The key difference is '),
-        strong('privacy-first design'),
         text(
-          '. WardBullet and Ward Bulletin App both offer a public search where anyone can look up a ward and open its program. Ward Program has no public directory: your program is reached only through your private link and QR code. Like them, it opens in any mobile browser with nothing to download and offers a QR code. Unlike them, it is a paid service rather than a free one. '
+          'A few minutes. Start from a template, drag in the blocks your meeting needs, and type the names. Pick each hymn by number or title, and its link comes with it. Press Save and members see the program right away. You can do it all on a computer or on your phone. '
         ),
-        link('/ward-bulletin-alternatives', 'See the full comparison'),
+        link(LINKS.editorDemo, 'Try the editor demo'),
+        text(' to see for yourself, with no account.')
+      ]
+    ]
+  },
+  {
+    question: 'What does the program look like for members?',
+    answer: [
+      [
+        text(
+          "A program made for their phones: your ward's photo and name at the top, then the meeting in cards or with lines between the parts, and tabs for the agenda, announcements and contacts. Choose from six templates and change anything in them. Hymn numbers link to the hymn, and members can switch to dark mode. "
+        ),
+        link('/ward-program-templates', 'See every template'),
         text('.')
+      ]
+    ]
+  },
+  {
+    question: 'Can I change a template, or make a Primary program or Christmas program?',
+    answer: [
+      [
+        text(
+          'Yes. A template only sets the starting look: cards, lines between the parts, and the photo. Everything in the program stays editable: add or remove blocks, rename any label, add headings, and drag blocks into a new order. Your names, hymns and headings stay when you switch templates. For a Primary program, Christmas program or any Sunday that does not follow the usual agenda, build the meeting the way it will happen, with narrations, songs with who is performing, directions for the congregation, and headings between the parts.'
+        )
+      ]
+    ]
+  },
+  {
+    question: 'How do members view the program on their phones?',
+    answer: [
+      [
+        text(
+          "Members scan the QR code posted in your chapel or foyer, or tap the private link you share with your ward. The digital program opens immediately in their phone's browser with no login or download required."
+        )
       ]
     ]
   },
@@ -80,6 +110,16 @@ export const homeFaq = [
         ),
         link('/pricing', 'See pricing details'),
         text('.')
+      ]
+    ]
+  },
+  {
+    question: "Why isn't Ward Program free?",
+    answer: [
+      [
+        text(
+          `Each ward's ${PRICE.display} a ${PRICE.period} pays for the servers, storage, and email that keep Ward Program running, and for the work that keeps making it better, like new templates and the phone editor. It also means no ads, no selling your data, and no public listings. It answers to your ward, not to advertisers.`
+        )
       ]
     ]
   },
@@ -98,27 +138,7 @@ export const homeFaq = [
     answer: [
       [
         text(
-          "Ward Program is a web app that works right in the browser on any iPhone or Android phone, with nothing to download from the App Store or Google Play. Members can add it to their home screen so it opens in one tap each Sunday."
-        )
-      ]
-    ]
-  },
-  {
-    question: 'How do members view the program on their phones?',
-    answer: [
-      [
-        text(
-          "Members scan the QR code posted in your chapel or foyer, or tap the private link you share with your ward. The digital program opens immediately in their phone's browser with no login or download required."
-        )
-      ]
-    ]
-  },
-  {
-    question: 'Can I change a template, or make a Primary program or Christmas program?',
-    answer: [
-      [
-        text(
-          'Yes. A template only sets the starting look: cards, lines between the parts, and the photo. Everything in the program stays editable: add or remove blocks, rename any label, add headings, and drag blocks into a new order. Your names, hymns and headings stay when you switch templates. For a Primary program, Christmas program or any Sunday that does not follow the usual agenda, build the meeting the way it will happen, with narrations, songs with who is performing, directions for the congregation, and headings between the parts.'
+          "Ward Program is a web app that works right in the browser on any iPhone or Android phone, with nothing to download from the App Store or Google Play. Members can add it to their home screen so it opens in one tap each Sunday. Ward Program is made by Pull Clear Software and is not connected to App Store apps with similar names."
         )
       ]
     ]
@@ -136,6 +156,20 @@ export const homeFaq = [
     ]
   },
   {
+    question: 'How is Ward Program different from WardBullet or other ward bulletin apps?',
+    answer: [
+      [
+        text('The key difference is '),
+        strong('privacy-first design'),
+        text(
+          '. WardBullet and Ward Bulletin App both offer a public search where anyone can look up a ward and open its program. Ward Program has no public directory: your program is reached only through your private link and QR code. Like them, it opens in any mobile browser with nothing to download and offers a QR code. Unlike them, it is a paid service rather than a free one. '
+        ),
+        link('/ward-bulletin-alternatives', 'See the full comparison'),
+        text('.')
+      ]
+    ]
+  },
+  {
     question: 'How do I get started with Ward Program?',
     answer: [
       [
@@ -144,16 +178,6 @@ export const homeFaq = [
         text(' to create your account, then use the editor to build your first sacrament meeting program. You can also '),
         link(LINKS.editorDemo, 'try the editor demo'),
         text(' to see how it works before signing up.')
-      ]
-    ]
-  },
-  {
-    question: "Why isn't Ward Program free?",
-    answer: [
-      [
-        text(
-          `Each ward's ${PRICE.display} a ${PRICE.period} pays for the servers, storage, and email that keep Ward Program running. That means no ads, no selling your data, and no public listings. It answers to your ward, not to advertisers.`
-        )
       ]
     ]
   },

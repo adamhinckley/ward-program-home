@@ -1,9 +1,9 @@
-# Ward Program: digital sacrament meeting programs and ward bulletins
+# Ward Program: easy, beautiful sacrament meeting programs and ward bulletins
 
-**[Ward Program](https://www.wardprogram.com)** is a web app for making a private weekly digital
-sacrament meeting program (or ward bulletin) for wards and branches of The Church of Jesus Christ of
-Latter-day Saints (LDS). Members open it on their phones by scanning a QR code in the chapel. They
-don't download an app or log in.
+**[Ward Program](https://www.wardprogram.com)** is a web app for making your ward's weekly
+sacrament meeting program (or ward bulletin) in a few minutes, for wards and branches of The Church
+of Jesus Christ of Latter-day Saints (LDS). Members open a program made for their phones by scanning
+a QR code in the chapel. They don't download an app or log in.
 
 This repository is the source code of the marketing site, **[www.wardprogram.com](https://www.wardprogram.com)**.
 The app itself is at [app.wardprogram.com](https://app.wardprogram.com) and lives in a separate,

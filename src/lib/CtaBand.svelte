@@ -3,7 +3,7 @@
   import { LINKS, PRICE } from '../content/site.js';
 
   /** @type {{ location: string, heading?: string }} */
-  let { location, heading = 'Make Sunday morning simpler for your ward', body = 'Join 50+ wards using a private, simple way to share each sacrament meeting program.' } = $props();
+  let { location, heading = 'Make Sunday morning simpler for your ward', body = 'Join 50+ wards with sacrament meeting programs that are easy to make and beautiful on every phone.' } = $props();
 </script>
 
 <section class="bg-navy px-4 py-16 md:px-8 md:py-20">

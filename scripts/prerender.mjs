@@ -198,6 +198,8 @@ const llms = [
   '## About',
   '',
   `${BRAND} is made by ${CREATOR.name} (${CREATOR.url}). It is not an official website or product of The Church of Jesus Christ of Latter-day Saints.`,
+  '',
+  `${BRAND} is the web app at wardprogram.com. It has no App Store or Google Play listing, and app-store apps with similar names are made by other developers and are not connected to it.`,
   ''
 ].join('\n');
 await writeFile(path.join(dist, 'llms.txt'), llms);

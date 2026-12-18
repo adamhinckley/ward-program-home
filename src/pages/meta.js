@@ -38,7 +38,7 @@ export const pages = {
     description:
       `Ward Program costs ${PRICE.display}/month per ward after a ${PRICE.trialDays}-day free trial, no credit card needed. Members view free with no login, and one plan covers every editor.`,
     crumb: 'Pricing',
-    updated: '2026-12-10',
+    updated: '2026-12-17',
     llmsSummary: 'Price, free trial, who pays, multiple editors, and what is included.'
   },
   privacy: {
@@ -47,7 +47,7 @@ export const pages = {
     description:
       "How Ward Program keeps your sacrament meeting program private: no public directory, unguessable links, no search engine indexing, and HTTPS throughout.",
     crumb: 'Privacy and security',
-    updated: '2026-11-30',
+    updated: '2026-12-17',
     llmsSummary: 'How programs are kept out of public directories and search engines, and what to avoid publishing.'
   },
   alternatives: {
