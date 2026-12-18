@@ -7,7 +7,7 @@
 
   const url = $derived(absoluteUrl(path));
   const image = absoluteUrl('/og-image.png');
-  const imageAlt = 'Ward Program — private, simple sacrament meeting programs for Latter-day Saint wards';
+  const imageAlt = 'Ward Program: sacrament meeting programs that are easy to make and beautiful on every phone, shown in the Elegant template in light and dark mode';
 </script>
 
 <svelte:head>
