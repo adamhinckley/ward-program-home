@@ -2,10 +2,11 @@
   import { videoFiles } from '../content/videos.js';
 
   /**
-   * A phone frame playing a muted, looping screen recording (390×844 screen).
-   * @type {{ video: import('../content/videos.js').Video, class?: string, eager?: boolean }}
+   * A phone frame playing a muted, looping screen recording (390×844 screen). It loads and
+   * plays only while on screen (enhance.js, data-autoplay); until then the poster shows.
+   * @type {{ video: import('../content/videos.js').Video, class?: string }}
    */
-  let { video, class: className = '', eager = false } = $props();
+  let { video, class: className = '' } = $props();
   const files = $derived(videoFiles(video));
 </script>
 
@@ -13,11 +14,11 @@
   <div class="relative aspect-[390/844] overflow-hidden rounded-[1.75rem] bg-page">
     <video
       class="block h-full w-full object-cover"
-      autoplay
+      data-autoplay
       muted
       loop
       playsinline
-      preload={eager ? 'auto' : 'metadata'}
+      preload="none"
       width={video.width}
       height={video.height}
       poster={files.poster}

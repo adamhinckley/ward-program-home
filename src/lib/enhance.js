@@ -31,6 +31,41 @@ export function enhance() {
 
   hideHeaderWhileScrollingDown();
   scrollPhoneShotsToStart();
+  playVideosWhenVisible();
+}
+
+// Screen recordings marked data-autoplay (preload="none", no autoplay attribute) load and play
+// only while on screen, and pause when scrolled away. One hidden at this width (display: none)
+// never intersects, so a phone never downloads the desktop video. Anyone who asks for less
+// motion sees the poster, with controls to play it unless the video sits inside a link.
+function playVideosWhenVisible() {
+  const videos = /** @type {NodeListOf<HTMLVideoElement>} */ (document.querySelectorAll('video[data-autoplay]'));
+  if (videos.length === 0) {
+    return;
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    videos.forEach((video) => {
+      if (!video.closest('a')) {
+        video.controls = true;
+      }
+    });
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const video = /** @type {HTMLVideoElement} */ (entry.target);
+        if (entry.isIntersecting) {
+          video.muted = true;
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      }
+    },
+    { rootMargin: '200px 0px' },
+  );
+  videos.forEach((video) => observer.observe(video));
 }
 
 // A phone-frame screenshot (PhoneShot.svelte) whose point isn't at the top opens partway down:

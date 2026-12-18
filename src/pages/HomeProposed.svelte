@@ -88,7 +88,7 @@
   </div>
   <!-- Phones get only the member program: the editor is unreadable that small. -->
   <figure class="mx-auto mt-12 w-[240px] md:hidden">
-    <VideoPhone video={programPhoneVideo} eager />
+    <VideoPhone video={programPhoneVideo} />
     <figcaption class="mt-4 text-center text-sm font-semibold text-muted">What members see</figcaption>
   </figure>
   <div class="mx-auto mt-14 hidden max-w-6xl items-end justify-center gap-8 md:flex lg:gap-12">
@@ -100,7 +100,7 @@
           <span class="h-2.5 w-2.5 rounded-full bg-[#34d399]"></span>
           <span class="ml-3 rounded bg-white px-2 py-0.5 text-[11px] text-faint">app.wardprogram.com</span>
         </span>
-        <video class="block aspect-[1300/874] h-auto w-full" autoplay muted loop playsinline preload="auto" width={editorDesktopVideo.width} height={editorDesktopVideo.height} poster={videoFiles(editorDesktopVideo).poster} aria-label={editorDesktopVideo.label}>
+        <video class="block aspect-[1300/874] h-auto w-full" data-autoplay muted loop playsinline preload="none" width={editorDesktopVideo.width} height={editorDesktopVideo.height} poster={videoFiles(editorDesktopVideo).poster} aria-label={editorDesktopVideo.label}>
           <source src={videoFiles(editorDesktopVideo).webm} type="video/webm" />
           <source src={videoFiles(editorDesktopVideo).mp4} type="video/mp4" />
         </video>
