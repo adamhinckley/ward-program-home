@@ -16,11 +16,11 @@ private repository.
 **[Articles](https://www.wardprogram.com/articles)**
 
 <p align="center">
-  <img src="public/images/ward-bulletin/digital-ward-bulletin-on-phone.webp" width="260" alt="A digital sacrament meeting program on a phone, with the ward name, date, presiding and conducting leaders, and opening hymn">
+  <a href="https://www.wardprogram.com"><img src="public/images/ward-bulletin/digital-ward-bulletin-on-phone.webp" width="260" alt="A digital sacrament meeting program on a phone, with the ward name, date, presiding and conducting leaders, and opening hymn"></a>
   &nbsp;
-  <img src="public/images/program-templates/elegant.webp" width="260" alt="The Elegant ward program template with a picture of the Savior, decorative divider lines, hymns, speakers and a musical number">
+  <a href="https://www.wardprogram.com"><img src="public/images/program-templates/elegant.webp" width="260" alt="The Elegant ward program template with a picture of the Savior, decorative divider lines, hymns, speakers and a musical number"></a>
   &nbsp;
-  <img src="public/images/program-templates/elegant-dark.webp" width="260" alt="The same ward program template in dark mode">
+  <a href="https://www.wardprogram.com"><img src="public/images/program-templates/elegant-dark.webp" width="260" alt="The same ward program template in dark mode"></a>
 </p>
 
 ## What Ward Program does
@@ -43,11 +43,15 @@ Members scan a QR code in the chapel or tap a private link to read it on any iPh
   unguessable link, and program pages tell search engines not to index them.
   [How privacy works](https://www.wardprogram.com/private-ward-program).
 
+See every feature, the comparison table and the FAQ on the
+[Ward Program home page](https://www.wardprogram.com).
+
 ## Pricing
 
 **$2.99 a month per ward**, after a **30-day free trial** with no credit card required. One
 subscription covers the whole ward and every editor. Members never pay.
-[See pricing](https://www.wardprogram.com/pricing).
+[See pricing](https://www.wardprogram.com/pricing), or start a free trial from
+[wardprogram.com](https://www.wardprogram.com).
 
 ## Guides
 
@@ -62,6 +66,12 @@ subscription covers the whole ward and every editor. Members never pay.
 - [Edit your ward program on your phone](https://www.wardprogram.com/edit-ward-program-on-phone).
 - [WardBullet and Ward Bulletin App alternatives](https://www.wardprogram.com/ward-bulletin-alternatives):
   Ward Program compared with WardBullet, Ward Bulletin App, Canva and Google Docs.
+
+## Get started
+
+Make your ward's first digital sacrament meeting program at
+**[www.wardprogram.com](https://www.wardprogram.com)**. It takes about 5 minutes, and the first
+30 days are free.
 
 ---
 
@@ -143,7 +153,7 @@ the "Last updated" line, and it is how IndexNow knows to send the page.
 
 ### Deploys
 
-Vercel deploys `main` to production at www.wardprogram.com. Pull requests get Preview deployments.
+Vercel deploys `main` to production at [www.wardprogram.com](https://www.wardprogram.com). Pull requests get Preview deployments.
 Preview builds can point Sign up, Log in and the demos at a different app with `VITE_APP_URL`;
 production leaves it unset.
 
@@ -172,9 +182,10 @@ Actions secrets. See `SEO-MANUAL-STEPS.md` for details.
 
 ## About
 
-Ward Program is made by [Pull Clear Software](https://pullclear.com). It is not an official website
+[Ward Program](https://www.wardprogram.com) is made by [Pull Clear Software](https://pullclear.com). It is not an official website
 or product of The Church of Jesus Christ of Latter-day Saints.
 
+[Home page](https://www.wardprogram.com) ·
 Questions: [hello@pullclear.com](mailto:hello@pullclear.com) ·
 [Privacy Policy](https://www.wardprogram.com/privacy-policy) ·
 [Terms of Service](https://www.wardprogram.com/terms)
