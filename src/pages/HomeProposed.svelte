@@ -30,6 +30,8 @@
     alt: 'The program members see: a picture of the Savior, Maple Grove Ward, December 20, 2026, the leaders, the opening hymn and prayer, and tabs for Agenda, Announcements, Contacts, and Settings.'
   };
 
+  const specialVideo = 'The editor on a phone: adding a Christmas Program heading between cards, renaming a talk to a narration from Luke 2, then previewing a Christmas program with congregational hymns, narrations, the ward choir, a cello solo, the Primary children, and Joy to the World.';
+
   const specialSundays = [
     'Add only the blocks you need, in any order, and drag them to rearrange.',
     'Rename any label: "Narration · Luke 2:1–7" instead of "Speaker".',
@@ -235,13 +237,8 @@
       </ul>
     </div>
     <figure class="m-0 mx-auto w-[250px] md:w-[270px]">
-      <ShowcasePhone
-        src="/prototype/christmas-program.webp"
-        alt="A Christmas program on a phone: after the sacrament, a Christmas Program heading, then narrations from Luke 2, Silent Night, Away in a Manger by the Primary children, the ward choir, and Joy to the World with directions for the congregation."
-        width={780}
-        height={1646}
-      />
-      <figcaption class="mt-4 text-center text-sm text-muted">A Christmas program, built from the usual blocks</figcaption>
+      <VideoPhone name="special-sunday-phone" label={specialVideo} />
+      <figcaption class="mt-4 text-center text-sm text-muted">A Christmas program with 15 parts, built from the usual blocks</figcaption>
     </figure>
   </div>
 </section>
