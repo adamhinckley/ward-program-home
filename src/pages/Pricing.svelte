@@ -57,7 +57,7 @@
     </div>
     <div class="article">
       <h2 class="mt-0!">Why it isn't free</h2>
-      <p>Free bulletin tools are funded somehow. Ward Program is paid for directly by the wards that use it, so it has no ads, never sells data, and has no reason to put your ward in a public directory to attract traffic.</p>
+      <p>Free bulletin tools are funded somehow. Ward Program is paid for directly by the wards that use it. That pays for the servers and for steady improvements, like new templates and the phone editor. It also means no ads, no selling data, and no reason to put your ward in a public directory to attract traffic.</p>
       <p>The cost is small enough that one member, the bishopric, or the ward council can cover it, and only one subscription is needed no matter how many people help edit.</p>
       <p><a href="/private-ward-program">Read how Ward Program keeps your program private</a>.</p>
     </div>

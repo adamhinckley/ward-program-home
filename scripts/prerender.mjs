@@ -15,6 +15,7 @@ const server = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).
 const { routes, indexablePages, comparisonRows } = server;
 const { homeFaq, pricingFaq, guideFaq, answerToMarkdown, meetingOrder, HANDBOOK_URL } = server;
 const { SITE_URL, BRAND, CREATOR, SUMMARY, KEY_FACTS, LINKS, TAGLINE, PRIVACY_POINTS } = server;
+const { videoFiles } = server;
 
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 for (const marker of ['<!--app-head-->', '<!--app-html-->']) {
@@ -119,10 +120,28 @@ for (const route of routes) {
 }
 
 // ── sitemap.xml ──
+const xml = (/** @type {string} */ v) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// A page's videos go in the sitemap too (Google video sitemap extension).
+const videoEntries = (/** @type {import('../src/pages/meta.js').PageMeta} */ page) =>
+  (page.videos ?? []).map((video) => {
+    const files = videoFiles(video);
+    return [
+      '    <video:video>',
+      `      <video:thumbnail_loc>${absolute(files.poster)}</video:thumbnail_loc>`,
+      `      <video:title>${xml(video.name)}</video:title>`,
+      `      <video:description>${xml(video.description)}</video:description>`,
+      `      <video:content_loc>${absolute(files.mp4)}</video:content_loc>`,
+      `      <video:duration>${video.seconds}</video:duration>`,
+      `      <video:publication_date>${video.uploadDate}T00:00:00-07:00</video:publication_date>`,
+      '    </video:video>'
+    ].join('\n');
+  });
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...indexablePages.map((page) => `  <url>\n    <loc>${absolute(page.path)}</loc>\n    <lastmod>${page.updated}</lastmod>\n  </url>`),
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">',
+  ...indexablePages.map((page) =>
+    ['  <url>', `    <loc>${absolute(page.path)}</loc>`, `    <lastmod>${page.updated}</lastmod>`, ...videoEntries(page), '  </url>'].join('\n')
+  ),
   '</urlset>',
   ''
 ].join('\n');
@@ -179,6 +198,8 @@ const llms = [
   '## About',
   '',
   `${BRAND} is made by ${CREATOR.name} (${CREATOR.url}). It is not an official website or product of The Church of Jesus Christ of Latter-day Saints.`,
+  '',
+  `${BRAND} is the web app at wardprogram.com. It has no App Store or Google Play listing, and app-store apps with similar names are made by other developers and are not connected to it.`,
   ''
 ].join('\n');
 await writeFile(path.join(dist, 'llms.txt'), llms);

@@ -1,4 +1,5 @@
 import { PRICE } from '../content/site.js';
+import { editorDesktopVideo } from '../content/videos.js';
 
 // Page metadata, kept apart from the components so the build scripts (sitemap, llms.txt)
 // can read it without loading Svelte.
@@ -15,6 +16,7 @@ import { PRICE } from '../content/site.js';
  *   crumb: string,
  *   updated: string,
  *   published?: string,
+ *   videos?: import('../content/videos.js').Video[],
  *   llmsSummary: string
  * }} PageMeta
  */
@@ -23,11 +25,11 @@ import { PRICE } from '../content/site.js';
 export const pages = {
   home: {
     path: '/',
-    title: 'Ward Program — Private Sacrament Meeting Programs and Ward Bulletins',
+    title: 'Ward Program — Easy Sacrament Meeting Programs and Ward Bulletins',
     description:
-      `Private sacrament meeting programs and ward bulletins for LDS (Latter-day Saint) wards. Web app for any phone via QR code. ${PRICE.display}/mo, ${PRICE.trialDays}-day free trial.`,
+      `Make your LDS ward's sacrament meeting program or ward bulletin in minutes, start from a beautiful template you can change freely, and share it on every phone with a QR code. ${PRICE.display}/mo, ${PRICE.trialDays}-day free trial.`,
     crumb: 'Home',
-    updated: '2026-12-10',
+    updated: '2026-12-17',
     llmsSummary: 'What Ward Program is, features, comparison table, and FAQ.'
   },
   pricing: {
@@ -36,7 +38,7 @@ export const pages = {
     description:
       `Ward Program costs ${PRICE.display}/month per ward after a ${PRICE.trialDays}-day free trial, no credit card needed. Members view free with no login, and one plan covers every editor.`,
     crumb: 'Pricing',
-    updated: '2026-12-10',
+    updated: '2026-12-17',
     llmsSummary: 'Price, free trial, who pays, multiple editors, and what is included.'
   },
   privacy: {
@@ -45,7 +47,7 @@ export const pages = {
     description:
       "How Ward Program keeps your sacrament meeting program private: no public directory, unguessable links, no search engine indexing, and HTTPS throughout.",
     crumb: 'Privacy and security',
-    updated: '2026-11-30',
+    updated: '2026-12-17',
     llmsSummary: 'How programs are kept out of public directories and search engines, and what to avoid publishing.'
   },
   alternatives: {
@@ -106,6 +108,17 @@ export const pages = {
     updated: '2026-12-15',
     llmsSummary: 'Program templates (Simple, Sections, Fine lines, Classic, Elegant, Cover photo) as starting points that stay fully editable, Divider lines for light and dark mode, and where to put photos.'
   },
+  tour: {
+    path: '/ward-program-tour',
+    title: 'A Tour of Ward Program: Every Screen, With Screenshots',
+    description:
+      'A one-minute video of making a program, then every screen in Ward Program and what it does: the editor, templates, sharing, announcements, contacts, Ward Admin, and what members see.',
+    crumb: 'Tour of every screen',
+    published: '2026-12-15',
+    updated: '2026-12-17',
+    videos: [editorDesktopVideo],
+    llmsSummary: 'A one-minute video of making a program, then a screenshot tour of every screen: sign-up, the Bulletin editor, templates, Preview, Save and Share, Announcements, Contacts, Ward Admin, What\'s new, Contact Us, the phone layout, and the program members see.'
+  },
   wardBulletin: {
     path: '/digital-ward-bulletin',
     title: 'Digital Ward Bulletin: Create a Digital Sacrament Meeting Program',
@@ -134,6 +147,30 @@ export const pages = {
     updated: '2026-11-26',
     llmsSummary: 'Terms of Service: accounts, trial, billing, cancellation and refunds, content, acceptable use.'
   },
+  homeProposed: {
+    path: '/prototype/home',
+    title: 'Ward Program — Easy, Beautiful Sacrament Meeting Programs',
+    description: "Make your ward's sacrament meeting program in minutes, pick a template, and share it on every phone with a QR code. $2.99/mo after a 30-day free trial.",
+    crumb: 'Home',
+    updated: '2026-12-17',
+    llmsSummary: 'Prototype.'
+  },
+  homeVideo: {
+    path: '/prototype/home-video',
+    title: 'Ward Program — Easy, Beautiful Sacrament Meeting Programs',
+    description: 'Prototype, not for production.',
+    crumb: 'Home',
+    updated: '2026-12-17',
+    llmsSummary: 'Prototype.'
+  },
+  showcase: {
+    path: '/prototype/showcase',
+    title: 'Prototype: home page showcase options',
+    description: 'Prototype, not for production.',
+    crumb: 'Prototype',
+    updated: '2026-12-17',
+    llmsSummary: 'Prototype.'
+  },
   notFound: {
     path: '/404',
     title: 'Page not found — Ward Program',
@@ -145,4 +182,4 @@ export const pages = {
 };
 
 /** Pages that belong in the sitemap and llms.txt, in display order. */
-export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.alternatives, pages.articles, pages.guide, pages.wardBulletin, pages.programRedesign, pages.phoneEditor, pages.programTemplates, pages.privacyPolicy, pages.terms];
+export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.alternatives, pages.articles, pages.guide, pages.wardBulletin, pages.programRedesign, pages.phoneEditor, pages.programTemplates, pages.tour, pages.privacyPolicy, pages.terms];

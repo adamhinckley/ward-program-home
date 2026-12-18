@@ -10,6 +10,7 @@
   import { homeFaq } from '../content/faq.js';
   import { articles } from '../content/articles.js';
   import { LINKS, PRICE } from '../content/site.js';
+  import { editorShot } from '../content/tour.js';
 
   /** @type {{ meta: import('./meta.js').PageMeta }} */
   let { meta } = $props();
@@ -38,7 +39,7 @@
   <div class="mx-auto max-w-3xl text-center">
     <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-warm-line bg-warm px-4 py-1.5 text-sm font-medium text-ink">
       <svg aria-hidden="true" class="text-brass-ink" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-      Trusted by 50+ wards
+      Trusted by a growing number of wards
     </p>
     <h1 class="mb-6 text-4xl font-bold leading-tight tracking-tight text-ink md:text-5xl lg:text-6xl">The private sacrament meeting program your ward deserves</h1>
     <p class="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">Ward Program is a web app for creating, sharing, and managing your ward's weekly sacrament meeting program with complete privacy. Built for wards and branches of The Church of Jesus Christ of Latter-day Saints (LDS). Works like an app on any phone, with nothing to download. No public listings.</p>
@@ -52,15 +53,15 @@
         ctaLocation="hero"
       />
       <OutlineButton
-        href={LINKS.programDemo}
-        text="View Program Demo"
+        href={LINKS.editorDemo}
+        text="Try the Editor Demo"
         variant="outline"
         size="lg"
-        cta="view_program_demo"
+        cta="try_editor_demo"
         ctaLocation="hero"
       />
     </div>
-    <p class="mt-4 text-sm font-medium text-link">No credit card required for your free {PRICE.trialDays}-day trial.</p>
+    <p class="mt-4 text-sm font-medium text-link">No credit card required for your free {PRICE.trialDays}-day trial. The demo needs no account.</p>
   </div>
 </section>
 
@@ -80,6 +81,53 @@
       Ready in 3 to 5 minutes
     </li>
   </ul>
+</section>
+
+<!-- ── Editor demo ── -->
+<section id="try-the-editor" aria-labelledby="try-heading" class="scroll-mt-20 px-4 pt-16 md:px-8 md:pt-20 lg:pt-24">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+    <div>
+      <h2 id="try-heading" class="mb-4 text-3xl font-bold tracking-tight text-ink md:text-4xl">Try the editor. No sign-up needed.</h2>
+      <p class="mb-4 text-base leading-relaxed text-muted md:text-lg">Open the demo and build a program the way your ward would. Drag blocks into the phone, fill in names and hymns, and turn on Preview to see what members will see.</p>
+      <p class="mb-8 text-base leading-relaxed text-muted md:text-lg">Nothing you change is saved, so click anything.</p>
+      <div class="flex flex-wrap items-start gap-3 sm:gap-4">
+        <OutlineButton
+          href={LINKS.editorDemo}
+          text="Open the Editor Demo"
+          variant="primary"
+          size="lg"
+          cta="try_editor_demo"
+          ctaLocation="editor_demo_section"
+        />
+        <OutlineButton
+          href={LINKS.programDemo}
+          text="See the Program Demo"
+          variant="outline"
+          size="lg"
+          cta="view_program_demo"
+          ctaLocation="editor_demo_section"
+        />
+      </div>
+      <p class="mt-6 text-base text-muted">Rather look first? <a href="/ward-program-tour" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">Take the tour of every screen</a>.</p>
+    </div>
+    <a
+      href={LINKS.editorDemo}
+      data-cta="try_editor_demo"
+      data-cta-location="editor_demo_image"
+      class="block rounded-xl"
+      aria-label="Open the editor demo"
+    >
+      <img
+        src={editorShot.src}
+        alt={editorShot.alt}
+        width={editorShot.width}
+        height={editorShot.height}
+        loading="lazy"
+        decoding="async"
+        class="block h-auto w-full rounded-xl border border-line shadow-lg transition-shadow hover:shadow-xl"
+      />
+    </a>
+  </div>
 </section>
 
 <!-- ── Features ── -->

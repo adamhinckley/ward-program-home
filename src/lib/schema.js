@@ -29,6 +29,9 @@ export const webApplication = {
   '@type': 'WebApplication',
   '@id': APP_ID,
   name: BRAND,
+  alternateName: ['WardProgram.com'],
+  // App Store apps with similar names exist; assistants have mixed them up with this one.
+  disambiguatingDescription: `The browser-based ${BRAND} at wardprogram.com, made by ${CREATOR.name}. It has no App Store or Google Play listing and is not connected to app-store apps with similar names.`,
   url: `${SITE_URL}/`,
   description: SUMMARY,
   applicationCategory: 'BusinessApplication',
@@ -59,12 +62,13 @@ export const webApplication = {
     }
   },
   featureList: [
-    'Private weekly sacrament meeting programs, never listed in a public directory',
-    'Printable QR code for the chapel',
+    'Editor with drag-and-drop sections for callings and names, hymns, musical numbers, and images, on a computer or a phone',
+    "Six editable templates with the ward's photo, and light or dark mode for members",
     'Works on any iPhone or Android phone in a mobile browser, with nothing to download and no login',
-    'Browser-based editor with drag-and-drop sections for callings and names, hymns, musical numbers, and images',
+    'Printable QR code for the chapel',
     'Separate announcements and ward contacts pages for members',
-    'Invite other ward leaders to help edit'
+    'Invite other ward leaders to help edit',
+    'Private weekly sacrament meeting programs, never listed in a public directory'
   ]
 };
 
@@ -113,6 +117,32 @@ export function article({ path, title, description, updated, published }) {
     dateModified: updated,
     inLanguage: 'en-US',
     author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID }
+  };
+}
+
+/**
+ * A screen recording on a page, for Google's video results. The page should be where the video
+ * is the main thing (the tour), not every page that shows it.
+ * @param {{ path: string }} page
+ * @param {import('../content/videos.js').Video} video
+ * @param {{ mp4: string, poster: string }} files
+ */
+export function videoObject(page, video, files) {
+  const url = absoluteUrl(page.path);
+  return {
+    '@type': 'VideoObject',
+    '@id': `${url}#video-${video.id}`,
+    name: video.name,
+    description: video.description,
+    thumbnailUrl: absoluteUrl(files.poster),
+    contentUrl: absoluteUrl(files.mp4),
+    uploadDate: `${video.uploadDate}T00:00:00-07:00`,
+    duration: `PT${video.seconds}S`,
+    width: video.width,
+    height: video.height,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': `${url}#webpage` },
     publisher: { '@id': ORG_ID }
   };
 }

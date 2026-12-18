@@ -23,7 +23,7 @@
   />
 {/snippet}
 
-<figure class="mx-auto my-8 {maxWidth[variant]}">
+<figure class="mx-auto my-8 w-full {maxWidth[variant]}">
   {#if variant === 'phone'}
     {@render image()}
   {:else}
