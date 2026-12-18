@@ -28,7 +28,7 @@ export const editorDesktopVideo = {
   id: 'editor-desktop',
   name: 'Making a sacrament meeting program in Ward Program',
   description:
-    'The Ward Program editor on a computer: drag a Speaker block into the program, type the name, drag the talk into a new place, switch to the Elegant template, save, and preview the program members will see.',
+    'Making a sacrament meeting program (ward bulletin) in the Ward Program editor on a computer: drag a Speaker block into the program, type the name, drag the talk into a new place, switch to the Elegant template, save, and preview the program members will see.',
   label:
     'The editor on a computer: dragging in a speaker, typing a name, dragging the talk into a new place, choosing the Elegant template, saving, and previewing the program.',
   base: 'editor-desktop-v2',

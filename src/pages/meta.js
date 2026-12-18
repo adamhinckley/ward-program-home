@@ -25,9 +25,9 @@ import { editorDesktopVideo } from '../content/videos.js';
 export const pages = {
   home: {
     path: '/',
-    title: 'Ward Program — Easy, Beautiful Sacrament Meeting Programs',
+    title: 'Ward Program — Easy Sacrament Meeting Programs and Ward Bulletins',
     description:
-      `Make your LDS ward's sacrament meeting program in minutes, start from a template you can change freely, and share it on every phone with a QR code. ${PRICE.display}/mo, ${PRICE.trialDays}-day free trial.`,
+      `Make your LDS ward's sacrament meeting program or ward bulletin in minutes, start from a beautiful template you can change freely, and share it on every phone with a QR code. ${PRICE.display}/mo, ${PRICE.trialDays}-day free trial.`,
     crumb: 'Home',
     updated: '2026-12-17',
     llmsSummary: 'What Ward Program is, features, comparison table, and FAQ.'

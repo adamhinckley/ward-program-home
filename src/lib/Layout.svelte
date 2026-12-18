@@ -23,7 +23,7 @@
   <div class="bg-navy text-white">
     <div class="mx-auto flex max-w-6xl items-center justify-center gap-2 px-4 py-2.5 text-center text-sm tracking-wide">
       <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 opacity-70"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-      <p class="m-0 opacity-90">Easy, beautiful sacrament meeting programs — <strong class="font-semibold">{PRICE.display}/mo</strong> for your whole ward</p>
+      <p class="m-0 opacity-90">Easy, beautiful sacrament meeting programs and ward bulletins — <strong class="font-semibold">{PRICE.display}/mo</strong> for your whole ward</p>
     </div>
   </div>
 

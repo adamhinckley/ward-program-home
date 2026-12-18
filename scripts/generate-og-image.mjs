@@ -85,7 +85,7 @@ const svg = `
   <text x="148" y="103" font-family="${FONT}" font-size="32" font-weight="700" letter-spacing="-0.5" fill="${INK}">Ward Program</text>
 
   <!-- Message -->
-  <text x="72" y="190" font-family="${FONT}" font-size="20" font-weight="700" letter-spacing="2" fill="${BRASS_INK}">SACRAMENT MEETING PROGRAMS</text>
+  <text x="72" y="190" font-family="${FONT}" font-size="18" font-weight="700" letter-spacing="1.5" fill="${BRASS_INK}">SACRAMENT PROGRAMS · WARD BULLETINS</text>
   <text font-family="${FONT}" font-size="60" font-weight="800" letter-spacing="-1.5" fill="${INK}">
     <tspan x="70" y="256">Easy to make.</tspan>
     <tspan x="70" y="326">Beautiful on</tspan>

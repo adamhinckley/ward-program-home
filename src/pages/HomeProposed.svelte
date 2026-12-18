@@ -79,7 +79,7 @@
   <div class="mx-auto max-w-3xl text-center">
     <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-brass-ink">Ready in minutes. Made for phones.</p>
     <h1 class="mb-6 text-4xl font-bold leading-tight tracking-tight text-ink md:text-5xl">{h1}</h1>
-    <p class="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted">Fill in names and hymns, pick a template, and press Save. Members scan a QR code and get a program made for their phone, with nothing to download. Built for wards and branches of The Church of Jesus Christ of Latter-day Saints.</p>
+    <p class="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted">Fill in names and hymns, pick a template, and press Save. Members scan a QR code and the ward bulletin opens on their phone, with nothing to download. Built for wards and branches of The Church of Jesus Christ of Latter-day Saints.</p>
     <div class="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4">
       <OutlineButton href={LINKS.signUp} text="Start Free Trial" variant="primary" size="lg" cta="start_free_trial" ctaLocation="hero" />
       <OutlineButton href={LINKS.editorDemo} text="Try the Editor Demo" variant="outline" size="lg" cta="try_editor_demo" ctaLocation="hero" />
@@ -130,7 +130,7 @@
     <div class="text-center lg:text-left">
       <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-brass-ink">Ready in minutes. Made for phones.</p>
       <h1 class="mb-6 text-4xl font-bold leading-tight tracking-tight text-ink md:text-5xl">{h1}</h1>
-      <p class="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted lg:mx-0">Fill in names and hymns, pick a template, and press Save. Members scan a QR code and get a program made for their phone, with nothing to download. Built for wards and branches of The Church of Jesus Christ of Latter-day Saints.</p>
+      <p class="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted lg:mx-0">Fill in names and hymns, pick a template, and press Save. Members scan a QR code and the ward bulletin opens on their phone, with nothing to download. Built for wards and branches of The Church of Jesus Christ of Latter-day Saints.</p>
       <div class="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4 lg:justify-start">
         <OutlineButton href={LINKS.signUp} text="Start Free Trial" variant="primary" size="lg" cta="start_free_trial" ctaLocation="hero" />
         <OutlineButton href={LINKS.editorDemo} text="Try the Editor Demo" variant="outline" size="lg" cta="try_editor_demo" ctaLocation="hero" />
@@ -195,7 +195,7 @@
     </div>
     <div>
       <h2 id="members-heading" class="mb-4 text-3xl font-bold text-navy md:text-4xl">What members open on Sunday</h2>
-      <p class="mb-4 max-w-xl text-lg leading-relaxed text-muted">Members scan the QR code in the chapel and this week's program opens on their phone, with nothing to download. Hymn numbers link to the hymn, so nobody has to look it up.</p>
+      <p class="mb-4 max-w-xl text-lg leading-relaxed text-muted">Members scan the QR code in the chapel and this week's ward bulletin opens on their phone, with nothing to download. Hymn numbers link to the hymn, so nobody has to look it up.</p>
       <p class="max-w-xl text-lg leading-relaxed text-muted">Announcements and ward contacts are a tap away, and anyone who likes dark mode can turn it on in Settings.</p>
     </div>
   </div>
