@@ -144,6 +144,14 @@ export const pages = {
     updated: '2026-11-26',
     llmsSummary: 'Terms of Service: accounts, trial, billing, cancellation and refunds, content, acceptable use.'
   },
+  showcase: {
+    path: '/prototype/showcase',
+    title: 'Prototype: home page showcase options',
+    description: 'Prototype, not for production.',
+    crumb: 'Prototype',
+    updated: '2026-12-17',
+    llmsSummary: 'Prototype.'
+  },
   notFound: {
     path: '/404',
     title: 'Page not found — Ward Program',
