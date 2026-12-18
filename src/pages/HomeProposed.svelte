@@ -177,7 +177,7 @@
 <section aria-labelledby="phone-editor-heading" class="bg-white px-4 py-16 md:py-20">
   <div class="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1fr_auto] md:gap-14">
     <div class="text-center md:text-left">
-      <h2 id="phone-editor-heading" class="mb-4 text-3xl font-bold text-navy md:text-4xl">Make it on your phone, too</h2>
+      <h2 id="phone-editor-heading" class="mb-4 text-3xl font-bold text-navy md:text-4xl">Make the whole program from your phone</h2>
       <p class="mx-auto mb-4 max-w-xl text-lg leading-relaxed text-muted md:mx-0">Tap + to add a speaker and type the name. Switch to Arrange and drag any block into a new place. The editor is made for phones, so you can finish the program in the hall after ward council.</p>
       <p class="mx-auto max-w-xl text-lg leading-relaxed text-muted md:mx-0">Press Save and members see the new program right away. Preview shows exactly what they'll see.</p>
     </div>
