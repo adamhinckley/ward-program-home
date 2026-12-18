@@ -377,7 +377,7 @@
   </div>
 </section>
 
-<CtaBand location="bottom_cta" body="Make your program in minutes and share it on every phone." />
+<CtaBand location="bottom_cta" />
 
 <!-- ── FAQ ── -->
 <section id="faq" aria-labelledby="faq-heading" class="scroll-mt-20 px-4 py-16 md:px-8 md:py-20 lg:py-24">

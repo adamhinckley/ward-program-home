@@ -39,7 +39,7 @@
   <div class="mx-auto max-w-3xl text-center">
     <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-warm-line bg-warm px-4 py-1.5 text-sm font-medium text-ink">
       <svg aria-hidden="true" class="text-brass-ink" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-      Trusted by 50+ wards
+      Trusted by a growing number of wards
     </p>
     <h1 class="mb-6 text-4xl font-bold leading-tight tracking-tight text-ink md:text-5xl lg:text-6xl">The private sacrament meeting program your ward deserves</h1>
     <p class="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">Ward Program is a web app for creating, sharing, and managing your ward's weekly sacrament meeting program with complete privacy. Built for wards and branches of The Church of Jesus Christ of Latter-day Saints (LDS). Works like an app on any phone, with nothing to download. No public listings.</p>
