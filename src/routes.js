@@ -11,6 +11,7 @@ import ProgramTemplates from './pages/ProgramTemplates.svelte';
 import Tour from './pages/Tour.svelte';
 import Showcase from './pages/Showcase.svelte';
 import HomeProposed from './pages/HomeProposed.svelte';
+import HomeVideo from './pages/HomeVideo.svelte';
 import PrivacyPolicy from './pages/PrivacyPolicy.svelte';
 import Terms from './pages/Terms.svelte';
 import NotFound from './pages/NotFound.svelte';
@@ -35,6 +36,7 @@ export const routes = [
   { meta: pages.privacyPolicy, component: PrivacyPolicy, file: 'privacy-policy.html' },
   { meta: pages.terms, component: Terms, file: 'terms.html' },
   { meta: pages.homeProposed, component: HomeProposed, file: 'prototype-home.html' },
+  { meta: pages.homeVideo, component: HomeVideo, file: 'prototype-home-video.html' },
   { meta: pages.showcase, component: Showcase, file: 'prototype-showcase.html' },
   { meta: pages.notFound, component: NotFound, file: '404.html' }
 ];

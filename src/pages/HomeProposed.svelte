@@ -11,10 +11,15 @@
   import { articles } from '../content/articles.js';
   import { LINKS, PRICE } from '../content/site.js';
   import ShowcasePhone from '../lib/ShowcasePhone.svelte';
+  import VideoPhone from '../lib/VideoPhone.svelte';
   import { shots } from '../content/tour.js';
 
-  /** @type {{ meta: import('./meta.js').PageMeta }} */
-  let { meta } = $props();
+  /** @type {{ meta: import('./meta.js').PageMeta, video?: boolean }} */
+  let { meta, video = false } = $props();
+
+  const programVideo = 'The program on a phone: scrolling the agenda, opening announcements and contacts, and switching to dark mode.';
+  const editorVideo = 'The editor on a computer: dragging in a speaker, typing a name, choosing the Elegant template, and previewing the program.';
+  const phoneEditorVideo = 'The editor on a phone: adding a speaker with the plus button, typing a name, choosing the Elegant template, and previewing.';
 
   const h1 = 'Sacrament meeting programs that are easy to make and beautiful on every phone';
 
@@ -61,6 +66,48 @@
 />
 
 
+{#if video}
+<!-- ── Hero (video): text on top, then the editor and the program side by side ── -->
+<section class="px-4 pb-16 pt-12 md:px-8 md:pt-16 lg:pb-24 lg:pt-20">
+  <div class="mx-auto max-w-3xl text-center">
+    <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-brass-ink">Ready in minutes. Made for phones.</p>
+    <h1 class="mb-6 text-4xl font-bold leading-tight tracking-tight text-ink md:text-5xl">{h1}</h1>
+    <p class="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted">Fill in names and hymns, pick a template, and press Save. Members scan a QR code and get a program made for their phone, with nothing to download. Built for wards and branches of The Church of Jesus Christ of Latter-day Saints.</p>
+    <div class="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4">
+      <OutlineButton href={LINKS.signUp} text="Start Free Trial" variant="primary" size="lg" cta="start_free_trial" ctaLocation="hero" />
+      <OutlineButton href={LINKS.editorDemo} text="Try the Editor Demo" variant="outline" size="lg" cta="try_editor_demo" ctaLocation="hero" />
+    </div>
+    <p class="mt-4 text-sm font-medium text-link">Free for {PRICE.trialDays} days, no credit card. The demo needs no account.</p>
+  </div>
+  <!-- Phones get only the member program: the editor is unreadable that small. -->
+  <figure class="mx-auto mt-12 w-[240px] md:hidden">
+    <VideoPhone name="program-phone" label={programVideo} eager />
+    <figcaption class="mt-4 text-center text-sm font-semibold text-muted">What members see</figcaption>
+  </figure>
+  <div class="mx-auto mt-14 hidden max-w-6xl items-end justify-center gap-8 md:flex lg:gap-12">
+    <figure class="m-0 min-w-0 max-w-[820px] flex-1">
+      <a href={LINKS.editorDemo} data-cta="try_editor_demo" data-cta-location="hero_image" class="block overflow-hidden rounded-xl border border-line bg-white shadow-xl" aria-label="Open the editor demo">
+        <span class="flex items-center gap-1.5 border-b border-line bg-panel px-3 py-2" aria-hidden="true">
+          <span class="h-2.5 w-2.5 rounded-full bg-[#f87171]"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-[#fbbf24]"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-[#34d399]"></span>
+          <span class="ml-3 rounded bg-white px-2 py-0.5 text-[11px] text-faint">app.wardprogram.com</span>
+        </span>
+        <video class="block aspect-[1300/874] h-auto w-full" autoplay muted loop playsinline preload="auto" width="1300" height="874" poster="/prototype/videos/editor-desktop-poster.webp" aria-label={editorVideo}>
+          <source src="/prototype/videos/editor-desktop.webm" type="video/webm" />
+          <source src="/prototype/videos/editor-desktop.mp4" type="video/mp4" />
+        </video>
+      </a>
+      <figcaption class="mt-4 text-center text-sm font-semibold text-muted">You make it here</figcaption>
+    </figure>
+    <figure class="m-0 w-[200px] shrink-0 lg:w-[250px]">
+      <VideoPhone name="program-phone" label={programVideo} eager />
+      <figcaption class="mt-4 text-center text-sm font-semibold text-muted">Members see this</figcaption>
+    </figure>
+  </div>
+</section>
+
+{:else}
 <!-- ── Hero: the editor and the program together ── -->
 <section class="px-4 pb-16 pt-12 md:px-8 md:pt-16 lg:pb-24 lg:pt-20">
   <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -95,6 +142,8 @@
   </div>
 </section>
 
+{/if}
+
 <!-- ── Trust Strip ── -->
 <section aria-label="Highlights" class="border-y border-line bg-page px-4 py-5">
   <ul class="mx-auto m-0 flex max-w-3xl list-none flex-wrap items-center justify-center gap-x-8 gap-y-3 p-0 text-sm font-medium text-muted">
@@ -106,6 +155,22 @@
     {/each}
   </ul>
 </section>
+
+{#if video}
+<!-- ── Make it on your phone ── -->
+<section aria-labelledby="phone-editor-heading" class="bg-white px-4 py-16 md:py-20">
+  <div class="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1fr_auto] md:gap-14">
+    <div class="text-center md:text-left">
+      <h2 id="phone-editor-heading" class="mb-4 text-3xl font-bold text-navy md:text-4xl">Make it on your phone, too</h2>
+      <p class="mx-auto mb-4 max-w-xl text-lg leading-relaxed text-muted md:mx-0">Tap + to add a speaker, type the name, and pick a look. The editor is made for phones, so you can finish the program in the hall after ward council.</p>
+      <p class="mx-auto max-w-xl text-lg leading-relaxed text-muted md:mx-0">Press Preview to see exactly what members will see before you save.</p>
+    </div>
+    <div class="mx-auto w-[250px] md:w-[270px]">
+      <VideoPhone name="editor-phone" label={phoneEditorVideo} />
+    </div>
+  </div>
+</section>
+{/if}
 
 <!-- ── Pick a look ── -->
 <section id="looks" aria-labelledby="looks-heading" class="looks scroll-mt-20 px-4 py-16 md:px-8 md:py-20 lg:py-24">

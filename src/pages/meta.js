@@ -152,6 +152,14 @@ export const pages = {
     updated: '2026-12-17',
     llmsSummary: 'Prototype.'
   },
+  homeVideo: {
+    path: '/prototype/home-video',
+    title: 'Ward Program — Easy, Beautiful Sacrament Meeting Programs',
+    description: 'Prototype, not for production.',
+    crumb: 'Home',
+    updated: '2026-12-17',
+    llmsSummary: 'Prototype.'
+  },
   showcase: {
     path: '/prototype/showcase',
     title: 'Prototype: home page showcase options',
