@@ -180,17 +180,3 @@
   </div>
 </section>
 
-<style>
-  .look {
-    display: none;
-  }
-  .looks:has(input[value='simple']:checked) .look[data-look='simple'],
-  .looks:has(input[value='sections']:checked) .look[data-look='sections'],
-  .looks:has(input[value='fine-lines']:checked) .look[data-look='fine-lines'],
-  .looks:has(input[value='classic']:checked) .look[data-look='classic'],
-  .looks:has(input[value='elegant']:checked) .look[data-look='elegant'],
-  .looks:has(input[value='elegant-dark']:checked) .look[data-look='elegant-dark'],
-  .looks:has(input[value='cover-photo']:checked) .look[data-look='cover-photo'] {
-    display: block;
-  }
-</style>

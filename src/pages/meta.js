@@ -25,11 +25,11 @@ import { editorDesktopVideo } from '../content/videos.js';
 export const pages = {
   home: {
     path: '/',
-    title: 'Ward Program — Private Sacrament Meeting Programs and Ward Bulletins',
+    title: 'Ward Program — Easy, Beautiful Sacrament Meeting Programs',
     description:
-      `Private sacrament meeting programs and ward bulletins for LDS (Latter-day Saint) wards. Web app for any phone via QR code. ${PRICE.display}/mo, ${PRICE.trialDays}-day free trial.`,
+      `Make your LDS ward's sacrament meeting program in minutes, start from a template you can change freely, and share it on every phone with a QR code. ${PRICE.display}/mo, ${PRICE.trialDays}-day free trial.`,
     crumb: 'Home',
-    updated: '2026-12-15',
+    updated: '2026-12-17',
     llmsSummary: 'What Ward Program is, features, comparison table, and FAQ.'
   },
   pricing: {
