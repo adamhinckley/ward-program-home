@@ -325,7 +325,7 @@
               class="block h-auto max-w-none {step.closeUp.fit === 'share' ? 'share-crop' : 'w-full'}"
             />
           </div>
-          <img src={step.shot.src} alt={step.shot.alt} width={step.shot.width} height={step.shot.height} loading="lazy" decoding="async" class="mb-5 hidden h-auto w-full rounded-lg border border-line bg-white shadow-md md:block" />
+          <img src={step.shot.src} alt={step.shot.alt} width={step.shot.width} height={step.shot.height} loading="lazy" decoding="async" class="relative mb-5 hidden h-auto w-full rounded-lg border border-line bg-white shadow-md hover:z-10 hover:scale-150 hover:shadow-2xl motion-safe:transition-[scale,box-shadow] motion-safe:duration-300 md:block {step.n === 1 ? 'origin-left' : step.n === 3 ? 'origin-right' : 'origin-center'}" />
           <h3 class="mb-2 flex items-center gap-3 text-lg font-semibold text-ink">
             <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-bold text-white">{step.n}</span>
             {step.title}
