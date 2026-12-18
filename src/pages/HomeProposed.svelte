@@ -107,8 +107,17 @@
       </a>
       <figcaption class="mt-4 text-center text-sm font-semibold text-muted">You make it here</figcaption>
     </figure>
+    <!-- A still beside the editor video: two videos playing side by side pull the eye both ways.
+         Elegant, the template the editor video ends on. The member video has its own section. -->
     <figure class="m-0 w-[200px] shrink-0 lg:w-[250px]">
-      <VideoPhone video={programPhoneVideo} eager />
+      <ShowcasePhone
+        src="/images/program-templates/elegant.webp"
+        alt="The program members see, with the Elegant template: the ward photo, Beehive Ward, the leaders, and the opening hymn."
+        width={780}
+        height={2468}
+        tabBar="/images/program-templates/tab-bar-light.webp"
+        eager
+      />
       <figcaption class="mt-4 text-center text-sm font-semibold text-muted">Members see this</figcaption>
     </figure>
   </div>
@@ -174,6 +183,20 @@
     </div>
     <div class="mx-auto w-[250px] md:w-[270px]">
       <VideoPhone video={editorPhoneVideo} />
+    </div>
+  </div>
+</section>
+
+<!-- ── What members see (larger screens; phones see this video in the hero) ── -->
+<section aria-labelledby="members-heading" class="hidden bg-page px-4 py-16 md:block md:py-20">
+  <div class="mx-auto grid max-w-5xl items-center gap-14 md:grid-cols-[auto_1fr]">
+    <div class="w-[270px]">
+      <VideoPhone video={programPhoneVideo} />
+    </div>
+    <div>
+      <h2 id="members-heading" class="mb-4 text-3xl font-bold text-navy md:text-4xl">What members open on Sunday</h2>
+      <p class="mb-4 max-w-xl text-lg leading-relaxed text-muted">Members scan the QR code in the chapel and this week's program opens on their phone, with nothing to download. Hymn numbers link to the hymn, so nobody has to look it up.</p>
+      <p class="max-w-xl text-lg leading-relaxed text-muted">Announcements and ward contacts are a tap away, and anyone who likes dark mode can turn it on in Settings.</p>
     </div>
   </div>
 </section>
