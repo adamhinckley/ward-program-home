@@ -48,7 +48,7 @@
       <source src={files.mp4} type="video/mp4" />
       <a href={files.mp4}>Download the video</a>.
     </video>
-    <figcaption class="mt-3 text-center text-sm text-muted">{video.name}. Under a minute, no sound, made in the editor demo.</figcaption>
+    <figcaption class="mt-3 text-center text-sm text-muted">{video.name}. Under a minute, no sound, with a sample ward.</figcaption>
   </figure>
   <p>What happens in the video:</p>
   <ol id="tour-video-steps">
