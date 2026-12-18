@@ -20,6 +20,7 @@ Newest first. Dates are when the change merged to `main` (live a few minutes lat
 
 | Date       | Change                                                                                                                                                    | PR  |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
+| 2026-12-17 | GitHub repo: README rewritten as a product overview with links to every guide; repo description, website (`www.wardprogram.com`) and topics set          | #20 |
 | 2026-12-12 | New article `/edit-ward-program-on-phone` (the editor's phone layout)                                                                                      | #17 |
 | 2026-12-10 | SEO & AI discovery pass: `WebApplication` schema updated (`BusinessApplication`, `Web, iOS, Android (browser)`), natural "LDS" and "web app" copy, new phone/comparison FAQs, updated `/ward-bulletin-alternatives` and `/digital-ward-bulletin` titles/H1s/descriptions, optional `INDEXNOW_KEY` env support, `vercel.json` fallback 301 rule, and `SEO-MANUAL-STEPS.md` | #16 |
 | 2026-12-02 | Home title now "Ward Program — Private Sacrament Meeting Programs and Ward Bulletins"; home description says "ward bulletins"; new article `/digital-ward-bulletin` | #13 |
