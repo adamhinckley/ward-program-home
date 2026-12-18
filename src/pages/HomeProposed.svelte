@@ -84,7 +84,7 @@
       <OutlineButton href={LINKS.signUp} text="Start Free Trial" variant="primary" size="lg" cta="start_free_trial" ctaLocation="hero" />
       <OutlineButton href={LINKS.editorDemo} text="Try the Editor Demo" variant="outline" size="lg" cta="try_editor_demo" ctaLocation="hero" />
     </div>
-    <p class="mt-4 text-sm font-medium text-link">Free for {PRICE.trialDays} days, no credit card. The demo needs no account.</p>
+    <p class="mt-4 text-sm font-medium text-link">No credit card required during the {PRICE.trialDays}-day free trial.</p>
   </div>
   <!-- Phones get only the member program: the editor is unreadable that small. -->
   <figure class="mx-auto mt-12 w-[240px] md:hidden">
@@ -135,7 +135,7 @@
         <OutlineButton href={LINKS.signUp} text="Start Free Trial" variant="primary" size="lg" cta="start_free_trial" ctaLocation="hero" />
         <OutlineButton href={LINKS.editorDemo} text="Try the Editor Demo" variant="outline" size="lg" cta="try_editor_demo" ctaLocation="hero" />
       </div>
-      <p class="mt-4 text-sm font-medium text-link">Free for {PRICE.trialDays} days, no credit card. The demo needs no account.</p>
+      <p class="mt-4 text-sm font-medium text-link">No credit card required during the {PRICE.trialDays}-day free trial.</p>
     </div>
     <!-- Phones get only the member program: the editor shot is unreadable that small. -->
     <div class="mx-auto w-[240px] md:hidden">
