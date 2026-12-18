@@ -94,3 +94,20 @@ New sites with few external links take longer to rank in Google and show up in A
 - **Ward Clerk, Executive Secretary, and Bulletin Facebook Groups:**
   - Share practical tips (e.g., QR code placement in foyers, privacy considerations for ward programs, or transitioning from paper) and mention Ward Program transparently when people ask for tools or WardBullet alternatives.
 - **Log progress:** Record a new snapshot in `docs/seo-log.md` 2–4 weeks after indexing to track clicks, impressions, and positions for `"ward bulletin"`, `"digital ward bulletin"`, `"LDS ward bulletin app"`, and `"WardBullet alternative"`.
+
+---
+
+## 6. GitHub Repository
+
+The repo `adamhinckley/ward-program-home` is public, so its page on GitHub is indexed too. Its description, website and topics are set (2026-12-17):
+
+- **Description:** "Source code for wardprogram.com, the site for Ward Program: private digital sacrament meeting programs and ward bulletins for LDS wards."
+- **Website:** `https://www.wardprogram.com`
+- **Topics:** about the product (`lds`, `sacrament-meeting`, `ward-bulletin`, …) and the stack (`svelte`, `vite`, …).
+
+GitHub's API can't set the social preview image, so upload it by hand:
+
+1. Open **github.com/adamhinckley/ward-program-home → Settings → General → Social preview**.
+2. Click **Edit → Upload an image** and choose `public/og-image.png` (1200 × 630, the same image the site uses).
+
+Without it, links to the repo on Slack, X, LinkedIn and others show GitHub's generated card instead of the Ward Program image.
