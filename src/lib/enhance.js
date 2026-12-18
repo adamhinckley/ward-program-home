@@ -37,18 +37,16 @@ export function enhance() {
 // Screen recordings marked data-autoplay (preload="none", no autoplay attribute) load and play
 // only while on screen, and pause when scrolled away. One hidden at this width (display: none)
 // never intersects, so a phone never downloads the desktop video. Anyone who asks for less
-// motion sees the poster, with controls to play it unless the video sits inside a link.
+// motion sees the poster, with controls to play it unless the video sits inside a link. So does
+// a browser that blocks autoplay (Low Power Mode, a site setting): without controls the
+// recording would be stuck on its poster.
 function playVideosWhenVisible() {
   const videos = /** @type {NodeListOf<HTMLVideoElement>} */ (document.querySelectorAll('video[data-autoplay]'));
   if (videos.length === 0) {
     return;
   }
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-    videos.forEach((video) => {
-      if (!video.closest('a')) {
-        video.controls = true;
-      }
-    });
+    videos.forEach(showControls);
     return;
   }
   const observer = new IntersectionObserver(
@@ -57,7 +55,13 @@ function playVideosWhenVisible() {
         const video = /** @type {HTMLVideoElement} */ (entry.target);
         if (entry.isIntersecting) {
           video.muted = true;
-          video.play().catch(() => {});
+          // NotAllowedError is a blocked autoplay. AbortError is only a pause() (scrolled away)
+          // landing before the play started, and the next visit plays it.
+          video.play().catch((error) => {
+            if (error instanceof DOMException && error.name === 'NotAllowedError') {
+              showControls(video);
+            }
+          });
         } else {
           video.pause();
         }
@@ -66,6 +70,13 @@ function playVideosWhenVisible() {
     { rootMargin: '200px 0px' },
   );
   videos.forEach((video) => observer.observe(video));
+}
+
+/** Lets the reader play a video themselves. One inside a link is the link's picture, so it gets none. */
+function showControls(/** @type {HTMLVideoElement} */ video) {
+  if (!video.closest('a')) {
+    video.controls = true;
+  }
 }
 
 // A phone-frame screenshot (PhoneShot.svelte) whose point isn't at the top opens partway down:
