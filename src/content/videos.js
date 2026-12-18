@@ -28,13 +28,13 @@ export const editorDesktopVideo = {
   id: 'editor-desktop',
   name: 'Making a sacrament meeting program in Ward Program',
   description:
-    'The Ward Program editor on a computer: drag a Speaker block into the program, type the name, drag the talk into a new place, switch to the Elegant template, and preview the program members will see.',
+    'The Ward Program editor on a computer: drag a Speaker block into the program, type the name, drag the talk into a new place, switch to the Elegant template, save, and preview the program members will see.',
   label:
-    'The editor on a computer: dragging in a speaker, typing a name, dragging the talk into a new place, choosing the Elegant template, and previewing the program.',
-  base: 'editor-desktop-v1',
+    'The editor on a computer: dragging in a speaker, typing a name, dragging the talk into a new place, choosing the Elegant template, saving, and previewing the program.',
+  base: 'editor-desktop-v2',
   width: 1300,
   height: 874,
-  seconds: 49,
+  seconds: 54,
   uploadDate: '2026-12-17'
 };
 
@@ -43,13 +43,13 @@ export const editorPhoneVideo = {
   id: 'editor-phone',
   name: 'Editing a ward program on a phone',
   description:
-    'The Ward Program editor on a phone: add a speaker with the plus button, type the name, drag the talk below the musical number in Arrange, and preview the program.',
+    'The Ward Program editor on a phone: add a speaker with the plus button, type the name, drag the talk below the musical number in Arrange, save, and preview the program.',
   label:
-    'The editor on a phone: adding a speaker with the plus button, typing a name, dragging the talk below the musical number, and previewing the program.',
-  base: 'editor-phone-v1',
+    'The editor on a phone: adding a speaker with the plus button, typing a name, dragging the talk below the musical number, saving, and previewing the program.',
+  base: 'editor-phone-v2',
   width: 600,
   height: 1298,
-  seconds: 34,
+  seconds: 38,
   uploadDate: '2026-12-17'
 };
 
@@ -75,10 +75,10 @@ export const specialSundayVideo = {
   description:
     'Building a Christmas sacrament meeting program from the usual blocks: a Christmas Program heading between cards, narrations, congregational hymns, the ward choir, a solo, and the Primary children.',
   label:
-    'The editor on a phone: adding a Christmas Program heading between cards, renaming a talk to a narration from Luke 2, then previewing a Christmas program with congregational hymns, narrations, the ward choir, a cello solo, the Primary children, and Joy to the World.',
-  base: 'special-sunday-phone-v1',
+    'The editor on a phone: adding a Christmas Program heading between cards, renaming a talk to a narration from Luke 2, saving, then previewing a Christmas program with congregational hymns, narrations, the ward choir, a cello solo, the Primary children, and Joy to the World.',
+  base: 'special-sunday-phone-v2',
   width: 600,
   height: 1298,
-  seconds: 30,
+  seconds: 34,
   uploadDate: '2026-12-17'
 };

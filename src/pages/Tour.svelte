@@ -57,6 +57,7 @@
     <li>Type the speaker's name and click the check mark.</li>
     <li>Drag the new talk by <strong>Drag</strong> to move it above the musical number.</li>
     <li>Open <strong>Templates</strong> and choose <strong>Elegant</strong>. The names and hymns stay, and gold flourishes appear between the parts.</li>
+    <li>Click <strong>Save</strong>, so members see the new program.</li>
     <li>Turn on <strong>Preview</strong> and scroll the program the way members will see it.</li>
   </ol>
 </section>
