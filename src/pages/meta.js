@@ -144,6 +144,14 @@ export const pages = {
     updated: '2026-11-26',
     llmsSummary: 'Terms of Service: accounts, trial, billing, cancellation and refunds, content, acceptable use.'
   },
+  homeProposed: {
+    path: '/prototype/home',
+    title: 'Ward Program — Easy, Beautiful Sacrament Meeting Programs',
+    description: "Make your ward's sacrament meeting program in minutes, pick a template, and share it on every phone with a QR code. $2.99/mo after a 30-day free trial.",
+    crumb: 'Home',
+    updated: '2026-12-17',
+    llmsSummary: 'Prototype.'
+  },
   showcase: {
     path: '/prototype/showcase',
     title: 'Prototype: home page showcase options',
