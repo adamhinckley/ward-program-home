@@ -18,8 +18,8 @@
   let { meta, video = false } = $props();
 
   const programVideo = 'The program on a phone: scrolling the agenda, opening announcements and contacts, and switching to dark mode.';
-  const editorVideo = 'The editor on a computer: dragging in a speaker, typing a name, choosing the Elegant template, and previewing the program.';
-  const phoneEditorVideo = 'The editor on a phone: adding a speaker with the plus button, typing a name, choosing the Elegant template, and previewing.';
+  const editorVideo = 'The editor on a computer: dragging in a speaker, typing a name, dragging the talk into a new place, choosing the Elegant template, and previewing the program.';
+  const phoneEditorVideo = 'The editor on a phone: adding a speaker with the plus button, typing a name, dragging the talk below the musical number, and previewing the program.';
 
   const h1 = 'Sacrament meeting programs that are easy to make and beautiful on every phone';
 
@@ -29,6 +29,14 @@
     height: 1688,
     alt: 'The program members see: a picture of the Savior, Maple Grove Ward, December 20, 2026, the leaders, the opening hymn and prayer, and tabs for Agenda, Announcements, Contacts, and Settings.'
   };
+
+  const specialSundays = [
+    'Add only the blocks you need, in any order, and drag them to rearrange.',
+    'Rename any label: "Narration · Luke 2:1–7" instead of "Speaker".',
+    'Add headings like "Christmas Program", in a card or on their own between cards.',
+    'Show each musical number with who is performing and directions for the congregation.',
+    'Leave out the talks, or anything else that isn\'t happening that week.'
+  ];
 
   const looks = [
     { id: 'simple', label: 'Simple', height: 2168 },
@@ -42,7 +50,7 @@
 
   const steps = [
     { n: 1, title: 'Fill in names and hymns', body: 'Drag in the blocks your meeting needs, then type the names and hymn numbers. From a computer or your phone.', shot: shots.bulletin, closeUp: { src: '/images/tour/fill-in.webp', width: 720, height: 1560, alt: 'The editor on a phone: Fill in, with boxes for the image, ward name, date, and each leader and name.', fit: 'top' } },
-    { n: 2, title: 'Pick a template', body: 'Choose how the program looks. Your names and hymns stay put, and you can change it any week.', shot: shots.templates, closeUp: { src: '/images/program-templates/templates-dialog.webp', width: 1536, height: 1688, alt: 'The Templates dialog: Simple, Sections, Fine lines, Classic, Elegant, and Cover photo, each with a sketch and one line about it.', fit: 'whole' } },
+    { n: 2, title: 'Pick a template', body: 'Choose a starting look, then change anything: add or remove blocks, rename labels, and drag them into a new order. Your names and hymns stay when you switch.', shot: shots.templates, closeUp: { src: '/images/program-templates/templates-dialog.webp', width: 1536, height: 1688, alt: 'The Templates dialog: Simple, Sections, Fine lines, Classic, Elegant, and Cover photo, each with a sketch and one line about it.', fit: 'whole' } },
     { n: 3, title: 'Print one QR code', body: 'Put it up in the chapel once. Each Sunday members scan it and the current program opens. No download.', shot: shots.share, closeUp: { src: shots.share.src, width: 1600, height: 1000, alt: shots.share.alt, fit: 'share' } }
   ];
 
@@ -147,7 +155,7 @@
 <!-- ── Trust Strip ── -->
 <section aria-label="Highlights" class="border-y border-line bg-page px-4 py-5">
   <ul class="mx-auto m-0 flex max-w-3xl list-none flex-wrap items-center justify-center gap-x-8 gap-y-3 p-0 text-sm font-medium text-muted">
-    {#each ['Ready in minutes', 'Six templates', 'Edit from your phone', 'No app to download'] as item (item)}
+    {#each ['Ready in minutes', 'Fully editable templates', 'Edit from your phone', 'No app to download'] as item (item)}
       <li class="flex items-center gap-2">
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-brass-ink"><path d="M20 6 9 17l-5-5"/></svg>
         {item}
@@ -162,7 +170,7 @@
   <div class="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1fr_auto] md:gap-14">
     <div class="text-center md:text-left">
       <h2 id="phone-editor-heading" class="mb-4 text-3xl font-bold text-navy md:text-4xl">Make it on your phone, too</h2>
-      <p class="mx-auto mb-4 max-w-xl text-lg leading-relaxed text-muted md:mx-0">Tap + to add a speaker, type the name, and pick a look. The editor is made for phones, so you can finish the program in the hall after ward council.</p>
+      <p class="mx-auto mb-4 max-w-xl text-lg leading-relaxed text-muted md:mx-0">Tap + to add a speaker and type the name. Switch to Arrange and drag any block into a new place. The editor is made for phones, so you can finish the program in the hall after ward council.</p>
       <p class="mx-auto max-w-xl text-lg leading-relaxed text-muted md:mx-0">Press Preview to see exactly what members will see before you save.</p>
     </div>
     <div class="mx-auto w-[250px] md:w-[270px]">
@@ -176,9 +184,10 @@
 <section id="looks" aria-labelledby="looks-heading" class="looks scroll-mt-20 px-4 py-16 md:px-8 md:py-20 lg:py-24">
   <div class="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
     <div class="order-1 text-center lg:text-right">
-      <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-brass-ink">Same names and hymns</p>
+      <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-brass-ink">Start from a template, change anything</p>
       <h2 id="looks-heading" class="mb-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">Pick a look your ward will love</h2>
       <p class="m-0 text-base text-muted md:text-lg">Six templates in light or dark: cards, lines between the parts, and your ward's photo. Switch any week. <a href="/ward-program-templates" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">See every template</a>.</p>
+      <p class="mb-0 mt-3 text-base text-muted md:text-lg">A template is only the starting look. Every part stays yours to change: add or remove blocks, rename any label, and drag them into any order.</p>
     </div>
     <div class="order-3 mx-auto w-[250px] lg:order-2">
       {#each looks as look, i (look.id)}
@@ -206,6 +215,34 @@
         {/each}
       </div>
     </fieldset>
+  </div>
+</section>
+
+<!-- ── Special Sundays ── -->
+<section id="special-sundays" aria-labelledby="special-heading" class="scroll-mt-20 bg-white px-4 py-16 md:px-8 md:py-20 lg:py-24">
+  <div class="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1fr_auto] md:gap-14">
+    <div class="text-center md:text-left">
+      <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-brass-ink">Primary program, Christmas, Easter</p>
+      <h2 id="special-heading" class="mb-4 text-3xl font-bold tracking-tight text-ink md:text-4xl">Special Sundays fit, too</h2>
+      <p class="mx-auto mb-6 max-w-xl text-lg leading-relaxed text-muted md:mx-0">Some Sundays don't follow the usual agenda. Build the meeting the way it will really happen. Nothing in the program is locked.</p>
+      <ul class="mx-auto m-0 grid max-w-xl list-none gap-3 p-0 text-left text-ink-soft md:mx-0">
+        {#each specialSundays as item (item)}
+          <li class="flex items-start gap-3">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-1 shrink-0 text-brass-ink"><path d="M20 6 9 17l-5-5"/></svg>
+            {item}
+          </li>
+        {/each}
+      </ul>
+    </div>
+    <figure class="m-0 mx-auto w-[250px] md:w-[270px]">
+      <ShowcasePhone
+        src="/prototype/christmas-program.webp"
+        alt="A Christmas program on a phone: after the sacrament, a Christmas Program heading, then narrations from Luke 2, Silent Night, Away in a Manger by the Primary children, the ward choir, and Joy to the World with directions for the congregation."
+        width={780}
+        height={1646}
+      />
+      <figcaption class="mt-4 text-center text-sm text-muted">A Christmas program, built from the usual blocks</figcaption>
+    </figure>
   </div>
 </section>
 
