@@ -13,3 +13,4 @@ export { comparisonRows } from './content/comparison.js';
 export function renderPage(path) {
   return render(App, { props: { path } });
 }
+export { videoFiles } from './content/videos.js';

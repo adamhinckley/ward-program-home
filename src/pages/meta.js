@@ -1,4 +1,5 @@
 import { PRICE } from '../content/site.js';
+import { editorDesktopVideo } from '../content/videos.js';
 
 // Page metadata, kept apart from the components so the build scripts (sitemap, llms.txt)
 // can read it without loading Svelte.
@@ -15,6 +16,7 @@ import { PRICE } from '../content/site.js';
  *   crumb: string,
  *   updated: string,
  *   published?: string,
+ *   videos?: import('../content/videos.js').Video[],
  *   llmsSummary: string
  * }} PageMeta
  */
@@ -110,11 +112,12 @@ export const pages = {
     path: '/ward-program-tour',
     title: 'A Tour of Ward Program: Every Screen, With Screenshots',
     description:
-      'Every screen in Ward Program and what it does: the program editor, templates, sharing, announcements, contacts, Ward Admin, and what members see on their phones.',
+      'A one-minute video of making a program, then every screen in Ward Program and what it does: the editor, templates, sharing, announcements, contacts, Ward Admin, and what members see.',
     crumb: 'Tour of every screen',
     published: '2026-12-15',
-    updated: '2026-12-15',
-    llmsSummary: 'A screenshot tour of every screen: sign-up, the Bulletin editor, templates, Preview, Save and Share, Announcements, Contacts, Ward Admin, What\'s new, Contact Us, the phone layout, and the program members see.'
+    updated: '2026-12-17',
+    videos: [editorDesktopVideo],
+    llmsSummary: 'A one-minute video of making a program, then a screenshot tour of every screen: sign-up, the Bulletin editor, templates, Preview, Save and Share, Announcements, Contacts, Ward Admin, What\'s new, Contact Us, the phone layout, and the program members see.'
   },
   wardBulletin: {
     path: '/digital-ward-bulletin',

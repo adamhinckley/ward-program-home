@@ -1,9 +1,12 @@
 <script>
+  import { videoFiles } from '../content/videos.js';
+
   /**
    * A phone frame playing a muted, looping screen recording (390×844 screen).
-   * @type {{ name: string, label: string, class?: string, eager?: boolean }}
+   * @type {{ video: import('../content/videos.js').Video, class?: string, eager?: boolean }}
    */
-  let { name, label, class: className = '', eager = false } = $props();
+  let { video, class: className = '', eager = false } = $props();
+  const files = $derived(videoFiles(video));
 </script>
 
 <div class="rounded-[2.25rem] bg-navy p-2 shadow-2xl ring-1 ring-black/5 {className}">
@@ -15,13 +18,13 @@
       loop
       playsinline
       preload={eager ? 'auto' : 'metadata'}
-      width="600"
-      height="1298"
-      poster="/prototype/videos/{name}-poster.webp"
-      aria-label={label}
+      width={video.width}
+      height={video.height}
+      poster={files.poster}
+      aria-label={video.label}
     >
-      <source src="/prototype/videos/{name}.webm" type="video/webm" />
-      <source src="/prototype/videos/{name}.mp4" type="video/mp4" />
+      <source src={files.webm} type="video/webm" />
+      <source src={files.mp4} type="video/mp4" />
     </video>
   </div>
 </div>

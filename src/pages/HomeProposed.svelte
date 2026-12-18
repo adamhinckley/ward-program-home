@@ -12,14 +12,12 @@
   import { LINKS, PRICE } from '../content/site.js';
   import ShowcasePhone from '../lib/ShowcasePhone.svelte';
   import VideoPhone from '../lib/VideoPhone.svelte';
+  import { editorDesktopVideo, editorPhoneVideo, programPhoneVideo, specialSundayVideo, videoFiles } from '../content/videos.js';
   import { shots } from '../content/tour.js';
 
   /** @type {{ meta: import('./meta.js').PageMeta, video?: boolean }} */
   let { meta, video = false } = $props();
 
-  const programVideo = 'The program on a phone: scrolling the agenda, opening announcements and contacts, and switching to dark mode.';
-  const editorVideo = 'The editor on a computer: dragging in a speaker, typing a name, dragging the talk into a new place, choosing the Elegant template, and previewing the program.';
-  const phoneEditorVideo = 'The editor on a phone: adding a speaker with the plus button, typing a name, dragging the talk below the musical number, and previewing the program.';
 
   const h1 = 'Sacrament meeting programs that are easy to make and beautiful on every phone';
 
@@ -30,7 +28,6 @@
     alt: 'The program members see: a picture of the Savior, Maple Grove Ward, December 20, 2026, the leaders, the opening hymn and prayer, and tabs for Agenda, Announcements, Contacts, and Settings.'
   };
 
-  const specialVideo = 'The editor on a phone: adding a Christmas Program heading between cards, renaming a talk to a narration from Luke 2, then previewing a Christmas program with congregational hymns, narrations, the ward choir, a cello solo, the Primary children, and Joy to the World.';
 
   const specialSundays = [
     'Add only the blocks you need, in any order, and drag them to rearrange.',
@@ -91,7 +88,7 @@
   </div>
   <!-- Phones get only the member program: the editor is unreadable that small. -->
   <figure class="mx-auto mt-12 w-[240px] md:hidden">
-    <VideoPhone name="program-phone" label={programVideo} eager />
+    <VideoPhone video={programPhoneVideo} eager />
     <figcaption class="mt-4 text-center text-sm font-semibold text-muted">What members see</figcaption>
   </figure>
   <div class="mx-auto mt-14 hidden max-w-6xl items-end justify-center gap-8 md:flex lg:gap-12">
@@ -103,15 +100,15 @@
           <span class="h-2.5 w-2.5 rounded-full bg-[#34d399]"></span>
           <span class="ml-3 rounded bg-white px-2 py-0.5 text-[11px] text-faint">app.wardprogram.com</span>
         </span>
-        <video class="block aspect-[1300/874] h-auto w-full" autoplay muted loop playsinline preload="auto" width="1300" height="874" poster="/prototype/videos/editor-desktop-poster.webp" aria-label={editorVideo}>
-          <source src="/prototype/videos/editor-desktop.webm" type="video/webm" />
-          <source src="/prototype/videos/editor-desktop.mp4" type="video/mp4" />
+        <video class="block aspect-[1300/874] h-auto w-full" autoplay muted loop playsinline preload="auto" width={editorDesktopVideo.width} height={editorDesktopVideo.height} poster={videoFiles(editorDesktopVideo).poster} aria-label={editorDesktopVideo.label}>
+          <source src={videoFiles(editorDesktopVideo).webm} type="video/webm" />
+          <source src={videoFiles(editorDesktopVideo).mp4} type="video/mp4" />
         </video>
       </a>
       <figcaption class="mt-4 text-center text-sm font-semibold text-muted">You make it here</figcaption>
     </figure>
     <figure class="m-0 w-[200px] shrink-0 lg:w-[250px]">
-      <VideoPhone name="program-phone" label={programVideo} eager />
+      <VideoPhone video={programPhoneVideo} eager />
       <figcaption class="mt-4 text-center text-sm font-semibold text-muted">Members see this</figcaption>
     </figure>
   </div>
@@ -176,7 +173,7 @@
       <p class="mx-auto max-w-xl text-lg leading-relaxed text-muted md:mx-0">Press Preview to see exactly what members will see before you save.</p>
     </div>
     <div class="mx-auto w-[250px] md:w-[270px]">
-      <VideoPhone name="editor-phone" label={phoneEditorVideo} />
+      <VideoPhone video={editorPhoneVideo} />
     </div>
   </div>
 </section>
@@ -237,7 +234,7 @@
       </ul>
     </div>
     <figure class="m-0 mx-auto w-[250px] md:w-[270px]">
-      <VideoPhone name="special-sunday-phone" label={specialVideo} />
+      <VideoPhone video={specialSundayVideo} />
       <figcaption class="mt-4 text-center text-sm text-muted">A Christmas program with 15 parts, built from the usual blocks</figcaption>
     </figure>
   </div>

@@ -118,6 +118,32 @@ export function article({ path, title, description, updated, published }) {
 }
 
 /**
+ * A screen recording on a page, for Google's video results. The page should be where the video
+ * is the main thing (the tour), not every page that shows it.
+ * @param {{ path: string }} page
+ * @param {import('../content/videos.js').Video} video
+ * @param {{ mp4: string, poster: string }} files
+ */
+export function videoObject(page, video, files) {
+  const url = absoluteUrl(page.path);
+  return {
+    '@type': 'VideoObject',
+    '@id': `${url}#video-${video.id}`,
+    name: video.name,
+    description: video.description,
+    thumbnailUrl: absoluteUrl(files.poster),
+    contentUrl: absoluteUrl(files.mp4),
+    uploadDate: `${video.uploadDate}T00:00:00-07:00`,
+    duration: `PT${video.seconds}S`,
+    width: video.width,
+    height: video.height,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': `${url}#webpage` },
+    publisher: { '@id': ORG_ID }
+  };
+}
+
+/**
  * @param {string} path the current page
  * @param {{ name: string, path: string }[]} trail
  */

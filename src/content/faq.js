@@ -118,12 +118,7 @@ export const homeFaq = [
     answer: [
       [
         text(
-          'Yes. A template only sets the starting look: cards, lines between the parts, and the photo. Everything in the program stays editable. Add or remove blocks, rename any label, add headings, and drag blocks into a new order. Your names, hymns and headings stay when you switch templates.'
-        )
-      ],
-      [
-        text(
-          'For a Primary program, Christmas program or any Sunday that does not follow the usual agenda, build the meeting the way it will happen: narrations, songs with who is performing and directions for the congregation, and headings between the parts.'
+          'Yes. A template only sets the starting look: cards, lines between the parts, and the photo. Everything in the program stays editable: add or remove blocks, rename any label, add headings, and drag blocks into a new order. Your names, hymns and headings stay when you switch templates. For a Primary program, Christmas program or any Sunday that does not follow the usual agenda, build the meeting the way it will happen, with narrations, songs with who is performing, directions for the congregation, and headings between the parts.'
         )
       ]
     ]

@@ -4,12 +4,15 @@
   import Figure from '../lib/Figure.svelte';
   import OutlineButton from '../lib/OutlineButton.svelte';
   import Seo from '../lib/Seo.svelte';
-  import { article, crumbsFor, organization, webPage, website } from '../lib/schema.js';
+  import { article, crumbsFor, organization, videoObject, webPage, website } from '../lib/schema.js';
+  import { editorDesktopVideo as video, videoFiles } from '../content/videos.js';
   import { shots } from '../content/tour.js';
   import { LINKS, PRICE } from '../content/site.js';
 
   /** @type {{ meta: import('./meta.js').PageMeta }} */
   let { meta } = $props();
+
+  const files = videoFiles(video);
 </script>
 
 <Seo
@@ -17,7 +20,7 @@
   description={meta.description}
   path={meta.path}
   ogType="article"
-  schema={[organization, website, webPage(meta, { aboutApp: false }), article(meta), crumbsFor(meta)]}
+  schema={[organization, website, webPage(meta, { aboutApp: false }), article(meta), videoObject(meta, video, files), crumbsFor(meta)]}
 />
 
 <PageHeader
@@ -28,7 +31,37 @@
   dateLabel="Published"
 />
 
-<div class="mx-auto box-content max-w-3xl px-4 pt-10 md:px-8 md:pt-12">
+<section aria-labelledby="tour-video-heading" class="article mx-auto box-content max-w-3xl px-4 pt-10 md:px-8 md:pt-12">
+  <h2 id="tour-video-heading" class="!mt-0">Watch a program come together</h2>
+  <figure class="mx-auto my-6 w-full">
+    <video
+      class="block aspect-[1300/874] h-auto w-full rounded-xl border border-line bg-white shadow-md"
+      controls
+      playsinline
+      preload="metadata"
+      width={video.width}
+      height={video.height}
+      poster={files.poster}
+      aria-describedby="tour-video-steps"
+    >
+      <source src={files.webm} type="video/webm" />
+      <source src={files.mp4} type="video/mp4" />
+      <a href={files.mp4}>Download the video</a>.
+    </video>
+    <figcaption class="mt-3 text-center text-sm text-muted">{video.name}. Under a minute, no sound, made in the editor demo.</figcaption>
+  </figure>
+  <p>What happens in the video:</p>
+  <ol id="tour-video-steps">
+    <li>Scroll the program in the phone down to the talks.</li>
+    <li>Drag the <strong>Speaker</strong> block from the blocks on the left into the phone. It opens so you can fill it in.</li>
+    <li>Type the speaker's name and click the check mark.</li>
+    <li>Drag the new talk by <strong>Drag</strong> to move it above the musical number.</li>
+    <li>Open <strong>Templates</strong> and choose <strong>Elegant</strong>. The names and hymns stay, and gold flourishes appear between the parts.</li>
+    <li>Turn on <strong>Preview</strong> and scroll the program the way members will see it.</li>
+  </ol>
+</section>
+
+<div class="mx-auto box-content max-w-3xl px-4 pt-6 md:px-8 md:pt-8">
   <div class="rounded-xl border border-warm-line bg-warm p-5 md:p-6">
     <p class="m-0 mb-4 text-base text-ink">Rather click around yourself? The editor demo is the real editor with a sample ward. No account needed, and nothing is saved.</p>
     <OutlineButton
