@@ -61,7 +61,7 @@
   <Figure {...shots.settingsDark} variant="phone" />
 
   <h2>Start a new card with a Divider</h2>
-  <p>In the editor, each <strong>Divider</strong> that's an empty gap starts a new card. So does an <strong>Agenda Item</strong> set to show <strong>Between cards</strong>. With no Dividers, the whole agenda stays on one card. Move or delete the Dividers you already have until the cards break where you want.</p>
+  <p>In the editor, each <strong>Divider</strong> that's an empty gap starts a new card. So does an <strong>Agenda Item</strong> set to show <strong>Between cards</strong>. Without either one, the whole agenda stays on one card. Move or delete the ones you have until the cards break where you want.</p>
   <p>To split a card, drag a <strong>Divider</strong> from Program blocks onto the phone canvas right above where the new card should begin. For example, put a Divider above Ward Business to start a new card there instead of keeping it with the opening hymn and prayer.</p>
   <Figure {...shots.gapComparison} />
   <p>A Divider can also draw a line, from a soft line to a gold flourish. A line keeps the card going instead of starting a new one. See <a href="/ward-program-templates">Ward program templates</a>.</p>
