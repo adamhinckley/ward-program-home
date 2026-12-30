@@ -2,6 +2,10 @@
 
 These steps require your accounts (Google, Bing, Vercel, GitHub, and community forums) and should be completed after deploying this branch to production (`https://www.wardprogram.com`).
 
+## The print video
+
+It plays from `https://media.wardprogram.com/print-tutorial-v1.mp4`, in the public Cloudflare R2 bucket `ward-program-media`. Everything in that bucket is public, so keep only marketing files there. A new cut needs a new file name.
+
 ---
 
 ## 1. Google Search Console
@@ -14,11 +18,15 @@ These steps require your accounts (Google, Bing, Vercel, GitHub, and community f
    - `https://www.wardprogram.com/`
    - `https://www.wardprogram.com/digital-ward-bulletin`
    - `https://www.wardprogram.com/ward-bulletin-alternatives`
-   - (Optional) `https://www.wardprogram.com/pricing` and `https://www.wardprogram.com/how-to-make-a-sacrament-meeting-program`
+   - `https://www.wardprogram.com/ward-bulletin-qr-code`
+   - `https://www.wardprogram.com/ward-program-templates`
+   - `https://www.wardprogram.com/printable-sacrament-meeting-program`
+   - (Optional) `https://www.wardprogram.com/whats-new`, `https://www.wardprogram.com/pricing` and `https://www.wardprogram.com/how-to-make-a-sacrament-meeting-program`
 5. In **Pages** (filtered to the sitemap), check back in 1–2 weeks to confirm:
    - `https://www.wardprogram.com/` is indexed as the canonical homepage.
    - `https://wardprogram.com/` appears under **Page with redirect** (not indexed directly).
    - No sitemap URLs remain under **Discovered – currently not indexed**.
+6. In YouTube Studio, add `https://www.wardprogram.com/printable-sacrament-meeting-program` to the description of "How to Print a Ward Bulletin That Fits on One Sheet of Paper" (`VJEf8tjmixw`), once the page is live.
 
 ---
 
@@ -32,6 +40,8 @@ These steps require your accounts (Google, Bing, Vercel, GitHub, and community f
    - `https://www.wardprogram.com/`
    - `https://www.wardprogram.com/digital-ward-bulletin`
    - `https://www.wardprogram.com/ward-bulletin-alternatives`
+   - `https://www.wardprogram.com/ward-bulletin-qr-code`
+   - `https://www.wardprogram.com/ward-program-templates`
 5. Check **SEO Reports / Recommendations** after recrawl to confirm any stale warnings (such as missing `<h1>` from before static prerendering) have cleared.
 
 ---
@@ -93,7 +103,8 @@ New sites with few external links take longer to rank in Google and show up in A
   - Check the subreddit's self-promotion rules (and message moderators if unsure) before linking to your own product.
 - **Ward Clerk, Executive Secretary, and Bulletin Facebook Groups:**
   - Share practical tips (e.g., QR code placement in foyers, privacy considerations for ward programs, or transitioning from paper) and mention Ward Program transparently when people ask for tools or WardBullet alternatives.
-- **Log progress:** Record a new snapshot in `docs/seo-log.md` 2–4 weeks after indexing to track clicks, impressions, and positions for `"ward bulletin"`, `"digital ward bulletin"`, `"LDS ward bulletin app"`, and `"WardBullet alternative"`.
+- **App stores:** App Store listings were the most common source in our December 2026 AI answer test. When the phone app is ready, use "ward bulletin" and "sacrament meeting program" in its listing.
+- **Log progress:** Record a snapshot in `docs/seo-log.md` each month, using its **Target searches** table and AI answer test.
 
 ---
 

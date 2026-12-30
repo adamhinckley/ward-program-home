@@ -17,7 +17,7 @@
               {#if fragment.type === 'strong'}
                 <strong>{fragment.value}</strong>
               {:else if fragment.type === 'link'}
-                <a href={fragment.href} class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">{fragment.label}</a>
+                <a href={fragment.href} download={fragment.href.startsWith('/downloads/') ? fragment.href.split('/').pop() : undefined} class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">{fragment.label}</a>
               {:else}
                 {fragment.value}
               {/if}

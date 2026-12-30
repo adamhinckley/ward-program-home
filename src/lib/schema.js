@@ -5,8 +5,8 @@ const ORG_ID = CREATOR.schemaId;
 const SITE_ID = `${SITE_URL}/#website`;
 const APP_ID = `${SITE_URL}/#app`;
 
-/** @param {string} path */
-export const absoluteUrl = (path) => (path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`);
+/** @param {string} path a page or file on this site; a full address is left as it is */
+export const absoluteUrl = (path) => (path.startsWith('http') ? path : path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`);
 
 export const organization = {
   '@type': 'Organization',
@@ -26,7 +26,7 @@ export const website = {
 };
 
 export const webApplication = {
-  '@type': 'WebApplication',
+  '@type': ['SoftwareApplication', 'WebApplication'],
   '@id': APP_ID,
   name: BRAND,
   alternateName: ['WardProgram.com'],
@@ -65,7 +65,8 @@ export const webApplication = {
     'Editor with drag-and-drop sections for callings and names, hymns, musical numbers, and images, on a computer or a phone',
     "Six editable templates with the ward's photo, and light or dark mode for members",
     'Works on any iPhone or Android phone in a mobile browser, with nothing to download and no login',
-    'Printable QR code for the chapel',
+    'One QR code for the chapel that stays the same and always opens the current program',
+    'Prints the same program on one folded sheet, or saves it as a PDF',
     'Separate announcements and ward contacts pages for members',
     'Invite other ward leaders to help edit',
     'Private weekly sacrament meeting programs, never listed in a public directory'

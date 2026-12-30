@@ -1,3 +1,6 @@
+import { link, text } from './faq.js';
+import { PRICE } from './site.js';
+
 /** Screenshots for /ward-program-templates, in public/images/program-templates/. */
 const IMAGE_DIR = '/images/program-templates';
 
@@ -44,7 +47,7 @@ export const shots = {
     height: 2384,
     alt: 'The leaders in their own card, then the meeting in a second card, with a gold jewel (a diamond inside a diamond, between double lines) before Ward Business and again before the closing hymn.',
     label: 'Classic',
-    caption: 'Leaders on their own card, then gold jewels.',
+    caption: 'Leaders on their own card, then small gold jewels between the parts.',
     tabBar: TAB_BAR.light
   },
   elegant: {
@@ -70,7 +73,7 @@ export const shots = {
     width: 1536,
     height: 1688,
     alt: 'The Templates window: "Choose how your program is arranged. Your names, hymns and headings stay." Six small sketches of the program, named Simple, Sections (marked Current), Fine lines, Classic, Elegant, and Cover photo, each with a short description. Elegant is picked, and the button says Use Elegant.',
-    caption: 'Current marks the one your program uses now.'
+    caption: 'Choosing a template in the editor.'
   },
   linePicker: {
     src: `${IMAGE_DIR}/line-picker.webp`,
@@ -99,3 +102,35 @@ export const shots = {
     tabBar: TAB_BAR.light
   }
 };
+
+/** @type {import('./faq.js').FaqItem[]} */
+export const templatesFaq = [
+  {
+    question: 'Are the sacrament meeting program templates free?',
+    answer: [
+      [
+        text(`You can try all six in the editor demo for free, without an account. To save a program for your ward, start a ${PRICE.trialDays}-day free trial with no credit card. After that it's ${PRICE.display} a ${PRICE.period} for the whole ward, with every template included. `),
+        link('/pricing', 'See pricing'),
+        text('.')
+      ]
+    ]
+  },
+  {
+    question: 'Can we change templates later?',
+    answer: [[text('Yes, any week. Your names, hymns, and headings stay, and the QR code stays the same.')]]
+  },
+  {
+    question: 'Do the templates work for fast Sunday or the Primary program?',
+    answer: [[text('Yes. Add, rename, or delete blocks to match the meeting, such as bearing of testimonies, a baby blessing, or the songs and speaking parts in a Primary program.')]]
+  },
+  {
+    question: 'Do the templates print?',
+    answer: [
+      [
+        text('Yes. Your program prints on one folded sheet, and the lines and flourishes from your template print too. '),
+        link('/printable-sacrament-meeting-program', 'See the printed program'),
+        text(', or get the free blank one in Word.')
+      ]
+    ]
+  }
+];

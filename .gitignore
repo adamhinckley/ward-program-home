@@ -23,3 +23,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Lives in Cloudflare R2, not Git (see printVideo in src/content/videos.js)
+public/videos/print-tutorial-*.mp4

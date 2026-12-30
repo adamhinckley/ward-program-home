@@ -15,6 +15,8 @@ export function enhance() {
     })
     .catch(() => {});
 
+  playVideosOnClick();
+
   document.addEventListener('click', (event) => {
     const target = event.target instanceof Element ? event.target.closest('a[data-cta]') : null;
     if (!(target instanceof HTMLAnchorElement)) {
@@ -32,6 +34,32 @@ export function enhance() {
   hideHeaderWhileScrollingDown();
   scrollPhoneShotsToStart();
   playVideosWhenVisible();
+}
+
+// A narrated video (NarratedVideo.svelte) shows our own play button over its picture. Pressing it
+// starts the video, with sound, and hands over to the browser's controls. Without JavaScript the
+// browser's controls are there from the start.
+function playVideosOnClick() {
+  document.querySelectorAll('button[data-play-video]').forEach((button) => {
+    const video = button.parentElement?.querySelector('video');
+    if (!(button instanceof HTMLButtonElement) || !video) {
+      return;
+    }
+    // Someone on a slow connection pressed play before this script loaded: leave it alone.
+    if (!video.paused || video.currentTime > 0) {
+      return;
+    }
+    video.controls = false;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      trackCtaClick?.('play_video', button.dataset.playVideo ?? '');
+      button.remove();
+      video.controls = true;
+      video.focus();
+      // If the browser won't start it, its own play button is there.
+      video.play().catch(() => {});
+    });
+  });
 }
 
 // Screen recordings marked data-autoplay (preload="none", no autoplay attribute) load and play

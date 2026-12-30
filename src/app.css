@@ -106,7 +106,32 @@
   }
 }
 
-/* Home page pieces. Svelte component <style> blocks don't reach the prerendered CSS, so they live here. */
+/* Svelte component <style> blocks don't reach the prerendered CSS (prerender.mjs fails the build on
+   one), so component styles live here. */
+
+/* PhoneShot: the phone's screen scrolls without a scrollbar. */
+.phone-screen {
+  scrollbar-width: none;
+}
+.phone-screen::-webkit-scrollbar {
+  display: none;
+}
+
+/* PaperProgram: a sheet of paper, and the fold down the middle of the open one. */
+.paper {
+  background: #fff;
+  border: 1px solid #dfe3ea;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.08), 0 14px 30px -10px rgb(16 24 40 / 0.22);
+}
+.paper--open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 46%, rgb(16 24 40 / 0.1) 50%, transparent 54%);
+}
+
+/* Home page pieces. */
 
 /* The Share dialog sits in the middle of a wide screenshot: show just the dialog on phones.
    Window x 500–1100, y 150–850 of the 1600×1000 shot (the dialog is x 521–1078, y 172–826). */
@@ -125,7 +150,6 @@
 .looks:has(input[value='fine-lines']:checked) .look[data-look='fine-lines'],
 .looks:has(input[value='classic']:checked) .look[data-look='classic'],
 .looks:has(input[value='elegant']:checked) .look[data-look='elegant'],
-.looks:has(input[value='elegant-dark']:checked) .look[data-look='elegant-dark'],
 .looks:has(input[value='cover-photo']:checked) .look[data-look='cover-photo'] {
   display: block;
 }

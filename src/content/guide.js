@@ -28,10 +28,10 @@ export const guideFaq = [
   },
   {
     question: 'Should the sacrament meeting program include phone numbers?',
-    answer: [[text("Many wards list bishopric and clerk contact numbers. Only include them if those leaders are comfortable sharing them with anyone who might see the program, and be especially careful if your program tool lists your ward in a public directory.")]]
+    answer: [[text("You can, but only if those leaders are comfortable sharing them with anyone who might see the program, and be especially careful if your program tool lists your ward in a public directory.")]]
   },
   {
     question: 'Can I make a sacrament meeting program without printing it?',
-    answer: [[text('Yes. A digital program can be opened on phones by scanning a QR code displayed in the chapel. Many wards keep a small number of printed copies for members who prefer paper.')]]
+    answer: [[text('Yes. A digital program can be opened on phones by scanning a QR code displayed in the chapel. You can still print a few copies for members who prefer paper.')]]
   }
 ];

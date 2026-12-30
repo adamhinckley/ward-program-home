@@ -37,6 +37,13 @@
       ]
     },
     {
+      "source": "/downloads/sacrament-meeting-program-template.docx",
+      "headers": [
+        { "key": "Content-Type", "value": "application/vnd.openxmlformats-officedocument.wordprocessingml.document" },
+        { "key": "Content-Disposition", "value": "attachment; filename=\"sacrament-meeting-program-template.docx\"" }
+      ]
+    },
+    {
       "source": "/llms.txt",
       "headers": [
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" }

@@ -3,8 +3,9 @@
 // same content modules the pages use, so they can't drift apart.
 //
 // Usage (see package.json): vite build && vite build --ssr src/entry-server.js --outDir .ssr && node scripts/prerender.mjs
-import { readFile, writeFile, rm } from 'node:fs/promises';
+import { access, readdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parse } from 'svelte/compiler';
 import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -15,7 +16,7 @@ const server = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).
 const { routes, indexablePages, comparisonRows } = server;
 const { homeFaq, pricingFaq, guideFaq, answerToMarkdown, meetingOrder, HANDBOOK_URL } = server;
 const { SITE_URL, BRAND, CREATOR, SUMMARY, KEY_FACTS, LINKS, TAGLINE, PRIVACY_POINTS } = server;
-const { videoFiles } = server;
+const { videoFiles, COMPARISON_CHECKED } = server;
 
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 for (const marker of ['<!--app-head-->', '<!--app-html-->']) {
@@ -34,6 +35,7 @@ function check(file, html, { indexable, expectedUrl }) {
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) problems.push('expected exactly one <h1>');
   if (html.includes('<!--app-')) problems.push('placeholder left in output');
   if (indexable) {
+    if ((html.match(/<link rel="canonical"/g) ?? []).length !== 1) problems.push('expected exactly one canonical');
     if (!html.includes(`<link rel="canonical" href="${expectedUrl}"`)) {
       problems.push(`missing canonical for ${expectedUrl}`);
     }
@@ -47,6 +49,16 @@ function check(file, html, { indexable, expectedUrl }) {
     problems.push('missing noindex');
   }
 
+  // A { "@id": ... } on its own points at another node, which must be on the same page.
+  const defined = new Set();
+  const referenced = new Set();
+  const collectIds = (/** @type {any} */ node) => {
+    if (Array.isArray(node)) return node.forEach(collectIds);
+    if (!node || typeof node !== 'object') return;
+    if (node['@id']) (Object.keys(node).length === 1 ? referenced : defined).add(node['@id']);
+    Object.values(node).forEach(collectIds);
+  };
+
   const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   if (indexable && ldBlocks.length === 0) {
     problems.push('missing JSON-LD script');
@@ -54,6 +66,7 @@ function check(file, html, { indexable, expectedUrl }) {
   for (const [, json] of ldBlocks) {
     try {
       const parsed = JSON.parse(json);
+      collectIds(parsed);
       if (parsed['@context'] !== 'https://schema.org') {
         problems.push('JSON-LD @context must be https://schema.org');
       }
@@ -102,8 +115,21 @@ function check(file, html, { indexable, expectedUrl }) {
       problems.push(`invalid JSON-LD: ${error.message}`);
     }
   }
+  for (const id of referenced) {
+    if (!defined.has(id)) problems.push(`JSON-LD points at ${id}, which isn't on the page`);
+  }
+
   if (problems.length) {
     throw new Error(`${file}: ${problems.join('; ')}`);
+  }
+}
+
+// Two pages with the same title or description compete with each other in search.
+for (const field of ['title', 'description']) {
+  const seen = new Map();
+  for (const page of indexablePages) {
+    if (seen.has(page[field])) throw new Error(`${page.path} and ${seen.get(page[field])} have the same ${field}`);
+    seen.set(page[field], page.path);
   }
 }
 
@@ -117,6 +143,26 @@ for (const route of routes) {
   check(route.file, html, { indexable, expectedUrl: absolute(route.meta.path) });
   await writeFile(path.join(dist, route.file), html);
   console.log(`prerendered ${route.meta.path} -> dist/${route.file}`);
+}
+
+// ── Styles: a component's <style> works in `npm run dev` but never reaches these pages ──
+for (const file of await readdir(path.join(root, 'src'), { recursive: true })) {
+  if (file.endsWith('.svelte') && parse(await readFile(path.join(root, 'src', file), 'utf8'), { modern: true }).css) {
+    throw new Error(`src/${file} has a <style> block, which prerendered pages don't get. Move it to src/app.css`);
+  }
+}
+
+// ── Videos: a page must not ship with a video that isn't there ──
+for (const page of indexablePages) {
+  for (const video of page.videos ?? []) {
+    const { mp4, poster } = videoFiles(video);
+    for (const file of [mp4, poster]) {
+      if (file.startsWith('http')) continue;
+      await access(path.join(dist, file)).catch(() => {
+        throw new Error(`${page.path}: ${file} is missing. If the video is kept outside this repo, set its mp4Url in src/content/videos.js`);
+      });
+    }
+  }
 }
 
 // ── sitemap.xml ──
@@ -145,6 +191,9 @@ const sitemap = [
   '</urlset>',
   ''
 ].join('\n');
+// Ward programs live on the app's domain and must never be listed here.
+const offSite = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]).filter((url) => !url.startsWith(`${SITE_URL}/`) || url.includes('/ward/'));
+if (offSite.length) throw new Error(`sitemap.xml lists pages that aren't marketing pages: ${offSite.join(', ')}`);
 await writeFile(path.join(dist, 'sitemap.xml'), sitemap);
 console.log('wrote dist/sitemap.xml');
 
@@ -169,11 +218,11 @@ const llms = [
   `- [Program demo](${LINKS.programDemo}): what members see on their phones.`,
   `- [Editor demo](${LINKS.editorDemo}): the editor ward leaders use.`,
   '',
-  '## How it compares',
+  `## How it compares (checked ${COMPARISON_CHECKED})`,
   '',
   ...comparisonRows.map(
     (row) =>
-      `- ${row.name}: ${yesNo(row.isPrivate, 'not publicly listed', 'publicly searchable')}; QR code: ${yesNo(row.hasQr, 'yes', 'no')}; app download: ${yesNo(row.noApp, 'not needed', 'required')}; cost: ${row.cost.replace(/\.$/, '')}. ${row.notes}`
+      `- ${row.name}: cost: ${row.cost}; run by: ${row.runBy}; QR code: ${yesNo(row.hasQr, 'yes', 'no', 'not mentioned')}; app to read it: ${yesNo(row.noApp, 'not needed', 'required', 'not mentioned')}; prints paper programs: ${yesNo(row.prints, 'yes', 'no', 'not mentioned')}; public ward search: ${row.wardSearch}. Best for: ${row.bestFor}.`
   ),
   '',
   '## Privacy',

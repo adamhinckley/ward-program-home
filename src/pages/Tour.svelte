@@ -3,6 +3,7 @@
   import CtaBand from '../lib/CtaBand.svelte';
   import Figure from '../lib/Figure.svelte';
   import OutlineButton from '../lib/OutlineButton.svelte';
+  import RelatedLinks from '../lib/RelatedLinks.svelte';
   import Seo from '../lib/Seo.svelte';
   import { article, crumbsFor, organization, videoObject, webPage, website } from '../lib/schema.js';
   import { editorDesktopVideo as video, videoFiles } from '../content/videos.js';
@@ -55,7 +56,7 @@
     <li>Scroll the program in the phone down to the talks.</li>
     <li>Drag the <strong>Speaker</strong> block from the blocks on the left into the phone. It opens so you can fill it in.</li>
     <li>Type the speaker's name and click the check mark.</li>
-    <li>Drag the new talk by <strong>Drag</strong> to move it above the musical number.</li>
+    <li>Drag the new talk by its <strong>Drag</strong> handle to move it above the musical number.</li>
     <li>Open <strong>Templates</strong> and choose <strong>Elegant</strong>. The names and hymns stay, and gold flourishes appear between the parts.</li>
     <li>Click <strong>Save</strong>, so members see the new program.</li>
     <li>Turn on <strong>Preview</strong> and scroll the program the way members will see it.</li>
@@ -86,13 +87,13 @@
   <ul>
     <li>Drag a block into the phone to add it.</li>
     <li>Click a block's pencil to fill it in.</li>
-    <li>Drag a block by <strong>Drag</strong> to move it, or click the trash can to remove it.</li>
+    <li>Drag a block by its <strong>Drag</strong> handle to move it, or click the trash can to remove it.</li>
   </ul>
   <p>Most weeks you only change names and hymns, in the <strong>Leaders</strong>, <strong>Speaker</strong>, <strong>Prayer</strong>, and <strong>Music</strong> blocks.</p>
   <Figure {...shots.bulletin} />
 
   <h3>Templates</h3>
-  <p><strong>Templates</strong> arranges the whole program for you. Your names, hymns, and headings stay. See <a href="/ward-program-templates">ward program templates</a>.</p>
+  <p><strong>Templates</strong> arranges the whole program for you. Your names, hymns, and headings stay. See <a href="/ward-program-templates">sacrament meeting program templates</a>.</p>
   <Figure {...shots.templates} />
 
   <h3>Preview</h3>
@@ -100,7 +101,7 @@
   <Figure {...shots.preview} />
 
   <h2>Save and Share</h2>
-  <p>Nothing reaches members until you click <strong>Save</strong>. <strong>Share</strong> has the program's link and a QR code to print or show on a slide.</p>
+  <p>Nothing reaches members until you click <strong>Save</strong>. <strong>Share</strong> has the program's link and a QR code to print or show on a slide. <strong>Print</strong> puts the same program on <a href="/printable-sacrament-meeting-program">one folded sheet of paper</a>.</p>
   <Figure {...shots.share} />
 
   <h2>Announcements</h2>
@@ -145,4 +146,6 @@
   <p>Try it on your phone: open the <a href={LINKS.programDemo} data-cta="view_program_demo" data-cta-location="tour_bottom">program demo</a>.</p>
 </article>
 
-<CtaBand location="tour_cta" />
+<RelatedLinks path={meta.path} />
+
+<CtaBand location="tour_cta" heading="Now try it yourself" body="Open the editor and move something. You don't need an account, and you can't break anything." />
