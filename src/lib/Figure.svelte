@@ -29,7 +29,7 @@
   {#if variant === 'phone'}
     {@render image()}
   {:else}
-    <a href={src} class="block rounded-xl">{#if closeUp}<picture><source media="(max-width: 639px)" srcset={closeUp.src} width={closeUp.width} height={closeUp.height} />{@render image()}</picture>{:else}{@render image()}{/if}</a>
+    <a href={src} class="block rounded-xl">{#if closeUp}<picture><source media="(max-width: 639px)" srcset={closeUp.src} width={closeUp.width} height={closeUp.height} />{@render image()}</picture>{:else}{@render image()}{/if}<span class="sr-only">(opens the full image)</span></a>
   {/if}
   <figcaption class="mt-3 text-center text-sm leading-snug text-muted">{caption}</figcaption>
 </figure>

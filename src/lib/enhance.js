@@ -45,6 +45,10 @@ function playVideosOnClick() {
     if (!(button instanceof HTMLButtonElement) || !video) {
       return;
     }
+    // Someone on a slow connection pressed play before this script loaded: leave it alone.
+    if (!video.paused || video.currentTime > 0) {
+      return;
+    }
     video.controls = false;
     button.hidden = false;
     button.addEventListener('click', () => {

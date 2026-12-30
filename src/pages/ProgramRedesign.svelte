@@ -29,6 +29,8 @@
 />
 
 <article class="article mx-auto box-content max-w-3xl px-4 py-12 md:px-8 md:py-16">
+  <p>Three blocks have new names since this was published: Center Text is now <strong>Agenda Item</strong>, Split Text is now <strong>Assignment</strong>, and Gap is now <strong>Divider</strong>. Some screenshots show the old names.</p>
+
   <h2>What members see</h2>
   <p>Four tabs along the bottom of the screen switch between Agenda, Announcements, Contacts, and Settings.</p>
   <Figure {...shots.agendaTextOnImage} variant="phone" eager />
@@ -59,11 +61,11 @@
   <Figure {...shots.settingsDark} variant="phone" />
 
   <h2>Start a new card with a Divider</h2>
-  <p>In the editor, each <strong>Divider</strong> that's an empty gap starts a new card, and nothing else does. (For a while this block was called Gap.) With no Dividers, the whole agenda stays on one card. Move or delete the Dividers you already have until the cards break where you want.</p>
-  <p>To split a card, drag a <strong>Divider</strong> from Program blocks onto the phone canvas right above where the new card should begin. For example, <strong>Center Text</strong> is now focused on section headings and other centered text. Put a Divider above Ward Business to start a new card there instead of keeping it with the opening hymn and prayer.</p>
+  <p>In the editor, each <strong>Divider</strong> that's an empty gap starts a new card. So does an <strong>Agenda Item</strong> set to show <strong>Between cards</strong>. With no Dividers, the whole agenda stays on one card. Move or delete the Dividers you already have until the cards break where you want.</p>
+  <p>To split a card, drag a <strong>Divider</strong> from Program blocks onto the phone canvas right above where the new card should begin. For example, put a Divider above Ward Business to start a new card there instead of keeping it with the opening hymn and prayer.</p>
   <Figure {...shots.gapComparison} />
   <p>A Divider can also draw a line, from a soft line to a gold flourish. A line keeps the card going instead of starting a new one. See <a href="/ward-program-templates">Ward program templates</a>.</p>
-  <p>A card that holds only names (a Leaders block or Split Text rows) displays them side by side in two columns. Any other card lists items down a timeline with icons, and a Leaders block inside that card shows as a small grid beside its icon.</p>
+  <p>A card that holds only names (a Leaders block or Assignment rows) displays them side by side in two columns. Any other card lists items down a timeline with icons, and a Leaders block inside that card shows as a small grid beside its icon.</p>
 
   <h2>Leaders, Speaker, and Prayer blocks</h2>
   <p>Three blocks give the agenda the right layout and icons:</p>
@@ -72,7 +74,7 @@
     <li><strong>Speaker</strong> gives each talk a speaker icon.</li>
     <li><strong>Prayer</strong> gives opening and closing prayers a prayer icon.</li>
   </ul>
-  <p>Existing Split Text rows get the same icons if their label includes Prayer, Invocation, Benediction, Speaker, Talk, or Testimony.</p>
+  <p>Existing Assignment rows get the same icons if their label includes Prayer, Invocation, Benediction, Speaker, Talk, or Testimony.</p>
   <Figure {...shots.editorBlocks} />
 
   <h2>Put a title on the image</h2>
@@ -85,10 +87,10 @@
     <li>On the Bulletin page, click the pencil button on the <strong>Image</strong> block.</li>
     <li>Turn on <strong>Show text on the image</strong> and type your ward name or a title for the day.</li>
     <li>Turn on <strong>Show the date on the image</strong>, or leave it off. It uses your Date block's date, or the program's Sunday if there isn't one.</li>
-    <li>Delete any Program Header, Center Text, or Date block at the top that's now on the image, then click <strong>Save</strong>.</li>
+    <li>Delete any Program Header, Agenda Item, or Date block at the top that's now on the image, then click <strong>Save</strong>.</li>
   </ol>
   <Figure {...shots.imageSettings} variant="medium" />
-  <p>Prefer the title and date below the image? Leave both switches off and drag a <strong>Program Header</strong> block right under the Image block. It keeps your ward name and a <strong>Show date</strong> switch (on by default, using the program's Sunday) in one block, replacing the separate Date block in Program blocks while keeping any existing Date blocks working. <strong>Center Text</strong> stays focused on section headings like Ward Business.</p>
+  <p>Prefer the title and date below the image? Leave both switches off and drag a <strong>Program Header</strong> block right under the Image block. It keeps your ward name and a <strong>Show date</strong> switch (on by default, using the program's Sunday) in one block, replacing the separate Date block in Program blocks while keeping any existing Date blocks working. Use an <strong>Agenda Item</strong> for section headings like Ward Business.</p>
   <Figure {...shots.programHeaderSettings} variant="medium" />
   <Figure {...shots.agendaNameBelowImage} variant="phone" />
 

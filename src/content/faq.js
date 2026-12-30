@@ -108,7 +108,7 @@ export const homeFaq = [
     answer: [
       [
         text(
-          'Yes. The program you made for phones also prints on one landscape sheet, both sides, folded in half. The picture, ward name, and date go on the front, the agenda and announcements inside, and contacts on the back with the QR code. You see it before you print, can leave things off, and can download a PDF. '
+          'Yes. The program you made for phones also prints on one letter-size sheet, both sides, folded in half. The picture, ward name, and date go on the front, the agenda and announcements inside, and contacts on the back with the QR code. You see it before you print, can leave things off, and can download a PDF. '
         ),
         link('/printable-sacrament-meeting-program', 'See the printable program'),
         text('.')
@@ -140,7 +140,7 @@ export const homeFaq = [
     answer: [
       [
         text(
-          `Ward Program does one thing: a program that's easy to make and good to look at, on phones and on paper, with no public list of wards. It costs ${PRICE.display} a ${PRICE.period}, which goes toward keeping it online and improving it. Many others are free. Ward Agenda also helps run the bishopric's week, and WardBullet has a public search for wards. `
+          `Ward Program does one thing: a program that's easy to make and good to look at, on phones and on paper, with no public list of wards. It costs ${PRICE.display} a ${PRICE.period}. Many others are free. Ward Agenda also helps run the bishopric's week, and WardBullet has a public search for wards. `
         ),
         link('/ward-bulletin-alternatives', 'Compare ward bulletin apps'),
         text('.')
@@ -192,7 +192,7 @@ export const pricingFaq = [
     answer: [[text(`Per ward. One subscription at ${PRICE.display} per ${PRICE.period} covers the ward, and the person who creates the account can invite other leaders to help edit at no extra cost.`)]]
   },
   {
-    question: 'Who usually pays for Ward Program?',
+    question: 'Who pays for Ward Program?',
     answer: [[text("That's up to your ward. One member can sponsor it, or a member of the bishopric or ward council can cover it. The person who signs up manages billing and can invite the ward clerk, executive secretary, or others to edit.")]]
   },
   {

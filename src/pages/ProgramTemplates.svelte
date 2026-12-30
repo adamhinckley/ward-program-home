@@ -20,7 +20,7 @@
   description={meta.description}
   path={meta.path}
   ogType="article"
-  schema={[organization, website, webPage(meta, { faq: templatesFaq }), article(meta), crumbsFor(meta)]}
+  schema={[organization, website, webPage(meta, { faq: templatesFaq, aboutApp: false }), article(meta), crumbsFor(meta)]}
 />
 
 <PageHeader
@@ -66,10 +66,10 @@
     <Figure {...shots.templatesDialog} variant="medium" />
 
     <h2>Switch without starting over</h2>
-    <p>The template picker shows your own program in each one, so you see it before you choose. A template changes only the look. Your names, hymns, and headings stay, and members see nothing new until you press <strong>Save</strong>.</p>
+    <p>The template picker shows a small sketch of your own program in each one, so you can compare them before you choose. A template changes only the look. Your names, hymns, and headings stay, and members see nothing new until you press <strong>Save</strong>.</p>
 
     <h2>Lines between the parts</h2>
-    <p>Want a line between the sacrament and the talks? Add a <strong>Divider</strong> from Program blocks (on a phone, tap <strong>+</strong>), then open it and pick a line, from soft dots to a gold flourish. Pick an empty gap instead, and the next part starts a new card.</p>
+    <p>Want a line between the sacrament and the talks? Add a <strong>Divider</strong> from Program blocks (on a phone, tap <strong>+</strong>), then open it and pick a line, from a soft line to a gold flourish. Pick an empty gap instead, and the next part starts a new card.</p>
     <Figure {...shots.linePicker} variant="medium" />
     <PhoneShot {...shots.elegantDark} />
 

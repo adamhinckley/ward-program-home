@@ -85,7 +85,7 @@ export const pages = {
       'What members see in the redesigned sacrament meeting program, and how to set it up with Program Header, Divider blocks, Leaders, and text on the image.',
     crumb: 'The redesigned program',
     published: '2026-11-30',
-    updated: '2026-12-15',
+    updated: '2026-12-29',
     llmsSummary: 'The redesigned member program: tabs, agenda cards, Program Header, Divider blocks, Leaders, and text on the image.'
   },
   phoneEditor: {
@@ -95,7 +95,7 @@ export const pages = {
       'The Ward Program editor now has a phone layout: fill in names and hymns, move blocks, preview, and save.',
     crumb: 'Editing on your phone',
     published: '2026-12-12',
-    updated: '2026-12-12',
+    updated: '2026-12-29',
     llmsSummary: 'The phone layout of the program editor: Fill in, Arrange, Preview, and the Save bar.'
   },
   programTemplates: {
@@ -115,7 +115,7 @@ export const pages = {
       'A one-minute video of making a program, then every screen in Ward Program and what it does: the editor, templates, sharing, announcements, contacts, Ward Admin, and what members see.',
     crumb: 'Tour of every screen',
     published: '2026-12-15',
-    updated: '2026-12-17',
+    updated: '2026-12-29',
     videos: [editorDesktopVideo],
     llmsSummary: 'A one-minute video of making a program, then a screenshot tour of every screen: sign-up, the Bulletin editor, templates, Preview, Save and Share, Announcements, Contacts, Ward Admin, What\'s new, Contact Us, the phone layout, and the program members see.'
   },
@@ -148,7 +148,7 @@ export const pages = {
     videos: [printVideo],
     published: '2026-12-29',
     updated: '2026-12-29',
-    llmsSummary: 'How Ward Program prints the program members see on their phones on one folded landscape sheet (front: picture, ward name, date; inside: agenda and announcements; back: contacts and QR code), a two-minute video and nine steps with screenshots (make it fit, leave off pictures, shorten announcements for paper only, QR code, long programs, two-sided flip on short edge, PDF), and a free blank Word template with the same layout.'
+    llmsSummary: 'How Ward Program prints the program members see on their phones on one folded letter-size sheet (front: picture, ward name, date; inside: agenda and announcements; back: contacts and QR code), a two-minute video and nine steps with screenshots (make it fit, leave off pictures, shorten announcements for paper only, QR code, long programs, two-sided flip on short edge, PDF), and a free blank Word template with the same layout.'
   },
   whatsNew: {
     path: '/whats-new',

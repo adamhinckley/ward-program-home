@@ -66,13 +66,3 @@
     <p class="mt-3 mb-0 text-center text-sm leading-snug text-muted">{caption}</p>
   {/if}
 </figure>
-
-<style>
-  .phone-screen {
-    scrollbar-width: none;
-  }
-
-  .phone-screen::-webkit-scrollbar {
-    display: none;
-  }
-</style>

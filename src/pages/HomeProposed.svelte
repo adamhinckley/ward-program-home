@@ -215,7 +215,7 @@
     <div class="order-1 text-center lg:text-right">
       <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-brass-ink">Six templates</p>
       <h2 id="looks-heading" class="mb-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">Pick a look. Change it any week.</h2>
-      <p class="m-0 text-base text-muted md:text-lg">See your own program in each one before you choose. When you switch, your names, hymns, and headings stay put.</p>
+      <p class="m-0 text-base text-muted md:text-lg">See a small sketch of your own program in each one before you choose. When you switch, your names, hymns, and headings stay put.</p>
       <p class="mb-0 mt-3 text-base text-muted md:text-lg"><a href="/ward-program-templates" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">See all six sacrament meeting program templates</a>.</p>
     </div>
     <div class="order-3 mx-auto w-[250px] lg:order-2">

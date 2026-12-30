@@ -108,14 +108,14 @@
   <div class="mx-auto max-w-6xl">
     <h2 class="mb-6 text-2xl font-bold tracking-tight text-ink md:text-3xl">All eleven at a glance</h2>
     <ComparisonTable caption="Ward Program, Ward Agenda, WardBullet, WardBulletin, Ward Bulletin App, Sacrament Meeting Program LDS, Our Program, WardKit, Ward Desk, Canva, and Google Docs compared" />
-    <p class="mt-4 text-sm text-muted">Checked on each product's own website or app store listing on <time datetime={COMPARISON_CHECKED}>{longDate(COMPARISON_CHECKED)}</time>. A dash, "none mentioned", or "not stated" means we didn't find it there. Details may have changed since. Ward Program is not affiliated with any of them.</p>
+    <p class="mt-4 text-sm text-muted">Checked on each product's own website or app store listing on <time datetime={COMPARISON_CHECKED}>{longDate(COMPARISON_CHECKED)}</time>, unless another date is given. A dash, "none mentioned", or "not stated" means we didn't find it there. Details may have changed since. Ward Program is not affiliated with any of them.</p>
   </div>
 </section>
 
 <article class="article mx-auto box-content max-w-3xl px-4 pb-12 md:px-8">
   <h2 class="mt-0!">Which should you choose?</h2>
   <ul>
-    <li><strong>You want a program that looks good, is easy to make, and has someone working on it:</strong> Ward Program.</li>
+    <li><strong>You want a program that's easy to make and looks good on phones and on paper:</strong> Ward Program.</li>
     <li><strong>You want one free tool for the bishopric's whole week:</strong> Ward Agenda. It has speaker history, meeting agendas, and appointments, which Ward Program doesn't (yet).</li>
     <li><strong>You want members to find the bulletin by searching for the ward:</strong> WardBullet or Ward Bulletin App.</li>
     <li><strong>You want to design every detail of a printed page yourself:</strong> Canva.</li>

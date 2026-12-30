@@ -35,7 +35,7 @@
   <ul>
     <li><strong>Does it open the current bulletin every week?</strong> A code for one file or one Sunday has to be reprinted.</li>
     <li><strong>Does it open without an app or login?</strong> Try it on a phone that has never used the tool.</li>
-    <li><strong>Can it expire?</strong> Some general QR code makers let a code expire. Make sure yours won't.</li>
+    <li><strong>Can it expire?</strong> Some QR code makers turn a code off when a free trial ends. Make sure yours won't.</li>
   </ul>
 
   <h2>Get your ward's code from Ward Program</h2>

@@ -3,8 +3,9 @@
 // same content modules the pages use, so they can't drift apart.
 //
 // Usage (see package.json): vite build && vite build --ssr src/entry-server.js --outDir .ssr && node scripts/prerender.mjs
-import { access, readFile, writeFile, rm } from 'node:fs/promises';
+import { access, readdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parse } from 'svelte/compiler';
 import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,6 +49,16 @@ function check(file, html, { indexable, expectedUrl }) {
     problems.push('missing noindex');
   }
 
+  // A { "@id": ... } on its own points at another node, which must be on the same page.
+  const defined = new Set();
+  const referenced = new Set();
+  const collectIds = (/** @type {any} */ node) => {
+    if (Array.isArray(node)) return node.forEach(collectIds);
+    if (!node || typeof node !== 'object') return;
+    if (node['@id']) (Object.keys(node).length === 1 ? referenced : defined).add(node['@id']);
+    Object.values(node).forEach(collectIds);
+  };
+
   const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   if (indexable && ldBlocks.length === 0) {
     problems.push('missing JSON-LD script');
@@ -55,6 +66,7 @@ function check(file, html, { indexable, expectedUrl }) {
   for (const [, json] of ldBlocks) {
     try {
       const parsed = JSON.parse(json);
+      collectIds(parsed);
       if (parsed['@context'] !== 'https://schema.org') {
         problems.push('JSON-LD @context must be https://schema.org');
       }
@@ -103,6 +115,10 @@ function check(file, html, { indexable, expectedUrl }) {
       problems.push(`invalid JSON-LD: ${error.message}`);
     }
   }
+  for (const id of referenced) {
+    if (!defined.has(id)) problems.push(`JSON-LD points at ${id}, which isn't on the page`);
+  }
+
   if (problems.length) {
     throw new Error(`${file}: ${problems.join('; ')}`);
   }
@@ -127,6 +143,13 @@ for (const route of routes) {
   check(route.file, html, { indexable, expectedUrl: absolute(route.meta.path) });
   await writeFile(path.join(dist, route.file), html);
   console.log(`prerendered ${route.meta.path} -> dist/${route.file}`);
+}
+
+// ── Styles: a component's <style> works in `npm run dev` but never reaches these pages ──
+for (const file of await readdir(path.join(root, 'src'), { recursive: true })) {
+  if (file.endsWith('.svelte') && parse(await readFile(path.join(root, 'src', file), 'utf8'), { modern: true }).css) {
+    throw new Error(`src/${file} has a <style> block, which prerendered pages don't get. Move it to src/app.css`);
+  }
 }
 
 // ── Videos: a page must not ship with a video that isn't there ──
@@ -199,7 +222,7 @@ const llms = [
   '',
   ...comparisonRows.map(
     (row) =>
-      `- ${row.name}: cost: ${row.cost}; run by: ${row.runBy}; QR code: ${yesNo(row.hasQr, 'yes', 'no', 'not mentioned')}; app to read it: ${yesNo(row.noApp, 'not needed', 'required')}; prints paper programs: ${yesNo(row.prints, 'yes', 'no', 'not mentioned')}; public ward search: ${row.wardSearch}. Best for: ${row.bestFor}.`
+      `- ${row.name}: cost: ${row.cost}; run by: ${row.runBy}; QR code: ${yesNo(row.hasQr, 'yes', 'no', 'not mentioned')}; app to read it: ${yesNo(row.noApp, 'not needed', 'required', 'not mentioned')}; prints paper programs: ${yesNo(row.prints, 'yes', 'no', 'not mentioned')}; public ward search: ${row.wardSearch}. Best for: ${row.bestFor}.`
   ),
   '',
   '## Privacy',

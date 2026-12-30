@@ -1,4 +1,5 @@
 import { link, text } from './faq.js';
+import { LEGAL } from './site.js';
 
 /** @type {import('./faq.js').FaqItem[]} */
 export const qrCodeFaq = [
@@ -22,7 +23,7 @@ export const qrCodeFaq = [
     question: 'Does the code still work if our subscription ends?',
     answer: [
       [
-        text("The page says the program isn't available right now. If the ward subscribes again, the same printed code works again. "),
+        text(`The page says the program isn't available right now. Your ward's program is kept for ${LEGAL.inactiveRetentionMonths} months. Subscribe again in that time and the same printed code works. `),
         link('/pricing', 'See pricing'),
         text('.')
       ]

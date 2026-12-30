@@ -51,7 +51,7 @@
   <h2>Set it up in four steps</h2>
   <ol>
     <li><strong>Choose a ward bulletin web app.</strong> Pick one that opens in any phone browser with no app or login. Several are free: see <a href="/ward-bulletin-alternatives">ward bulletin apps compared</a>.</li>
-    <li><strong>Build this week's bulletin.</strong> Start from a <a href="/ward-program-templates">program template</a>, then add hymns, prayers, speakers, and announcements. Next week, change only what's different.</li>
+    <li><strong>Build this week's bulletin.</strong> Start from a <a href="/ward-program-templates">program template</a>, then add hymns, prayers, speakers, and announcements.</li>
     <li><strong>Post the QR code.</strong> Put it at the chapel doors and foyer, and share the link with your ward. Ask the bishopric to mention it for a few weeks.</li>
     <li><strong>Update it each week.</strong> Change only what's different and save. If your tool keeps the same QR code every week, you print the sign once. Ward Program does. See <a href="/ward-bulletin-qr-code">how to set up a ward bulletin QR code</a>.</li>
   </ol>
@@ -59,7 +59,7 @@
 
   <h2>Keep your ward bulletin private</h2>
   <p>Anyone with the link can read it, and links get forwarded. Leave out home addresses, health updates, or anything you wouldn't hand a visitor. Only list leaders' phone numbers if they're okay with it.</p>
-  <p>Also check whether the tool has a public ward search. WardBullet and Ward Bulletin App both have one, which helps visitors and also means anyone can look up your ward. Ward Program doesn't: your bulletin opens only from your link or QR code. See <a href="/private-ward-program">how Ward Program handles privacy</a>.</p>
+  <p>Also check whether the tool has a public ward search. WardBullet and Ward Bulletin App both have one (<a href="/ward-bulletin-alternatives">see the comparison and sources</a>), which helps visitors and also means anyone can look up your ward. Ward Program doesn't: your bulletin opens only from your link or QR code. See <a href="/private-ward-program">how Ward Program handles privacy</a>.</p>
 </article>
 
 <section aria-labelledby="bulletin-faq-heading" class="mx-auto box-content max-w-3xl px-4 pb-16 md:px-8">

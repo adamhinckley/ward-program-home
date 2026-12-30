@@ -77,7 +77,7 @@ export const KEY_FACTS = [
   "Templates: six starting looks (Simple, Sections, Fine lines, Classic, Elegant, Cover photo), each fully editable, with the ward's photo. Members can switch to dark mode.",
   'Members need no app, account, or login. The program opens in the browser on any iPhone or Android phone.',
   'Sharing: a QR code to download and print for the chapel, plus a private link. Each program lives at an unguessable address.',
-  'Paper: the same program prints on one landscape sheet, both sides, folded in half, with nothing retyped: picture, ward name, and date on the front, agenda and announcements inside, contacts and the QR code on the back. Editors see it before printing, can leave things off or shorten an announcement for paper only, and can download a PDF.',
+  'Paper: the same program prints on one letter-size sheet, both sides, folded in half, with nothing retyped: picture, ward name, and date on the front, agenda and announcements inside, contacts and the QR code on the back. Editors see it before printing, can leave things off or shorten an announcement for paper only, and can download a PDF.',
   'A free blank Word template with the same folded layout is on the website.',
   `Price: ${PRICE.display} per ${PRICE.period} per ward. One subscription covers the whole ward and every editor; members never pay.`,
   `Free trial: ${PRICE.trialDays} days, no credit card required.`,

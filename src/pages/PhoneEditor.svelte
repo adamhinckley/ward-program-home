@@ -34,7 +34,7 @@
   </div>
 
   <h2>Fill in names and hymns</h2>
-  <p>The editor opens on <strong>Fill in</strong>: every name and hymn in one list, ready to type. The image and Center Text fold away under <strong>Change</strong>. If a speaker or prayer is blank, a note at the top takes you to it.</p>
+  <p>The editor opens on <strong>Fill in</strong>: every name and hymn in one list, ready to type. The image and the headings fold away until you tap <strong>Change</strong>. If a speaker or prayer is blank, a note at the top takes you to it.</p>
 
   <h2>Move blocks with Arrange</h2>
   <p>Switch to <strong>Arrange</strong> to change the order. Drag a block by its handle, or tap the red button to remove it. <strong>Undo</strong> brings it back. <strong>Add block</strong> is at the end of the list.</p>
@@ -48,10 +48,10 @@
   </div>
 
   <h2>Everything else</h2>
-  <p>Tabs at the bottom switch between Program, Announcements, and Contacts. Sharing, Ward Admin, and dark mode are under <strong>More</strong>.</p>
+  <p>Tabs at the bottom switch between Program, Announcements, and Contacts. Sharing, <a href="/printable-sacrament-meeting-program">printing</a>, Ward Admin, and dark mode are under <strong>More</strong>.</p>
   <p>On a computer or most tablets, the editor hasn't changed.</p>
 </article>
 
 <RelatedLinks path={meta.path} />
 
-<CtaBand location="phone_editor_cta" heading="Try it on your phone" body="Open the editor on your phone and tap +. You don't need an account." />
+<CtaBand location="phone_editor_cta" heading="Try it on your phone" body="Open the editor on your phone and type in a few names. You don't need an account." />

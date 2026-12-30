@@ -22,7 +22,7 @@
   description={meta.description}
   path={meta.path}
   ogType="article"
-  schema={[organization, website, webPage(meta, { faq: printableFaq }), article(meta), videoObject(meta, printVideo, videoFiles(printVideo)), crumbsFor(meta)]}
+  schema={[organization, website, webPage(meta, { faq: printableFaq, aboutApp: false }), article(meta), videoObject(meta, printVideo, videoFiles(printVideo)), crumbsFor(meta)]}
 />
 
 <PageHeader
@@ -43,7 +43,7 @@
     <p class="mt-4! mb-0! text-center text-sm! text-muted">No credit card. Then {PRICE.display} a {PRICE.period} for the whole ward, printing included.</p>
 
     <h2>What you'll print</h2>
-    <p>One landscape sheet, printed on both sides and folded in half. The front has your picture, ward name, and the date. The agenda and announcements are inside. Ward contacts and your QR code are on the back.</p>
+    <p>One letter-size sheet (8½ × 11 inches), turned sideways, printed on both sides, and folded in half. The front has your picture, ward name, and the date. The agenda and announcements are inside. Ward contacts and your QR code are on the back.</p>
   </div>
 
   <div class="my-10"><PaperProgram paper={samplePaper} /></div>
@@ -69,7 +69,7 @@
     <Figure {...shots.uncheck} />
 
     <h3>5. Shorten an announcement for paper</h3>
-    <p>Point at a line on the paper and click <strong>Edit</strong>. You can also open the announcement in the list and edit it there. It's a good place to point people to the QR code. <strong>Use original</strong> brings your words back.</p>
+    <p>In <strong>Both sides</strong>, point at a line on the paper and click <strong>Edit</strong>. You can also open the announcement in the list and edit it there. A shortened announcement is a good place to point people to the QR code. <strong>Use original</strong> brings your words back.</p>
     <Figure {...shots.edit} />
 
     <h3>6. Choose where the QR code goes</h3>

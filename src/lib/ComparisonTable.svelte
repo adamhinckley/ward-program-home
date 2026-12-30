@@ -39,7 +39,8 @@
 </div>
 
 <!-- Desktop: Clean table -->
-<div class="hidden overflow-x-auto rounded-xl border border-line bg-white shadow-sm md:block">
+<!-- svelte-ignore a11y_no_noninteractive_tabindex (it scrolls sideways on tablets, so the keyboard needs to reach it) -->
+<div class="hidden overflow-x-auto rounded-xl border border-line bg-white shadow-sm md:block" role="region" aria-label={caption} tabindex="0">
   <table class="w-full border-collapse text-left text-sm">
     <caption class="sr-only">{caption}</caption>
     <thead>
