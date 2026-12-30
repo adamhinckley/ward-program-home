@@ -3,6 +3,7 @@
   import CtaBand from '../lib/CtaBand.svelte';
   import Faq from '../lib/Faq.svelte';
   import Figure from '../lib/Figure.svelte';
+  import RelatedLinks from '../lib/RelatedLinks.svelte';
   import Seo from '../lib/Seo.svelte';
   import { article, crumbsFor, organization, webPage, website } from '../lib/schema.js';
   import { shots, wardBulletinFaq } from '../content/wardBulletin.js';
@@ -20,11 +21,10 @@
 />
 
 <PageHeader
-  title="Digital ward bulletin: how to make a digital sacrament meeting program"
-  intro="Many Latter-day Saint wards call the sacrament meeting program the ward bulletin. Here's how to make a digital ward bulletin (your digital sacrament meeting program) that members open on their phones with a QR code, and how to keep it private."
+  title="How to make a digital ward bulletin"
+  intro="A digital ward bulletin is your sacrament meeting program at a link. Members scan a QR code in the chapel and read it on their phones, and you can fix a hymn on Sunday morning without reprinting anything. Here's what to put in it, how to set it up, and how to keep it private."
   crumb={meta.crumb}
-  updated={meta.published}
-  dateLabel="Published"
+  updated={meta.updated}
 />
 
 <article class="article mx-auto box-content max-w-3xl px-4 py-12 md:px-8 md:py-16">
@@ -42,24 +42,24 @@
 
   <h2>Why go digital</h2>
   <ul>
-    <li><strong>No printing or folding</strong> every week.</li>
-    <li><strong>Last-minute changes are easy.</strong> Fix a speaker or hymn on Sunday morning and everyone sees it.</li>
-    <li><strong>Works on any phone.</strong> Members scan a QR code and read it in their phone's browser. Nothing to download.</li>
+    <li><strong>You can change it up to the last minute.</strong> A speaker cancels at 8 a.m.? Fix the name on your phone, and everyone who opens the program sees the new one.</li>
+    <li><strong>You print only what you need.</strong> Hand paper to the members who want it, not a stack to everyone.</li>
+    <li><strong>It works on any phone.</strong> Members scan the code and read it in the browser, with nothing to download.</li>
   </ul>
-  <p>Some wards keep a few paper copies for members who prefer them.</p>
+  <p>If some members prefer paper, Ward Program <a href="/printable-sacrament-meeting-program">prints the same program on a folded sheet</a>. There's a free blank Word template there too.</p>
 
   <h2>Set it up in four steps</h2>
   <ol>
-    <li><strong>Choose a ward bulletin web app.</strong> Pick one that opens in any phone browser with no download or login, and that doesn't list your ward in a public search.</li>
-    <li><strong>Build this week's bulletin.</strong> Add hymns, prayers, speakers, and announcements. Next week, change only what's different.</li>
+    <li><strong>Choose a ward bulletin web app.</strong> Pick one that opens in any phone browser with no app or login. Several are free: see <a href="/ward-bulletin-alternatives">ward bulletin apps compared</a>.</li>
+    <li><strong>Build this week's bulletin.</strong> Start from a <a href="/ward-program-templates">program template</a>, then add hymns, prayers, speakers, and announcements. Next week, change only what's different.</li>
     <li><strong>Post the QR code.</strong> Put it at the chapel doors and foyer, and share the link with your ward. Ask the bishopric to mention it for a few weeks.</li>
-    <li><strong>Update it each week.</strong> The same QR code always opens the current bulletin, so you only print the code once.</li>
+    <li><strong>Update it each week.</strong> Change only what's different and save. If your tool keeps the same QR code every week, you print the sign once. Ward Program does. See <a href="/ward-bulletin-qr-code">how to set up a ward bulletin QR code</a>.</li>
   </ol>
   <Figure {...shots.qrSign} variant="medium" />
 
   <h2>Keep your ward bulletin private</h2>
   <p>Anyone with the link can read it, and links get forwarded. Leave out home addresses, health updates, or anything you wouldn't hand a visitor. Only list leaders' phone numbers if they're okay with it.</p>
-  <p>Also check for a public "find your ward" search. WardBullet and Ward Bulletin App both have one, so anyone can look up your ward. Ward Program doesn't: your bulletin opens only from your link or QR code. See <a href="/private-ward-program">how privacy works</a> or <a href="/ward-bulletin-alternatives">compare the options</a>.</p>
+  <p>Also check whether the tool has a public ward search. WardBullet and Ward Bulletin App both have one, which helps visitors and also means anyone can look up your ward. Ward Program doesn't: your bulletin opens only from your link or QR code. See <a href="/private-ward-program">how Ward Program handles privacy</a>.</p>
 </article>
 
 <section aria-labelledby="bulletin-faq-heading" class="mx-auto box-content max-w-3xl px-4 pb-16 md:px-8">
@@ -67,4 +67,6 @@
   <Faq items={wardBulletinFaq} />
 </section>
 
-<CtaBand location="bulletin_cta" heading="Make your ward bulletin digital" />
+<RelatedLinks path={meta.path} />
+
+<CtaBand location="bulletin_cta" heading="Make your ward bulletin digital" body="Type this week's names over the sample and see it the way members will. You don't need an account to try it." />

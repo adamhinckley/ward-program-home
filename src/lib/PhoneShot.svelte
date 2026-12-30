@@ -28,8 +28,8 @@
   <div
     class="rounded-[1.5rem] bg-navy p-1.5 shadow-lg has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-navy-strong sm:rounded-[2.25rem] sm:p-2 md:p-2.5"
   >
-    <!-- The tab bar sits inside the scroller, stuck to its bottom, so a scrollbar that takes up
-         room narrows the program and the bar alike. enhance() scrolls a screen with data-start
+    <!-- The tab bar sits inside the scroller, stuck to its bottom. The scrollbar is hidden, as on a
+         real phone: an always-on one sticks out past the frame's rounded corners. enhance() scrolls a screen with data-start
          to that point (pages ship no Svelte). -->
     <div
       class="phone-screen aspect-[9/17] overflow-hidden rounded-[1.125rem] sm:rounded-[1.75rem] md:overflow-y-auto {theme ===
@@ -69,6 +69,10 @@
 
 <style>
   .phone-screen {
-    scrollbar-width: thin;
+    scrollbar-width: none;
+  }
+
+  .phone-screen::-webkit-scrollbar {
+    display: none;
   }
 </style>

@@ -20,6 +20,7 @@ Newest first. Dates are when the change merged to `main` (live a few minutes lat
 
 | Date       | Change                                                                                                                                                    | PR  |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
+| Not merged | Search pass for ward bulletin queries: new `/ward-bulletin-qr-code`, `/printable-sacrament-meeting-program` (the folded paper program, plus a free Word template) and `/whats-new`; copy rewritten on every page; `/ward-program-templates` rewritten to answer "sacrament meeting program template" with the editor's six templates; `/ward-bulletin-alternatives` rewritten to cover eleven tools with sources; home title, H1, description and FAQ now lead with "ward bulletin" and the one QR code; "LDS" added to titles that were read as hospital wards; "Keep reading" links between pages | |
 | 2026-12-17 | GitHub repo: README rewritten as a product overview with links to every guide; repo description, website (`www.wardprogram.com`) and topics set          | #20 |
 | 2026-12-12 | New article `/edit-ward-program-on-phone` (the editor's phone layout)                                                                                      | #17 |
 | 2026-12-10 | SEO & AI discovery pass: `WebApplication` schema updated (`BusinessApplication`, `Web, iOS, Android (browser)`), natural "LDS" and "web app" copy, new phone/comparison FAQs, updated `/ward-bulletin-alternatives` and `/digital-ward-bulletin` titles/H1s/descriptions, optional `INDEXNOW_KEY` env support, `vercel.json` fallback 301 rule, and `SEO-MANUAL-STEPS.md` | #16 |
@@ -31,6 +32,33 @@ Newest first. Dates are when the change merged to `main` (live a few minutes lat
 
 Before #2 the site was built in the browser, so crawlers saw an empty page with no `<h1>`, and the
 home page's canonical tag pointed at `https://wardprogram.com/` (no `www`).
+
+## Target searches
+
+Check once a month. In Search Console, filter Performance by each query (contains) and note the page
+that got the impressions. If it isn't the page below, two pages are competing for that search.
+
+| Search                                                          | Page that should answer it           |
+| --------------------------------------------------------------- | ------------------------------------ |
+| ward bulletin app, ward bulletin maker, online ward bulletin    | `/`                                  |
+| sacrament meeting program app                                   | `/`                                  |
+| digital ward bulletin, digital sacrament meeting program        | `/digital-ward-bulletin`             |
+| ward bulletin QR code                                           | `/ward-bulletin-qr-code`             |
+| LDS sacrament meeting program template, ward program template   | `/ward-program-templates`            |
+| blank or printable sacrament meeting program                    | `/printable-sacrament-meeting-program` |
+| "Are there any good apps…", WardBullet alternative, Ward Agenda | `/ward-bulletin-alternatives`        |
+
+Copy this table into each monthly snapshot:
+
+| Search | Impressions | Avg position | Clicks | Page shown | Named in AI answer? |
+| ------ | ----------: | -----------: | -----: | ---------- | ------------------- |
+
+Also note the month's new trials and `start_free_trial` clicks (Vercel Analytics, `mkt_cta_click`).
+
+**AI answer test.** Ask each search in a new chat with web search on and memory off (ChatGPT,
+Claude, Perplexity, Gemini). Don't mention Ward Program. Record whether it is named, what is
+recommended first, and which pages are cited. Use the same wording every month. Keep the results in
+`docs/ai-answer-test.local` (ignored by Git), not here: this repo is public.
 
 ## Snapshots
 

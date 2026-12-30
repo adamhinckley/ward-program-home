@@ -9,19 +9,29 @@ import { pages } from '../pages/meta.js';
 /** @type {ArticleItem[]} */
 export const articles = [
   {
+    page: pages.printable,
+    title: 'How to print your sacrament meeting program',
+    summary: 'A two-minute video, then each step with a picture: make it fit on one folded sheet, print it, and fold it. Plus a free blank Word template.'
+  },
+  {
+    page: pages.qrCode,
+    title: 'A ward bulletin QR code you print once',
+    summary: 'What to check before you print, where to put the sign, how big to make it, and how to test it.'
+  },
+  {
     page: pages.tour,
     title: 'A tour of Ward Program',
     summary: 'Every screen, with a screenshot: building the program, sharing it, announcements, contacts, Ward Admin, and what members see.'
   },
   {
     page: pages.programTemplates,
-    title: 'Ward program templates',
-    summary: 'Ways to arrange your program, with screenshots: templates, lines between the parts, and photos.'
+    title: 'Sacrament meeting program templates',
+    summary: 'Six templates built into the editor: what each looks like, how to switch without retyping, and how to add lines and photos.'
   },
   {
     page: pages.phoneEditor,
     title: 'Edit your ward program on your phone',
-    summary: 'The editor\'s new phone layout: fill in names and hymns, move blocks, preview, and save.'
+    summary: 'Fill in names and hymns, move blocks, preview, and save, all from your phone.'
   },
   {
     page: pages.wardBulletin,
@@ -31,7 +41,7 @@ export const articles = [
   {
     page: pages.programRedesign,
     title: 'The redesigned ward program',
-    summary: 'Bottom tabs, an agenda split into cards, the new Program Header, Divider, Leaders, Speaker, and Prayer blocks, and a title on the image.'
+    summary: 'What members see: tabs along the bottom, the agenda in cards, and your ward name on the photo.'
   },
   {
     page: pages.guide,

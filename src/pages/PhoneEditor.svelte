@@ -2,6 +2,7 @@
   import PageHeader from '../lib/PageHeader.svelte';
   import CtaBand from '../lib/CtaBand.svelte';
   import Figure from '../lib/Figure.svelte';
+  import RelatedLinks from '../lib/RelatedLinks.svelte';
   import Seo from '../lib/Seo.svelte';
   import { article, crumbsFor, organization, webPage, website } from '../lib/schema.js';
   import { shots } from '../content/phoneEditor.js';
@@ -51,4 +52,6 @@
   <p>On a computer or most tablets, the editor hasn't changed.</p>
 </article>
 
-<CtaBand location="phone_editor_cta" />
+<RelatedLinks path={meta.path} />
+
+<CtaBand location="phone_editor_cta" heading="Try it on your phone" body="Open the editor on your phone and tap +. You don't need an account." />

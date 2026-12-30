@@ -3,7 +3,8 @@
 **[Ward Program](https://www.wardprogram.com)** is a web app for making your ward's weekly
 sacrament meeting program (or ward bulletin) in a few minutes, for wards and branches of The Church
 of Jesus Christ of Latter-day Saints (LDS). Members open a program made for their phones by scanning
-a QR code in the chapel. They don't download an app or log in.
+a QR code in the chapel. The ward prints the code once and it always opens the current program.
+Members don't download an app or log in.
 
 This repository is the source code of the marketing site, **[www.wardprogram.com](https://www.wardprogram.com)**.
 The app itself is at [app.wardprogram.com](https://app.wardprogram.com) and lives in a separate,
@@ -29,7 +30,7 @@ A ward clerk, executive secretary, or member of the bishopric fills in the progr
 Members scan a QR code in the chapel or tap a private link to read it on any iPhone or Android phone.
 
 - **Easy to make each week.** Fill in names and hymns, drag blocks into order, and save. Members
-  see changes as soon as you save. Setup takes about 3 to 5 minutes.
+  see changes the next time they open the program.
 - **Looks good on a phone.** Start from one of six
   [program templates](https://www.wardprogram.com/ward-program-templates) and change anything. Add
   photos and divider lines. Light and dark mode both work.
@@ -59,19 +60,24 @@ subscription covers the whole ward and every editor. Members never pay.
   the usual order of the meeting, what to put in the program, and how to share it.
 - [How to make a digital ward bulletin](https://www.wardprogram.com/digital-ward-bulletin):
   moving your bulletin to phones with a QR code, and keeping it private.
-- [Ward program templates](https://www.wardprogram.com/ward-program-templates): templates, divider
-  lines and photos, with screenshots.
+- [Ward bulletin QR code](https://www.wardprogram.com/ward-bulletin-qr-code): one code you print
+  once, where to put the sign, and how to test it.
+- [How to print your sacrament meeting program](https://www.wardprogram.com/printable-sacrament-meeting-program):
+  a short video and steps for printing the same program on one folded sheet, and a free blank Word
+  template.
+- [Sacrament meeting program templates](https://www.wardprogram.com/ward-program-templates): the six
+  templates in the editor, with screenshots, plus divider lines and photos.
 - [The redesigned ward program](https://www.wardprogram.com/redesigned-ward-program): what members
   see, and how to set it up.
 - [Edit your ward program on your phone](https://www.wardprogram.com/edit-ward-program-on-phone).
-- [WardBullet and Ward Bulletin App alternatives](https://www.wardprogram.com/ward-bulletin-alternatives):
-  Ward Program compared with WardBullet, Ward Bulletin App, Canva and Google Docs.
+- [LDS ward bulletin apps compared](https://www.wardprogram.com/ward-bulletin-alternatives): Ward
+  Program, Ward Agenda, WardBullet and eight other options, including the free ones, with sources.
+- [What's new in Ward Program](https://www.wardprogram.com/whats-new).
 
 ## Get started
 
 Make your ward's first digital sacrament meeting program at
-**[www.wardprogram.com](https://www.wardprogram.com)**. It takes about 5 minutes, and the first
-30 days are free.
+**[www.wardprogram.com](https://www.wardprogram.com)**. The first 30 days are free.
 
 ---
 
@@ -126,11 +132,12 @@ in the app, change them here too.
 
 - **Prerendered HTML.** `scripts/prerender.mjs` renders every route with `svelte/server`. The build
   fails if a page doesn't have exactly one `<title>` and one `<h1>`, if an indexable page is missing
-  its canonical URL or `og:url`, or if it has a `noindex` tag.
+  its canonical URL or `og:url`, or if it has a `noindex` tag. It also fails if two pages share a title
+  or description, or if the sitemap has an off-site or `/ward/` URL.
 - **Canonical URLs** on `https://www.wardprogram.com/…`. `wardprogram.com` redirects to `www`
   (`vercel.json`).
 - **Structured data (JSON-LD)** in `src/lib/schema.js`: `Organization`, `WebSite`,
-  `WebApplication` with an `Offer`, `FAQPage`, `Article` and `BreadcrumbList`.
+  `SoftwareApplication` / `WebApplication` with an `Offer`, `FAQPage`, `Article` and `BreadcrumbList`.
 - **`sitemap.xml`** with a `<lastmod>` from each page's `updated` date in `meta.js`.
 - **[`llms.txt`](https://www.wardprogram.com/llms.txt)** so AI assistants can read a plain-text
   summary of the product and every page.

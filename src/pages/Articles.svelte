@@ -18,12 +18,12 @@
 />
 
 <PageHeader
-  title="Articles"
-  intro="Guides for putting together your ward's program, and what's new in Ward Program."
+  title="Guides"
+  intro="Help with putting together your ward's program, and with getting the most out of Ward Program."
   crumb={meta.crumb}
 />
 
-<section aria-label="All articles" class="px-4 py-12 md:px-8 md:py-16">
+<section aria-label="All guides" class="px-4 py-12 md:px-8 md:py-16">
   <ul class="mx-auto m-0 grid max-w-3xl list-none grid-cols-1 gap-6 p-0">
     {#each articles as item (item.page.path)}
       <li><ArticleCard article={item} /></li>

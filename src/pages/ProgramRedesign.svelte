@@ -3,6 +3,7 @@
   import CtaBand from '../lib/CtaBand.svelte';
   import Faq from '../lib/Faq.svelte';
   import Figure from '../lib/Figure.svelte';
+  import RelatedLinks from '../lib/RelatedLinks.svelte';
   import Seo from '../lib/Seo.svelte';
   import { article, crumbsFor, organization, webPage, website } from '../lib/schema.js';
   import { programRedesignFaq, shots } from '../content/programRedesign.js';
@@ -102,5 +103,7 @@
   <h2 id="redesign-faq-heading" class="mt-0 mb-6 text-2xl font-bold tracking-tight text-ink md:text-3xl">Frequently asked questions</h2>
   <Faq items={programRedesignFaq} />
 </section>
+
+<RelatedLinks path={meta.path} />
 
 <CtaBand location="redesign_cta" />

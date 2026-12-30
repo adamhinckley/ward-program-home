@@ -3,7 +3,7 @@
 // same content modules the pages use, so they can't drift apart.
 //
 // Usage (see package.json): vite build && vite build --ssr src/entry-server.js --outDir .ssr && node scripts/prerender.mjs
-import { readFile, writeFile, rm } from 'node:fs/promises';
+import { access, readFile, writeFile, rm } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
@@ -15,7 +15,7 @@ const server = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).
 const { routes, indexablePages, comparisonRows } = server;
 const { homeFaq, pricingFaq, guideFaq, answerToMarkdown, meetingOrder, HANDBOOK_URL } = server;
 const { SITE_URL, BRAND, CREATOR, SUMMARY, KEY_FACTS, LINKS, TAGLINE, PRIVACY_POINTS } = server;
-const { videoFiles } = server;
+const { videoFiles, COMPARISON_CHECKED } = server;
 
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 for (const marker of ['<!--app-head-->', '<!--app-html-->']) {
@@ -34,6 +34,7 @@ function check(file, html, { indexable, expectedUrl }) {
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) problems.push('expected exactly one <h1>');
   if (html.includes('<!--app-')) problems.push('placeholder left in output');
   if (indexable) {
+    if ((html.match(/<link rel="canonical"/g) ?? []).length !== 1) problems.push('expected exactly one canonical');
     if (!html.includes(`<link rel="canonical" href="${expectedUrl}"`)) {
       problems.push(`missing canonical for ${expectedUrl}`);
     }
@@ -107,6 +108,15 @@ function check(file, html, { indexable, expectedUrl }) {
   }
 }
 
+// Two pages with the same title or description compete with each other in search.
+for (const field of ['title', 'description']) {
+  const seen = new Map();
+  for (const page of indexablePages) {
+    if (seen.has(page[field])) throw new Error(`${page.path} and ${seen.get(page[field])} have the same ${field}`);
+    seen.set(page[field], page.path);
+  }
+}
+
 for (const route of routes) {
   const indexable = indexablePages.includes(route.meta);
   if (!indexable && route.meta.path !== '/404') {
@@ -117,6 +127,19 @@ for (const route of routes) {
   check(route.file, html, { indexable, expectedUrl: absolute(route.meta.path) });
   await writeFile(path.join(dist, route.file), html);
   console.log(`prerendered ${route.meta.path} -> dist/${route.file}`);
+}
+
+// ── Videos: a page must not ship with a video that isn't there ──
+for (const page of indexablePages) {
+  for (const video of page.videos ?? []) {
+    const { mp4, poster } = videoFiles(video);
+    for (const file of [mp4, poster]) {
+      if (file.startsWith('http')) continue;
+      await access(path.join(dist, file)).catch(() => {
+        throw new Error(`${page.path}: ${file} is missing. If the video is kept outside this repo, set its mp4Url in src/content/videos.js`);
+      });
+    }
+  }
 }
 
 // ── sitemap.xml ──
@@ -145,6 +168,9 @@ const sitemap = [
   '</urlset>',
   ''
 ].join('\n');
+// Ward programs live on the app's domain and must never be listed here.
+const offSite = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]).filter((url) => !url.startsWith(`${SITE_URL}/`) || url.includes('/ward/'));
+if (offSite.length) throw new Error(`sitemap.xml lists pages that aren't marketing pages: ${offSite.join(', ')}`);
 await writeFile(path.join(dist, 'sitemap.xml'), sitemap);
 console.log('wrote dist/sitemap.xml');
 
@@ -169,11 +195,11 @@ const llms = [
   `- [Program demo](${LINKS.programDemo}): what members see on their phones.`,
   `- [Editor demo](${LINKS.editorDemo}): the editor ward leaders use.`,
   '',
-  '## How it compares',
+  `## How it compares (checked ${COMPARISON_CHECKED})`,
   '',
   ...comparisonRows.map(
     (row) =>
-      `- ${row.name}: ${yesNo(row.isPrivate, 'not publicly listed', 'publicly searchable')}; QR code: ${yesNo(row.hasQr, 'yes', 'no')}; app download: ${yesNo(row.noApp, 'not needed', 'required')}; cost: ${row.cost.replace(/\.$/, '')}. ${row.notes}`
+      `- ${row.name}: cost: ${row.cost}; run by: ${row.runBy}; QR code: ${yesNo(row.hasQr, 'yes', 'no', 'not mentioned')}; app to read it: ${yesNo(row.noApp, 'not needed', 'required')}; prints paper programs: ${yesNo(row.prints, 'yes', 'no', 'not mentioned')}; public ward search: ${row.wardSearch}. Best for: ${row.bestFor}.`
   ),
   '',
   '## Privacy',

@@ -12,13 +12,15 @@
  *   width: number,
  *   height: number,
  *   seconds: number,
- *   uploadDate: string
+ *   uploadDate: string,
+ *   mp4Url?: string,
+ *   youtubeId?: string
  * }} Video
  */
 
-/** @param {Video} video */
+/** @param {Video} video `mp4Url` is the full address of an mp4 kept outside this repo. */
 export const videoFiles = (video) => ({
-  mp4: `/videos/${video.base}.mp4`,
+  mp4: video.mp4Url || `/videos/${video.base}.mp4`,
   webm: `/videos/${video.base}.webm`,
   poster: `/videos/${video.base}.webp`
 });
@@ -81,4 +83,27 @@ export const specialSundayVideo = {
   height: 1298,
   seconds: 34,
   uploadDate: '2026-12-17'
+};
+
+/**
+ * The narrated print tutorial. It's on YouTube too, but the page plays our own copy: YouTube's
+ * player puts a dark gradient, title and buttons over the video, and loads Google's scripts.
+ * mp4 only. Captions are part of the picture.
+ * The mp4 is too big for Git, so it's in Cloudflare R2 and `mp4Url` is its public address.
+ * Without `mp4Url` the page uses the ignored local file, and a build without that file fails.
+ * @type {Video}
+ */
+export const printVideo = {
+  id: 'print',
+  name: 'How to print a ward bulletin that fits on one sheet of paper',
+  description:
+    'How to print a folded sacrament meeting program (ward bulletin) from the same program members open on their phones: leave off pictures, shorten announcements for paper only, add the QR code, print two-sided, and fold.',
+  label: 'How to print a ward bulletin that fits on one sheet of paper',
+  base: 'print-tutorial-v1',
+  mp4Url: 'https://media.wardprogram.com/print-tutorial-v1.mp4',
+  width: 1920,
+  height: 1080,
+  seconds: 129,
+  uploadDate: '2026-12-29',
+  youtubeId: 'VJEf8tjmixw'
 };

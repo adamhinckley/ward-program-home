@@ -1,4 +1,4 @@
-import { CREATOR, LINKS, OWNER, PRICE } from './site.js';
+import { CREATOR, LEGAL, OWNER, PRICE } from './site.js';
 
 /** @typedef {{ type: 'text', value: string }} TextFragment */
 /** @typedef {{ type: 'strong', value: string }} StrongFragment */
@@ -51,53 +51,43 @@ export const homeFaq = [
     answer: [
       [
         text(
-          'Ward Program is a web app for making the weekly digital sacrament meeting program (sometimes called a ward bulletin) for wards and branches of The Church of Jesus Christ of Latter-day Saints (LDS). A bishopric member, ward clerk, or executive secretary fills it in on a computer or phone in a few minutes, starting from a template, and members open a program made for their phones by scanning a QR code or tapping a private link. None of your congregation data is ever listed publicly.'
+          'A web app for making your ward bulletin, also called the sacrament meeting program, for wards and branches of The Church of Jesus Christ of Latter-day Saints (LDS). A bishopric member, clerk, or executive secretary fills it in on a computer or phone. Members open it on their phones by scanning a QR code or tapping a private link, and the same program prints as a folded paper copy.'
         )
       ]
     ],
     open: true
   },
   {
-    question: 'How long does it take to make a program?',
+    question: 'Does the QR code change every week?',
     answer: [
       [
         text(
-          'A few minutes. Start from a template, drag in the blocks your meeting needs, and type the names. Pick each hymn by number or title, and its link comes with it. Press Save and members see the program right away. You can do it all on a computer or on your phone. '
+          'No. Your ward has one QR code and one link, and they stay the same. Print the code once and it always opens the current program. Save a change, and members see it the next time they open the program. '
         ),
-        link(LINKS.editorDemo, 'Try the editor demo'),
-        text(' to see for yourself, with no account.')
-      ]
-    ]
-  },
-  {
-    question: 'What does the program look like for members?',
-    answer: [
-      [
-        text(
-          "A program made for their phones: your ward's photo and name at the top, then the meeting in cards or with lines between the parts, and tabs for the agenda, announcements and contacts. Choose from six templates and change anything in them. Hymn numbers link to the hymn, and members can switch to dark mode. "
-        ),
-        link('/ward-program-templates', 'See every template'),
+        link('/ward-bulletin-qr-code', 'More about the ward bulletin QR code'),
         text('.')
       ]
     ]
   },
   {
-    question: 'Can I change a template, or make a Primary program or Christmas program?',
+    question: 'Do members need an app or a login?',
     answer: [
       [
         text(
-          'Yes. A template only sets the starting look: cards, lines between the parts, and the photo. Everything in the program stays editable: add or remove blocks, rename any label, add headings, and drag blocks into a new order. Your names, hymns and headings stay when you switch templates. For a Primary program, Christmas program or any Sunday that does not follow the usual agenda, build the meeting the way it will happen, with narrations, songs with who is performing, directions for the congregation, and headings between the parts.'
+          "No. The program opens in the browser on any iPhone or Android phone. Members can add it to their home screen so it opens in one tap. Ward Program isn't in the App Store or Google Play, and it isn't connected to app-store apps with similar names."
         )
       ]
     ]
   },
   {
-    question: 'How do members view the program on their phones?',
+    question: "Who can see our ward's program?",
     answer: [
       [
         text(
-          "Members scan the QR code posted in your chapel or foyer, or tap the private link you share with your ward. The digital program opens immediately in their phone's browser with no login or download required."
-        )
+          "Anyone who has the link or scans the QR code, like a paper program in the chapel. There is no public list or search of wards, each link is long and random, and program pages tell search engines not to index them. Programs don't have a password, so leave out anything you wouldn't print. "
+        ),
+        link('/private-ward-program', 'Read how privacy works'),
+        text('.')
       ]
     ]
   },
@@ -106,90 +96,78 @@ export const homeFaq = [
     answer: [
       [
         text(
-          `Ward Program costs ${PRICE.display} per ${PRICE.period} per ward, after a ${PRICE.trialDays}-day free trial with no credit card required. Members never pay: they view the program for free with no login. The subscription includes unlimited program editing, QR code generation, private sharing, and any number of editors. There are no hidden fees, no per-member charges, and no upsells. `
+          `${PRICE.display} a ${PRICE.period} for the whole ward, after a ${PRICE.trialDays}-day free trial with no credit card. Every editor is included, and members never pay. `
         ),
-        link('/pricing', 'See pricing details'),
+        link('/pricing', 'See pricing'),
         text('.')
       ]
     ]
   },
   {
-    question: "Why isn't Ward Program free?",
+    question: 'Can we print paper programs too?',
     answer: [
       [
         text(
-          `Each ward's ${PRICE.display} a ${PRICE.period} pays for the servers, storage, and email that keep Ward Program running, and for the work that keeps making it better, like new templates and the phone editor. It also means no ads, no selling your data, and no public listings. It answers to your ward, not to advertisers.`
-        )
-      ]
-    ]
-  },
-  {
-    question: 'Can I sponsor Ward Program for my ward?',
-    answer: [
-      [
-        text(
-          `Yes. Many wards do exactly that. One subscription at ${PRICE.display} per ${PRICE.period} covers the whole ward, and members view the program for free with no login. Once you create the account, you can invite others to help edit, and only one paid subscription is needed.`
-        )
-      ]
-    ]
-  },
-  {
-    question: 'Is there a Ward Program app for iPhone or Android?',
-    answer: [
-      [
-        text(
-          "Ward Program is a web app that works right in the browser on any iPhone or Android phone, with nothing to download from the App Store or Google Play. Members can add it to their home screen so it opens in one tap each Sunday. Ward Program is made by Pull Clear Software and is not connected to App Store apps with similar names."
-        )
-      ]
-    ]
-  },
-  {
-    question: "Is my ward's information private and secure with Ward Program?",
-    answer: [
-      [
-        text(
-          "Yes. Ward Program does not publish your ward's data in a public directory. Each program lives at an unguessable link that you share through your QR code, and every program page tells search engines not to index it. Traffic is encrypted in transit over HTTPS. "
+          'Yes. The program you made for phones also prints on one landscape sheet, both sides, folded in half. The picture, ward name, and date go on the front, the agenda and announcements inside, and contacts on the back with the QR code. You see it before you print, can leave things off, and can download a PDF. '
         ),
-        link('/private-ward-program', 'Read how privacy works'),
+        link('/printable-sacrament-meeting-program', 'See the printable program'),
         text('.')
       ]
     ]
   },
   {
-    question: 'How is Ward Program different from WardBullet or other ward bulletin apps?',
+    question: 'What happens when the trial or subscription ends?',
     answer: [
       [
-        text('The key difference is '),
-        strong('privacy-first design'),
         text(
-          '. WardBullet and Ward Bulletin App both offer a public search where anyone can look up a ward and open its program. Ward Program has no public directory: your program is reached only through your private link and QR code. Like them, it opens in any mobile browser with nothing to download and offers a QR code. Unlike them, it is a paid service rather than a free one. '
+          `The program goes offline, and anyone who scans the code sees a message that it isn't available right now. Your ward's program is kept for ${LEGAL.inactiveRetentionMonths} months. Subscribe in that time and the same program, link, and QR code work again. If you cancel a paid subscription, the program stays online until the end of the month you paid for.`
+        )
+      ]
+    ]
+  },
+  {
+    question: 'Can I make a Primary program or Christmas program?',
+    answer: [
+      [
+        text(
+          'Yes. Nothing is locked: add or remove blocks, rename any label, add headings, and drag things into order. Build the meeting the way it will happen, with narrations, songs with who is performing, and directions for the congregation.'
+        )
+      ]
+    ]
+  },
+  {
+    question: 'How is Ward Program different from Ward Agenda, WardBullet, and other ward bulletin apps?',
+    answer: [
+      [
+        text(
+          `Ward Program does one thing: a program that's easy to make and good to look at, on phones and on paper, with no public list of wards. It costs ${PRICE.display} a ${PRICE.period}, which goes toward keeping it online and improving it. Many others are free. Ward Agenda also helps run the bishopric's week, and WardBullet has a public search for wards. `
         ),
-        link('/ward-bulletin-alternatives', 'See the full comparison'),
+        link('/ward-bulletin-alternatives', 'Compare ward bulletin apps'),
         text('.')
       ]
     ]
   },
   {
-    question: 'How do I get started with Ward Program?',
+    question: `Where does the ${PRICE.display} go?`,
     answer: [
       [
-        text('Getting started usually takes 3 to 5 minutes. Visit the '),
-        link(LINKS.signUp, 'sign-up page'),
-        text(' to create your account, then use the editor to build your first sacrament meeting program. You can also '),
-        link(LINKS.editorDemo, 'try the editor demo'),
-        text(' to see how it works before signing up.')
+        text(
+          "To the servers, storage, and email that keep your program online, and to the work of looking after Ward Program and improving it. Free tools have those costs too, and often one person covers them. We charge a little so Ward Program can last. There are no ads, and we don't sell your data. "
+        ),
+        link('/whats-new', "See what's new"),
+        text('.')
       ]
     ]
   },
   {
-    question: 'Who makes Ward Program?',
+    question: 'Who makes Ward Program? Is it an official Church product?',
     answer: [
       [
         text('Ward Program is made by '),
         link(CREATOR.url, CREATOR.name),
         text(', owned and run by '),
         link(OWNER.url, OWNER.name),
-        text('. It is not an official product of The Church of Jesus Christ of Latter-day Saints.')
+        text('. It is independent, and not an official product of The Church of Jesus Christ of Latter-day Saints.')
       ]
     ]
   }
@@ -206,8 +184,8 @@ export const pricingFaq = [
     answer: [[text("No. Members and visitors never pay. They scan the QR code or open the link in their phone's browser, with no download, account, or login. The ward's subscription is what keeps the program online.")]]
   },
   {
-    question: 'What happens if the subscription lapses?',
-    answer: [[text("The program page shows a message that it's currently unavailable, and members are asked to contact their ward. Your program and settings are kept, and it comes back as soon as billing is restored.")]]
+    question: 'What happens if the subscription ends?',
+    answer: [[text(`Members who scan the code see a message that the program isn't available right now. Your ward's program is kept for ${LEGAL.inactiveRetentionMonths} months, and it comes back at the same link and QR code as soon as the ward subscribes again.`)]]
   },
   {
     question: 'Is the Ward Program price per editor or per ward?',
@@ -215,10 +193,10 @@ export const pricingFaq = [
   },
   {
     question: 'Who usually pays for Ward Program?',
-    answer: [[text('Often a single member sponsors it for the ward, or a member of the bishopric or ward council covers it. The person who signs up manages billing and can invite the ward clerk, executive secretary, or others to edit.')]]
+    answer: [[text("That's up to your ward. One member can sponsor it, or a member of the bishopric or ward council can cover it. The person who signs up manages billing and can invite the ward clerk, executive secretary, or others to edit.")]]
   },
   {
-    question: 'How do I start using Ward Program?',
-    answer: [[text('Create an account on the '), link(LINKS.signUp, 'sign-up page'), text('. Setup usually takes 3 to 5 minutes. You can also '), link(LINKS.editorDemo, 'try the editor demo'), text(' first.')]]
+    question: 'Is printing extra?',
+    answer: [[text("No. Printing paper programs and downloading a PDF are part of the trial and the subscription. "), link('/printable-sacrament-meeting-program', 'See the printed program'), text('.')]]
   }
 ];

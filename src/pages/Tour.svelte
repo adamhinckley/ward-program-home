@@ -3,6 +3,7 @@
   import CtaBand from '../lib/CtaBand.svelte';
   import Figure from '../lib/Figure.svelte';
   import OutlineButton from '../lib/OutlineButton.svelte';
+  import RelatedLinks from '../lib/RelatedLinks.svelte';
   import Seo from '../lib/Seo.svelte';
   import { article, crumbsFor, organization, videoObject, webPage, website } from '../lib/schema.js';
   import { editorDesktopVideo as video, videoFiles } from '../content/videos.js';
@@ -92,7 +93,7 @@
   <Figure {...shots.bulletin} />
 
   <h3>Templates</h3>
-  <p><strong>Templates</strong> arranges the whole program for you. Your names, hymns, and headings stay. See <a href="/ward-program-templates">ward program templates</a>.</p>
+  <p><strong>Templates</strong> arranges the whole program for you. Your names, hymns, and headings stay. See <a href="/ward-program-templates">sacrament meeting program templates</a>.</p>
   <Figure {...shots.templates} />
 
   <h3>Preview</h3>
@@ -145,4 +146,6 @@
   <p>Try it on your phone: open the <a href={LINKS.programDemo} data-cta="view_program_demo" data-cta-location="tour_bottom">program demo</a>.</p>
 </article>
 
-<CtaBand location="tour_cta" />
+<RelatedLinks path={meta.path} />
+
+<CtaBand location="tour_cta" heading="Now try it yourself" body="Open the editor and move something. You don't need an account, and you can't break anything." />

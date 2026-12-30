@@ -1,6 +1,5 @@
 <script>
   import OutlineButton from '../lib/OutlineButton.svelte';
-  import FeatureCard from '../lib/FeatureCard.svelte';
   import ArticleCard from '../lib/ArticleCard.svelte';
   import ComparisonTable from '../lib/ComparisonTable.svelte';
   import Faq from '../lib/Faq.svelte';
@@ -9,9 +8,11 @@
   import { organization, webApplication, webPage, website } from '../lib/schema.js';
   import { homeFaq } from '../content/faq.js';
   import { articles } from '../content/articles.js';
+  import { HOME_ROWS } from '../content/comparison.js';
   import { LINKS, PRICE } from '../content/site.js';
   import ShowcasePhone from '../lib/ShowcasePhone.svelte';
   import VideoPhone from '../lib/VideoPhone.svelte';
+  import PaperProgram from '../lib/PaperProgram.svelte';
   import { editorDesktopVideo, editorPhoneVideo, programPhoneVideo, specialSundayVideo, videoFiles } from '../content/videos.js';
   import { shots } from '../content/tour.js';
 
@@ -19,7 +20,7 @@
   let { meta, video = false } = $props();
 
 
-  const h1 = 'Sacrament meeting programs that are easy to make and beautiful on every phone';
+  const h1 = "A beautiful ward bulletin that's easy to make";
 
   const program = {
     src: '/images/tour/program-agenda.webp',
@@ -30,10 +31,9 @@
 
 
   const specialSundays = [
-    'Add only the blocks you need, in any order, and drag them to rearrange.',
     'Rename any label: "Narration · Luke 2:1–7" instead of "Speaker".',
-    'Add headings like "Christmas Program", in a card or on their own between cards.',
-    'Show each musical number with who is performing and directions for the congregation.',
+    'Add headings like "Christmas Program" between the parts.',
+    'Show who performs each musical number, and when the congregation joins in.',
     'Leave out the talks, or anything else that isn\'t happening that week.'
   ];
 
@@ -43,25 +43,13 @@
     { id: 'fine-lines', label: 'Fine lines', height: 2488 },
     { id: 'classic', label: 'Classic', height: 2384 },
     { id: 'elegant', label: 'Elegant', height: 2468 },
-    { id: 'elegant-dark', label: 'Elegant (dark mode)', height: 2468, dark: true },
     { id: 'cover-photo', label: 'Cover photo', height: 2490 }
   ];
 
   const steps = [
-    { n: 1, title: 'Fill in names and hymns', body: 'Drag in the blocks your meeting needs, then type the names and hymn numbers. From a computer or your phone.', shot: shots.bulletin, closeUp: { src: '/images/tour/fill-in.webp', width: 720, height: 1560, alt: 'The editor on a phone: Fill in, with boxes for the image, ward name, date, and each leader and name.', fit: 'top' } },
-    { n: 2, title: 'Pick a template', body: 'Choose a starting look, then change anything: add or remove blocks, rename labels, and drag them into a new order. Your names and hymns stay when you switch.', shot: shots.templates, closeUp: { src: '/images/program-templates/templates-dialog.webp', width: 1536, height: 1688, alt: 'The Templates dialog: Simple, Sections, Fine lines, Classic, Elegant, and Cover photo, each with a sketch and one line about it.', fit: 'whole' } },
-    { n: 3, title: 'Print one QR code', body: 'Put it up in the chapel once. Each Sunday members scan it and the current program opens. No download.', shot: shots.share, closeUp: { src: shots.share.src, width: 1600, height: 1000, alt: shots.share.alt, fit: 'share' } }
-  ];
-
-  const programFeatures = [
-    'Your ward name, the date, and an optional image',
-    'Callings paired with names: presiding, conducting, prayers, speakers, and more',
-    'Hymns with numbers, titles, and links, plus musical numbers with performers',
-    'Ward announcements',
-    'Ward contacts for the bishopric, clerks, and organization leaders',
-    'Fast and testimony meetings, baby blessings, ward business, or anything else your meeting needs',
-    'Drag-and-drop sections you can add and rearrange each week',
-    'Invite other ward leaders to help edit'
+    { n: 1, title: 'Type the names and hymns', body: 'Your ward starts with a sample program. Type over it, on a computer or your phone.', shot: shots.bulletin, closeUp: { src: '/images/tour/fill-in.webp', width: 720, height: 1560, alt: 'The editor on a phone: Fill in, with boxes for the image, ward name, date, and each leader and name.', fit: 'top' } },
+    { n: 2, title: 'Pick a template', body: 'Choose a look, then change anything. Your names and hymns stay when you switch.', shot: shots.templates, closeUp: { src: '/images/program-templates/templates-dialog.webp', width: 1536, height: 1688, alt: 'The Templates dialog: Simple, Sections, Fine lines, Classic, Elegant, and Cover photo, each with a sketch and one line about it.', fit: 'whole' } },
+    { n: 3, title: 'Share it', body: "Put your QR code by the chapel doors. You print it once, and every Sunday it opens that week's program. Print paper copies for anyone who wants one.", shot: shots.share, closeUp: { src: shots.share.src, width: 1600, height: 1000, alt: shots.share.alt, fit: 'share' } }
   ];
 </script>
 
@@ -77,14 +65,14 @@
 <!-- ── Hero (video): text on top, then the editor and the program side by side ── -->
 <section class="px-4 pb-16 pt-12 md:px-8 md:pt-16 lg:pb-24 lg:pt-20">
   <div class="mx-auto max-w-3xl text-center">
-    <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-brass-ink">Ready in minutes. Made for phones.</p>
-    <h1 class="mb-6 text-4xl font-bold leading-tight tracking-tight text-ink md:text-5xl">{h1}</h1>
-    <p class="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted">Fill in names and hymns, pick a template, and press Save. Members scan a QR code and the ward bulletin opens on their phone, with nothing to download. Built for wards and branches of The Church of Jesus Christ of Latter-day Saints.</p>
+    <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-brass-ink">For whoever makes the program each week</p>
+    <h1 class="mb-6 text-balance text-4xl font-bold leading-tight tracking-tight text-ink md:text-5xl">{h1}</h1>
+    <p class="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted">Type this Sunday's names and hymns once. Members scan a QR code in the chapel and the sacrament meeting program opens on their phones, with no app and no login. Anyone who wants paper gets the same program, printed and folded.</p>
     <div class="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4">
-      <OutlineButton href={LINKS.signUp} text="Start Free Trial" variant="primary" size="lg" cta="start_free_trial" ctaLocation="hero" />
-      <OutlineButton href={LINKS.editorDemo} text="Try the Editor Demo" variant="outline" size="lg" cta="try_editor_demo" ctaLocation="hero" />
+      <OutlineButton href={LINKS.signUp} text="Start free for {PRICE.trialDays} days" variant="primary" size="lg" cta="start_free_trial" ctaLocation="hero" />
+      <OutlineButton href={LINKS.editorDemo} text="Try the editor" variant="outline" size="lg" cta="try_editor_demo" ctaLocation="hero" />
     </div>
-    <p class="mt-4 text-sm font-medium text-link">No credit card required during the {PRICE.trialDays}-day free trial.</p>
+    {@render terms()}
   </div>
   <!-- Phones get only the member program: the editor is unreadable that small. -->
   <figure class="mx-auto mt-12 w-[240px] md:hidden">
@@ -128,14 +116,14 @@
 <section class="px-4 pb-16 pt-12 md:px-8 md:pt-16 lg:pb-24 lg:pt-20">
   <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
     <div class="text-center lg:text-left">
-      <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-brass-ink">Ready in minutes. Made for phones.</p>
-      <h1 class="mb-6 text-4xl font-bold leading-tight tracking-tight text-ink md:text-5xl">{h1}</h1>
-      <p class="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted lg:mx-0">Fill in names and hymns, pick a template, and press Save. Members scan a QR code and the ward bulletin opens on their phone, with nothing to download. Built for wards and branches of The Church of Jesus Christ of Latter-day Saints.</p>
+      <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-brass-ink">For whoever makes the program each week</p>
+      <h1 class="mb-6 text-balance text-4xl font-bold leading-tight tracking-tight text-ink md:text-5xl">{h1}</h1>
+      <p class="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted lg:mx-0">Type this Sunday's names and hymns once. Members scan a QR code in the chapel and the sacrament meeting program opens on their phones, with no app and no login. Anyone who wants paper gets the same program, printed and folded.</p>
       <div class="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4 lg:justify-start">
-        <OutlineButton href={LINKS.signUp} text="Start Free Trial" variant="primary" size="lg" cta="start_free_trial" ctaLocation="hero" />
-        <OutlineButton href={LINKS.editorDemo} text="Try the Editor Demo" variant="outline" size="lg" cta="try_editor_demo" ctaLocation="hero" />
+        <OutlineButton href={LINKS.signUp} text="Start free for {PRICE.trialDays} days" variant="primary" size="lg" cta="start_free_trial" ctaLocation="hero" />
+        <OutlineButton href={LINKS.editorDemo} text="Try the editor" variant="outline" size="lg" cta="try_editor_demo" ctaLocation="hero" />
       </div>
-      <p class="mt-4 text-sm font-medium text-link">No credit card required during the {PRICE.trialDays}-day free trial.</p>
+      {@render terms()}
     </div>
     <!-- Phones get only the member program: the editor shot is unreadable that small. -->
     <div class="mx-auto w-[240px] md:hidden">
@@ -160,10 +148,16 @@
 
 {/if}
 
+{#snippet terms()}
+  <p class="mt-4 mb-0 text-sm font-medium text-ink-soft">No credit card. Then <a href="/pricing" class="text-link underline underline-offset-2 hover:text-navy-strong">{PRICE.display} a {PRICE.period} for the whole ward</a>, every editor included.</p>
+  <p class="mt-1.5 mb-0 text-sm text-muted">No public list of wards. <a href="/private-ward-program" class="text-link underline underline-offset-2 hover:text-navy-strong">See how privacy works</a>.</p>
+  <p class="mt-1.5 mb-0 text-sm text-muted">For wards and branches of The Church of Jesus Christ of Latter-day Saints. Independent, not an official Church product.</p>
+{/snippet}
+
 <!-- ── Trust Strip ── -->
 <section aria-label="Highlights" class="border-y border-line bg-page px-4 py-5">
-  <ul class="mx-auto m-0 flex max-w-3xl list-none flex-wrap items-center justify-center gap-x-8 gap-y-3 p-0 text-sm font-medium text-muted">
-    {#each ['Ready in minutes', 'Fully editable templates', 'Edit from your phone', 'No app to download'] as item (item)}
+  <ul class="mx-auto m-0 flex max-w-5xl list-none flex-wrap items-center justify-center gap-x-8 gap-y-3 p-0 text-sm font-medium text-muted">
+    {#each ['Make it on your phone or computer', 'Six templates, all editable', 'Prints as a folded program', 'No ads'] as item (item)}
       <li class="flex items-center gap-2">
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-brass-ink"><path d="M20 6 9 17l-5-5"/></svg>
         {item}
@@ -177,9 +171,9 @@
 <section aria-labelledby="phone-editor-heading" class="bg-white px-4 py-16 md:py-20">
   <div class="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1fr_auto] md:gap-14">
     <div class="text-center md:text-left">
-      <h2 id="phone-editor-heading" class="mb-4 text-3xl font-bold text-navy md:text-4xl">Make the whole program from your phone</h2>
-      <p class="mx-auto mb-4 max-w-xl text-lg leading-relaxed text-muted md:mx-0">Tap + to add a speaker and type the name. Switch to Arrange and drag any block into a new place. The editor is made for phones, so you can finish the program in the hall after ward council.</p>
-      <p class="mx-auto max-w-xl text-lg leading-relaxed text-muted md:mx-0">Press Save and members see the new program right away. Preview shows exactly what they'll see.</p>
+      <h2 id="phone-editor-heading" class="mb-4 text-3xl font-bold text-navy md:text-4xl">Finish it in the hall after ward council</h2>
+      <p class="mx-auto mb-4 max-w-xl text-lg leading-relaxed text-muted md:mx-0">Tap + to add a speaker and type the name. Drag any block to move it. Preview shows what members will see, and Save puts it on their phones.</p>
+      <p class="mx-auto max-w-xl text-lg leading-relaxed text-muted md:mx-0">A speaker cancels at 8 a.m.? Change the name and press Save. Everyone who opens the program after that sees the new one.</p>
     </div>
     <div class="mx-auto w-[250px] md:w-[270px]">
       <VideoPhone video={editorPhoneVideo} />
@@ -195,21 +189,34 @@
     </div>
     <div>
       <h2 id="members-heading" class="mb-4 text-3xl font-bold text-navy md:text-4xl">What members open on Sunday</h2>
-      <p class="mb-4 max-w-xl text-lg leading-relaxed text-muted">Members scan the QR code in the chapel and this week's ward bulletin opens on their phone, with nothing to download. Hymn numbers link to the hymn, so nobody has to look it up.</p>
-      <p class="max-w-xl text-lg leading-relaxed text-muted">Announcements and ward contacts are a tap away, and anyone who likes dark mode can turn it on in Settings.</p>
+      <p class="mb-4 max-w-xl text-lg leading-relaxed text-muted">They scan the code by the chapel doors, and this week's program opens in the browser. Tap a hymn number and the hymn opens, including the new ones from <cite>Hymns—For Home and Church</cite>.</p>
+      <p class="max-w-xl text-lg leading-relaxed text-muted">Announcements and ward contacts each have a tab. Anyone who likes dark mode can turn it on in Settings.</p>
     </div>
   </div>
 </section>
 {/if}
 
+<!-- ── Paper ── -->
+<section id="paper" aria-labelledby="paper-heading" class="scroll-mt-20 bg-white px-4 py-16 md:px-8 md:py-20 lg:py-24">
+  <div class="mx-auto max-w-5xl">
+    <div class="mb-10 text-center md:mb-12">
+      <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-brass-ink">For members who still like paper</p>
+      <h2 id="paper-heading" class="mb-4 text-3xl font-bold tracking-tight text-ink md:text-4xl">The same program, folded on paper</h2>
+      <p class="mx-auto m-0 max-w-2xl text-lg leading-relaxed text-muted">Press Print and the program you already made comes out on one sheet, both sides, ready to fold. The agenda and announcements go inside, and contacts and your QR code go on the back. Leave off anything you like, or download a PDF.</p>
+    </div>
+    <PaperProgram />
+    <p class="mt-8 mb-0 text-center text-base"><a href="/printable-sacrament-meeting-program" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">Watch how to print your sacrament meeting program</a></p>
+  </div>
+</section>
+
 <!-- ── Pick a look ── -->
 <section id="looks" aria-labelledby="looks-heading" class="looks scroll-mt-20 px-4 py-16 md:px-8 md:py-20 lg:py-24">
   <div class="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
     <div class="order-1 text-center lg:text-right">
-      <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-brass-ink">Start from a template, change anything</p>
-      <h2 id="looks-heading" class="mb-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">Pick a look your ward will love</h2>
-      <p class="m-0 text-base text-muted md:text-lg">Six templates in light or dark: cards, lines between the parts, and your ward's photo. Switch any week. <a href="/ward-program-templates" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">See every template</a>.</p>
-      <p class="mb-0 mt-3 text-base text-muted md:text-lg">A template is only the starting look. Every part stays yours to change: add or remove blocks, rename any label, and drag them into any order.</p>
+      <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-brass-ink">Six templates</p>
+      <h2 id="looks-heading" class="mb-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">Pick a look. Change it any week.</h2>
+      <p class="m-0 text-base text-muted md:text-lg">See your own program in each one before you choose. When you switch, your names, hymns, and headings stay put.</p>
+      <p class="mb-0 mt-3 text-base text-muted md:text-lg"><a href="/ward-program-templates" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">See all six sacrament meeting program templates</a>.</p>
     </div>
     <div class="order-3 mx-auto w-[250px] lg:order-2">
       {#each looks as look, i (look.id)}
@@ -219,8 +226,7 @@
             alt="The program with the {look.label} template."
             width={780}
             height={look.height}
-            tabBar={look.dark ? '/images/program-templates/tab-bar-dark.webp' : '/images/program-templates/tab-bar-light.webp'}
-            dark={look.dark}
+            tabBar="/images/program-templates/tab-bar-light.webp"
             eager={i === 0}
           />
         </div>
@@ -246,7 +252,7 @@
     <div class="text-center md:text-left">
       <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-brass-ink">Primary program, Christmas, Easter</p>
       <h2 id="special-heading" class="mb-4 text-3xl font-bold tracking-tight text-ink md:text-4xl">Special Sundays fit, too</h2>
-      <p class="mx-auto mb-6 max-w-xl text-lg leading-relaxed text-muted md:mx-0">Some Sundays don't follow the usual agenda. Build the meeting the way it will really happen. Nothing in the program is locked.</p>
+      <p class="mx-auto mb-6 max-w-xl text-lg leading-relaxed text-muted md:mx-0">Nothing in the program is locked, so you can build the meeting the way it will really happen.</p>
       <ul class="mx-auto m-0 grid max-w-xl list-none gap-3 p-0 text-left text-ink-soft md:mx-0">
         {#each specialSundays as item (item)}
           <li class="flex items-start gap-3">
@@ -263,65 +269,14 @@
   </div>
 </section>
 
-<!-- ── Features ── -->
-<section id="features" aria-labelledby="features-heading" class="scroll-mt-20 bg-page px-4 py-16 md:px-8 md:py-20 lg:py-24">
-  <div class="mx-auto max-w-6xl">
-    <div class="mb-12 text-center">
-      <h2 id="features-heading" class="mb-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">Everything your ward needs</h2>
-      <p class="mx-auto max-w-2xl text-base text-muted md:text-lg">Everything a sacrament meeting program or ward bulletin needs, and nothing you have to learn.</p>
-    </div>
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
-      <FeatureCard
-        title="Easy to make"
-        body="Drag in blocks, fill in names and hymns, and see the result in Preview. Works on a computer or right from your phone."
-      >
-        {#snippet icon()}
-          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        {/snippet}
-      </FeatureCard>
-      <FeatureCard
-        title="Beautiful on every phone"
-        body="Cards, tabs, your ward's photo, and light or dark mode. Hymns link straight to the words and music."
-      >
-        {#snippet icon()}
-          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-        {/snippet}
-      </FeatureCard>
-      <FeatureCard
-        title="Share with one scan"
-        body="Print one QR code for the chapel. Members scan it and the program opens in their browser, on any iPhone or Android."
-      >
-        {#snippet icon()}
-          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="8" height="8" rx="1"/><rect x="14" y="2" width="8" height="8" rx="1"/><rect x="2" y="14" width="8" height="8" rx="1"/><path d="M14 14h2v2h-2z"/><path d="M20 14h2v2h-2z"/><path d="M14 20h2v2h-2z"/><path d="M20 20h2v2h-2z"/><path d="M17 17h2v2h-2z"/></svg>
-        {/snippet}
-      </FeatureCard>
-    </div>
-    <p class="mx-auto mt-8 max-w-3xl text-center text-base text-muted">
-      <svg aria-hidden="true" class="mr-1 inline-block align-[-2px] text-brass-ink" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      Private by default: there is no public directory of wards, and programs stay out of search engines. <a href="/private-ward-program" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">How privacy works</a>.
-    </p>
-    <div class="mx-auto mt-12 max-w-4xl rounded-xl border border-line bg-white p-6 md:p-8">
-      <h3 class="m-0 mb-4 text-lg font-semibold text-ink">What goes in your program</h3>
-      <ul class="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-3 p-0 text-ink-soft sm:grid-cols-2">
-        {#each programFeatures as feature (feature)}
-          <li class="flex items-start gap-3">
-            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-1 shrink-0 text-brass-ink"><path d="M20 6 9 17l-5-5"/></svg>
-            {feature}
-          </li>
-        {/each}
-      </ul>
-    </div>
-  </div>
-</section>
-
 <!-- ── Comparison Table ── -->
 <section id="compare" aria-labelledby="compare-heading" class="scroll-mt-20 px-4 py-16 md:px-8 md:py-20 lg:py-24">
   <div class="mx-auto max-w-5xl">
     <div class="mb-10 text-center">
-      <h2 id="compare-heading" class="mb-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">Compare your options</h2>
-      <p class="mx-auto max-w-2xl text-base text-muted md:text-lg">See how Ward Program compares on features, sharing, and cost. <a href="/ward-bulletin-alternatives" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">Read the full comparison</a>.</p>
+      <h2 id="compare-heading" class="mb-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">How it compares</h2>
+      <p class="mx-auto max-w-2xl text-base text-muted md:text-lg">Most of the others are free. Ward Program costs {PRICE.display} a {PRICE.period} because hosting it, looking after it, and improving it cost money. <a href="/ward-bulletin-alternatives" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">Compare eleven ward bulletin apps and tools</a>, with sources.</p>
     </div>
-    <ComparisonTable />
+    <ComparisonTable names={HOME_ROWS} />
   </div>
 </section>
 
@@ -330,8 +285,8 @@
 <section id="how-it-works" aria-labelledby="how-it-works-heading" class="scroll-mt-20 bg-page px-4 py-16 md:px-8 md:py-20 lg:py-24">
   <div class="mx-auto max-w-6xl">
     <div class="mb-12 text-center">
-      <h2 id="how-it-works-heading" class="mb-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">Your first program in a few minutes</h2>
-      <p class="mx-auto max-w-2xl text-base text-muted md:text-lg">Three steps, shown on the real screens.</p>
+      <h2 id="how-it-works-heading" class="mb-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">Your first program, in three steps</h2>
+      <p class="mx-auto max-w-2xl text-base text-muted md:text-lg">These are the real screens.</p>
     </div>
     <ol class="m-0 grid list-none grid-cols-1 gap-10 p-0 md:grid-cols-3 md:gap-8">
       {#each steps as step (step.n)}
@@ -357,7 +312,17 @@
         </li>
       {/each}
     </ol>
-    <p class="mt-10 text-center text-base text-muted"><a href="/ward-program-tour" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">Take the tour of every screen</a>, or read <a href="/how-to-make-a-sacrament-meeting-program" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">how to make a sacrament meeting program</a>.</p>
+    <p class="mt-10 text-center text-base text-muted"><a href="/ward-program-tour" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">Take the tour of every screen</a>.</p>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section id="faq" aria-labelledby="faq-heading" class="scroll-mt-20 px-4 py-16 md:px-8 md:py-20 lg:py-24">
+  <div class="mx-auto max-w-3xl">
+    <div class="mb-10 text-center">
+      <h2 id="faq-heading" class="mb-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">Questions</h2>
+    </div>
+    <Faq items={homeFaq} />
   </div>
 </section>
 
@@ -365,29 +330,16 @@
 <section id="articles" aria-labelledby="articles-heading" class="scroll-mt-20 px-4 py-16 md:px-8 md:py-20 lg:py-24">
   <div class="mx-auto max-w-4xl">
     <div class="mb-10 text-center">
-      <h2 id="articles-heading" class="mb-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">Articles</h2>
-      <p class="mx-auto max-w-2xl text-base text-muted md:text-lg">Guides for putting together your program, and what's new in Ward Program.</p>
+      <h2 id="articles-heading" class="mb-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">Guides</h2>
+      <p class="mx-auto max-w-2xl text-base text-muted md:text-lg">Help with the program itself, whatever you make it with.</p>
     </div>
     <ul class="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2">
       {#each articles.slice(0, 2) as item (item.page.path)}
         <li><ArticleCard article={item} headingLevel="h3" /></li>
       {/each}
     </ul>
-    <p class="mt-8 text-center text-base"><a href="/articles" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">See all articles</a></p>
+    <p class="mt-8 text-center text-base"><a href="/articles" class="font-medium text-link underline underline-offset-2 hover:text-navy-strong">See all guides</a></p>
   </div>
 </section>
 
 <CtaBand location="bottom_cta" />
-
-<!-- ── FAQ ── -->
-<section id="faq" aria-labelledby="faq-heading" class="scroll-mt-20 px-4 py-16 md:px-8 md:py-20 lg:py-24">
-  <div class="mx-auto max-w-3xl">
-    <div class="mb-10 text-center">
-      <h2 id="faq-heading" class="mb-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">Frequently asked questions</h2>
-      <p class="mx-auto max-w-xl text-base text-muted md:text-lg">Everything you need to know about Ward Program.</p>
-    </div>
-    <Faq items={homeFaq} />
-  </div>
-</section>
-
-

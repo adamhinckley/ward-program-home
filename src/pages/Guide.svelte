@@ -2,6 +2,7 @@
   import PageHeader from '../lib/PageHeader.svelte';
   import CtaBand from '../lib/CtaBand.svelte';
   import Faq from '../lib/Faq.svelte';
+  import RelatedLinks from '../lib/RelatedLinks.svelte';
   import Seo from '../lib/Seo.svelte';
   import { article, crumbsFor, organization, webPage, website } from '../lib/schema.js';
   import { HANDBOOK_URL, guideFaq, meetingOrder } from '../content/guide.js';
@@ -21,7 +22,7 @@
 
 <PageHeader
   title="How to make a sacrament meeting program"
-  intro="A practical guide for ward clerks, executive secretaries, and anyone asked to put together the weekly program: the usual order of the meeting, what to include, and how to share it with your ward."
+  intro="For ward clerks, executive secretaries, and anyone else asked to put together the weekly program: the usual order of the meeting, what to include, and how to get it to your ward."
   crumb={meta.crumb}
   updated={meta.updated}
 />
@@ -53,15 +54,15 @@
     <li><strong>Get the details from the bishopric</strong> early in the week: who is presiding and conducting, speakers, prayers, and hymns.</li>
     <li><strong>Confirm the music</strong> with the ward music coordinator or chorister.</li>
     <li><strong>Collect announcements</strong> from organization leaders by a set deadline.</li>
-    <li><strong>Build the program</strong> from last week's as a starting point, updating names, hymns, and the date.</li>
+    <li><strong>Build the program</strong> from last week's as a starting point, updating names, hymns, and the date. Starting fresh? Pick one of our <a href="/ward-program-templates">sacrament meeting program templates</a>, or fill in a <a href="/printable-sacrament-meeting-program#word">blank program in Word</a>.</li>
     <li><strong>Review it</strong> with a member of the bishopric before Sunday.</li>
-    <li><strong>Publish or print it.</strong> For a digital program, the QR code in the chapel always opens the current week, so there's nothing to hand out.</li>
+    <li><strong>Publish or print it.</strong> For a digital program, one <a href="/ward-bulletin-qr-code">QR code in the chapel</a> can open the current week every time, so there's nothing to hand out.</li>
     <li><strong>Make last-minute changes</strong> if a speaker or prayer changes. A digital program updates for everyone as soon as you save.</li>
   </ol>
 
-  <h2>Paper or digital?</h2>
-  <p>Paper programs are familiar and work for everyone, but they take time to print and fold each week and can't change after they're printed. A digital program saves that work and can be updated right up to the meeting. Members open it by scanning a QR code posted in the chapel or foyer, and it works on any phone right in the browser with nothing to download.</p>
-  <p>If you go digital, check whether the tool lists your ward in a public directory. Some free tools do, which means anyone can look up who is speaking and who leads your ward. <a href="/private-ward-program">Ward Program keeps programs private</a>, and you can <a href="/ward-bulletin-alternatives">compare it with WardBullet and Ward Bulletin App</a>.</p>
+  <h2>Paper, digital, or both</h2>
+  <p>Paper is familiar and works for everyone, but it takes time to print and fold, and it can't change after it's printed. A digital program can be fixed right up to the meeting, and members open it by scanning a QR code in the chapel or foyer. Some tools make both from the same program, so the members who want paper still get it. <a href="/printable-sacrament-meeting-program">Ward Program does</a>.</p>
+  <p>If you go digital, check whether the tool lists your ward in a public directory. Some do, which means anyone can look up your ward's program. See <a href="/private-ward-program">how Ward Program handles privacy</a>, or <a href="/ward-bulletin-alternatives">compare ward bulletin apps</a>, including the free ones.</p>
 
 </article>
 
@@ -70,4 +71,6 @@
   <Faq items={guideFaq} />
 </section>
 
-<CtaBand location="guide_cta" heading="Build this week's program in 5 minutes" />
+<RelatedLinks path={meta.path} />
+
+<CtaBand location="guide_cta" heading="Build this week's program" body="Start from a sample program and type over it. You don't need an account to try it." />
