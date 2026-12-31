@@ -7,6 +7,7 @@ import WardBulletin from './pages/WardBulletin.svelte';
 import QrCode from './pages/QrCode.svelte';
 import PrintableProgram from './pages/PrintableProgram.svelte';
 import WhatsNew from './pages/WhatsNew.svelte';
+import NoWardSearch from './pages/NoWardSearch.svelte';
 import ProgramRedesign from './pages/ProgramRedesign.svelte';
 import PhoneEditor from './pages/PhoneEditor.svelte';
 import ProgramTemplates from './pages/ProgramTemplates.svelte';
@@ -37,6 +38,7 @@ export const routes = [
   { meta: pages.phoneEditor, component: PhoneEditor, file: 'edit-ward-program-on-phone.html' },
   { meta: pages.programTemplates, component: ProgramTemplates, file: 'ward-program-templates.html' },
   { meta: pages.tour, component: Tour, file: 'ward-program-tour.html' },
+  { meta: pages.noWardSearch, component: NoWardSearch, file: 'why-no-ward-search.html' },
   { meta: pages.whatsNew, component: WhatsNew, file: 'whats-new.html' },
   { meta: pages.privacyPolicy, component: PrivacyPolicy, file: 'privacy-policy.html' },
   { meta: pages.terms, component: Terms, file: 'terms.html' },

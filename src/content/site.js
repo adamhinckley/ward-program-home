@@ -118,6 +118,7 @@ export const FOOTER_LINKS = [
   { href: '/edit-ward-program-on-phone', label: 'Editing on your phone' },
   { href: '/printable-sacrament-meeting-program', label: 'Printable sacrament meeting program' },
   { href: '/ward-program-tour', label: 'Tour of every screen' },
+  { href: '/why-no-ward-search', label: 'Why there is no ward search' },
   { href: '/whats-new', label: "What's new" },
   { href: LINKS.programDemo, label: 'Program demo' },
   { href: LINKS.editorDemo, label: 'Editor demo' },

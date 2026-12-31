@@ -9,6 +9,11 @@ import { pages } from '../pages/meta.js';
 /** @type {ArticleItem[]} */
 export const articles = [
   {
+    page: pages.noWardSearch,
+    title: "Why you can't search for a ward on Ward Program",
+    summary: 'Why there will never be a public ward search, and why to ask before you put anyone\'s phone number on the program.'
+  },
+  {
     page: pages.printable,
     title: 'How to print your sacrament meeting program',
     summary: 'A two-minute video, then each step with a picture: make it fit on one folded sheet, print it, and fold it. Plus a free blank Word template.'

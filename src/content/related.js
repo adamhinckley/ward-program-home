@@ -12,9 +12,14 @@ const RELATED = {
     [pages.privacy.path, "Who can see your ward's program"]
   ],
   [pages.privacy.path]: [
-    [pages.qrCode.path, 'How the ward bulletin QR code works'],
+    [pages.noWardSearch.path, "Why you can't search for a ward on Ward Program"],
     [pages.alternatives.path, 'Which bulletin apps have a public ward search'],
     [pages.pricing.path, 'What Ward Program costs']
+  ],
+  [pages.noWardSearch.path]: [
+    [pages.privacy.path, "Who can see your ward's program"],
+    [pages.alternatives.path, 'Which bulletin apps have a public ward search'],
+    [pages.qrCode.path, 'How the ward bulletin QR code works']
   ],
   [pages.alternatives.path]: [
     [pages.wardBulletin.path, 'How to make a digital ward bulletin'],
