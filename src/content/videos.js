@@ -33,11 +33,11 @@ export const editorDesktopVideo = {
     'Making a sacrament meeting program (ward bulletin) in the Ward Program editor on a computer: drag a Speaker block into the program, type the name, drag the talk into a new place, switch to the Elegant template, save, and preview the program members will see.',
   label:
     'The editor on a computer: dragging in a speaker, typing a name, dragging the talk into a new place, choosing the Elegant template, saving, and previewing the program.',
-  base: 'editor-desktop-v2',
-  width: 1300,
-  height: 874,
-  seconds: 54,
-  uploadDate: '2026-12-17'
+  base: 'editor-desktop-v3',
+  width: 1560,
+  height: 1500,
+  seconds: 43,
+  uploadDate: '2026-12-30'
 };
 
 /** @type {Video} */
