@@ -36,7 +36,7 @@
   <h2 id="tour-video-heading" class="!mt-0">Watch a program come together</h2>
   <figure class="mx-auto my-6 w-full">
     <video
-      class="block aspect-[1300/874] h-auto w-full rounded-xl border border-line bg-white shadow-md"
+      class="block aspect-[1560/1500] h-auto w-full rounded-xl border border-line bg-white shadow-md"
       controls
       playsinline
       preload="metadata"
