@@ -92,6 +92,18 @@ export const homeFaq = [
     ]
   },
   {
+    question: "Why can't I search for my ward's program?",
+    answer: [
+      [
+        text(
+          "We left it out on purpose. A program lists who is speaking and often leaders' phone numbers, and some people wish Latter-day Saints harm. The Church keeps ward directories private, and a bulletin app shouldn't undo that. Members open the program from the QR code in the chapel or a link the ward sends. "
+        ),
+        link('/why-no-ward-search', 'Read why there is no ward search'),
+        text('.')
+      ]
+    ]
+  },
+  {
     question: 'How much does Ward Program cost?',
     answer: [
       [

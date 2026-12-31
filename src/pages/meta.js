@@ -29,7 +29,7 @@ export const pages = {
     description:
       `Make your LDS ward bulletin once. Members open it on their phones with a QR code, and it prints on a folded sheet too. Free for ${PRICE.trialDays} days, then ${PRICE.display}/mo.`,
     crumb: 'Home',
-    updated: '2026-12-29',
+    updated: '2026-12-31',
     llmsSummary: 'What Ward Program is, how the one permanent QR code works, features, price, comparison table, and FAQ.'
   },
   pricing: {
@@ -47,7 +47,7 @@ export const pages = {
     description:
       "How Ward Program keeps your sacrament meeting program private: no public directory, unguessable links, no search engine indexing, and HTTPS throughout.",
     crumb: 'Privacy and security',
-    updated: '2026-12-29',
+    updated: '2026-12-31',
     llmsSummary: 'Who can see a program, how programs are kept out of public directories and search engines, what is counted, and what to avoid publishing.'
   },
   alternatives: {
@@ -65,7 +65,7 @@ export const pages = {
     description:
       "Guides for putting together your ward's sacrament meeting program, and what's new in Ward Program.",
     crumb: 'Guides',
-    updated: '2026-12-29',
+    updated: '2026-12-31',
     llmsSummary: 'A list of every article: how-to guides and product updates.'
   },
   guide: {
@@ -159,6 +159,16 @@ export const pages = {
     updated: '2026-12-29',
     llmsSummary: 'Dated changelog of product updates since 2024.'
   },
+  noWardSearch: {
+    path: '/why-no-ward-search',
+    title: "Why You Can't Search for a Ward's Bulletin on Ward Program",
+    description:
+      "Why Ward Program has no public ward search: keeping members safe, the Church's private ward directories, and asking before you list a phone number.",
+    crumb: 'Why there is no ward search',
+    published: '2026-12-31',
+    updated: '2026-12-31',
+    llmsSummary: "Why Ward Program will never have a public ward search or directory: people who wish Latter-day Saints harm (such as the 2025 attack on a meetinghouse in Grand Blanc Township, Michigan), the Church keeping ward directories private (General Handbook 38.8.14), how programs stay unlisted, asking permission before listing anyone's phone number, and how visitors find a ward's program."
+  },
   privacyPolicy: {
     path: '/privacy-policy',
     title: 'Privacy Policy — Ward Program',
@@ -212,4 +222,4 @@ export const pages = {
 };
 
 /** Pages that belong in the sitemap and llms.txt, in display order. */
-export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.alternatives, pages.articles, pages.guide, pages.printable, pages.wardBulletin, pages.qrCode, pages.programRedesign, pages.phoneEditor, pages.programTemplates, pages.tour, pages.whatsNew, pages.privacyPolicy, pages.terms];
+export const indexablePages = [pages.home, pages.pricing, pages.privacy, pages.noWardSearch, pages.alternatives, pages.articles, pages.guide, pages.printable, pages.wardBulletin, pages.qrCode, pages.programRedesign, pages.phoneEditor, pages.programTemplates, pages.tour, pages.whatsNew, pages.privacyPolicy, pages.terms];

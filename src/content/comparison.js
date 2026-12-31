@@ -20,6 +20,7 @@ export const COMPARISON_CHECKED = '2026-12-28';
  *   noApp: boolean | null,
  *   prints: boolean | null,
  *   wardSearch: string,
+ *   wardSearchWhy?: string,
  *   bestFor: string,
  *   sources: { href: string, label: string }[],
  *   featured: boolean
@@ -37,6 +38,7 @@ export const comparisonRows = [
     noApp: true,
     prints: true,
     wardSearch: 'No',
+    wardSearchWhy: '/why-no-ward-search',
     bestFor: 'A program that looks good on phones and paper, is easy to make, and keeps getting better',
     sources: [{ href: '/pricing', label: 'Pricing' }, { href: '/private-ward-program', label: 'Privacy' }],
     featured: true

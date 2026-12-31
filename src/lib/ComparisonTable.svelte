@@ -32,7 +32,7 @@
         <div class="flex items-center gap-2 text-sm"><Mark value={row.prints} yes="Prints on paper" no="Doesn't print" unknown="Print not mentioned" showLabel /></div>
       </div>
       <p class="m-0 mb-1 text-sm leading-relaxed text-muted"><span class="font-medium text-ink-soft">Who runs it:</span> {row.runBy}</p>
-      <p class="m-0 text-sm leading-relaxed text-muted"><span class="font-medium text-ink-soft">Public ward search:</span> {row.wardSearch}</p>
+      <p class="m-0 text-sm leading-relaxed text-muted"><span class="font-medium text-ink-soft">Public ward search:</span> {row.wardSearch}{#if row.wardSearchWhy}. <a href={row.wardSearchWhy} class="text-link underline underline-offset-2">Here's why</a>{/if}</p>
       <p class="m-0 mt-1 text-sm leading-relaxed text-muted"><span class="font-medium text-ink-soft">Best for:</span> {row.bestFor}</p>
     </article>
   {/each}
@@ -71,7 +71,7 @@
           <td class="{td} text-ink-soft">{row.runBy}</td>
           <td class="{td} text-center"><Mark value={row.hasQr} yes="QR code built in" no="No QR code" unknown="Not mentioned" size={20} center /></td>
           <td class="{td} text-center"><Mark value={row.prints} yes="Prints paper programs" no="Doesn't print programs" unknown="Not mentioned" size={20} center /></td>
-          <td class="{td} text-ink-soft">{row.wardSearch}</td>
+          <td class="{td} text-ink-soft">{row.wardSearch}{#if row.wardSearchWhy}. <a href={row.wardSearchWhy} class="text-link underline underline-offset-2">Here's why</a>{/if}</td>
           <td class="{td} text-muted">{row.bestFor}</td>
         </tr>
       {/each}
